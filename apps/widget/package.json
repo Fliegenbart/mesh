@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node -e \"console.error('widget scaffold not implemented yet'); process.exit(1)\"",
-    "build": "node -e \"console.error('widget scaffold not implemented yet'); process.exit(1)\""
+    "dev": "tsc -p tsconfig.json --noEmit --watch",
+    "build": "tsc -p tsconfig.json --noEmit"
   }
 }
