@@ -25,7 +25,13 @@ export function createInterestStore(backingStore = new Map<string, InterestRecor
       const existing = backingStore.get(key);
 
       if (existing) {
-        return existing;
+        const updated: InterestRecord = {
+          ...existing,
+          disposition: input.disposition,
+        };
+
+        backingStore.set(key, updated);
+        return updated;
       }
 
       const created: InterestRecord = {
@@ -41,4 +47,3 @@ export function createInterestStore(backingStore = new Map<string, InterestRecor
     },
   };
 }
-

@@ -85,16 +85,34 @@ function buildSuggestedQuestions(
   return questions;
 }
 
-function buildExplanation(mission: MissionLike, reasons: string[], watchouts: string[], detailLevel: "short" | "full") {
+function buildExplanation(
+  mission: MissionLike,
+  reasons: string[],
+  watchouts: string[],
+  detailLevel: "short" | "full",
+  hardFilterStatus: RankedMission["hardFilterStatus"],
+) {
   const primaryReason = reasons[0] ?? "There is no clear leading strength";
   const primaryWatchout = watchouts[0] ?? "There are no major watchouts";
 
   if (detailLevel === "short") {
+    if (hardFilterStatus === "fail") {
+      return `${mission.title} does not look like a fit because ${primaryWatchout.toLowerCase()}.`;
+    }
+
+    if (hardFilterStatus === "watch") {
+      return `${mission.title} is a borderline fit because ${primaryReason.toLowerCase()}.`;
+    }
+
     return `${mission.title} looks promising because ${primaryReason.toLowerCase()}.`;
   }
 
+  if (hardFilterStatus === "fail") {
+    return `${mission.title} does not look like a fit because ${primaryWatchout.toLowerCase()}.`;
+  }
+
   if (watchouts.length > 0) {
-    return `${mission.title} looks promising because ${primaryReason.toLowerCase()}, while ${primaryWatchout.toLowerCase()}.`;
+    return `${mission.title} is only a partial fit because ${primaryReason.toLowerCase()}, while ${primaryWatchout.toLowerCase()}.`;
   }
 
   return `${mission.title} looks promising because ${primaryReason.toLowerCase()}.`;
@@ -105,14 +123,20 @@ export function explainMatch(input: ExplainMatchInput): ExplainMatchResult {
   const topReasons = sortedReasons.slice(0, 2).map((item) => item.reason);
   const watchouts = buildWatchouts(input.matchResult.breakdown, input.matchResult.hardFilterStatus);
   const suggestedQuestions = buildSuggestedQuestions(input.matchResult.breakdown, input.matchResult.hardFilterStatus, watchouts);
+  const explanation = buildExplanation(
+    input.mission,
+    topReasons,
+    watchouts,
+    input.detailLevel,
+    input.matchResult.hardFilterStatus,
+  );
 
   return {
     missionId: input.matchResult.missionId || input.mission.id,
-    explanation: buildExplanation(input.mission, topReasons, watchouts, input.detailLevel),
+    explanation,
     topReasons,
     watchouts,
     suggestedQuestions,
     breakdown: input.matchResult.breakdown,
   };
 }
-

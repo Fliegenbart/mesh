@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { explainMatch } from "../../apps/mcp-server/src/services/explanation-engine";
 import { handleExplainMatch } from "../../apps/mcp-server/src/tools/explain-match";
+import { toolMetadata } from "../../apps/mcp-server/src/server";
 
 describe("explainMatch", () => {
   it("derives reasons, watchouts, and questions from the score breakdown", () => {
@@ -79,5 +80,42 @@ describe("explainMatch", () => {
       watchouts: expect.any(Array),
       suggestedQuestions: expect.any(Array),
     });
+  });
+
+  it("describes failed matches as not a fit", () => {
+    const output = explainMatch({
+      mission: {
+        id: "mission-3",
+        title: "Failed mission",
+      },
+      matchResult: {
+        missionId: "mission-3",
+        hardFilterStatus: "fail",
+        matchScore: 12,
+        confidenceScore: 50,
+        topReasons: [],
+        watchouts: [],
+        suggestedQuestions: [],
+        breakdown: {
+          capabilityFit: 5,
+          workstyleFit: 0,
+          aiLeverageFit: 0,
+          motivationFit: 0,
+          teamContextFit: 0,
+          practicalFit: 0,
+          penalties: 25,
+        },
+      },
+      detailLevel: "full",
+    });
+
+    expect(output.explanation).toContain("does not look like a fit");
+    expect(output.explanation).not.toContain("looks promising");
+  });
+
+  it("exposes noauth metadata for explain_match", () => {
+    expect(toolMetadata.explain_match.securitySchemes).toEqual([
+      { type: "noauth" },
+    ]);
   });
 });
