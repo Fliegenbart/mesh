@@ -1,0 +1,9 @@
+{
+  "name": "@mesh/widget",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "echo \"widget scaffold\"",
+    "build": "echo \"widget scaffold\""
+  }
+}

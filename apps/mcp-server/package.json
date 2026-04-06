@@ -1,0 +1,9 @@
+{
+  "name": "@mesh/mcp-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsc -p tsconfig.json --noEmit --watch",
+    "build": "tsc -p tsconfig.json --noEmit"
+  }
+}
