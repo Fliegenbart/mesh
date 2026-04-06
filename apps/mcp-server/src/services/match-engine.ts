@@ -71,6 +71,7 @@ export type RankedMission = {
 
 export type FilteredMission = {
   missionId: string;
+  hardFilterStatus: "fail";
   reasons: string[];
 };
 
@@ -172,6 +173,20 @@ function scorePracticalFit(mission: Mission) {
   return scoreWeightedRatio(ratio, matchWeights.practicalFit);
 }
 
+function classifyTimezoneOverlap(overlapHours: number, timezoneOverlapGraceHours: number) {
+  const watchLowerBound = timezoneOverlapGraceHours > 0 ? timezoneOverlapGraceHours - 1 : 0;
+
+  if (overlapHours < watchLowerBound) {
+    return "fail" as const;
+  }
+
+  if (overlapHours <= timezoneOverlapGraceHours) {
+    return "watch" as const;
+  }
+
+  return "pass" as const;
+}
+
 function scorePenalty(mustSkillCoverage: number) {
   if (mustSkillCoverage >= 100) {
     return 0;
@@ -269,6 +284,7 @@ export function rankMissions(input: RankMissionsInput): RankMissionsResult {
   for (const mission of input.missions) {
     const mustSkillCoverage = computeMustSkillCoverage([...graphCapabilityKeys], mission.requiredSkills);
     const overlapHours = mission.timezone.minOverlapHours ?? 0;
+    const timezoneStatus = classifyTimezoneOverlap(overlapHours, timezoneOverlapGraceHours);
     const reasons: string[] = [];
     let hardFilterStatus: RankedMission["hardFilterStatus"] = "pass";
 
@@ -284,21 +300,20 @@ export function rankMissions(input: RankMissionsInput): RankMissionsResult {
       reasons.push("must_skill_coverage_below_threshold");
     }
 
-    if (overlapHours < timezoneOverlapGraceHours) {
+    if (timezoneStatus === "fail") {
       reasons.push("timezone_overlap_below_grace");
     }
 
     if (reasons.length > 0) {
       filteredOut.push({
         missionId: mission.id,
+        hardFilterStatus: "fail",
         reasons,
       });
       continue;
     }
 
-    if (overlapHours === timezoneOverlapGraceHours) {
-      hardFilterStatus = "watch";
-    }
+    hardFilterStatus = timezoneStatus;
 
     const capabilityFit = scoreCapabilityFit(mission, graphCapabilityKeys);
     const workstyleFit = scoreSignalOverlap(
