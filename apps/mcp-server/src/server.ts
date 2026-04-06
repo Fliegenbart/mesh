@@ -34,6 +34,14 @@ export const toolMetadata = {
   },
 } as const;
 
+export function getToolDescriptors() {
+  return Object.entries(toolMetadata).map(([name, metadata]) => ({
+    name,
+    description: metadata.description,
+    securitySchemes: metadata.securitySchemes,
+  }));
+}
+
 export const toolSecuritySchemes = {
   build_career_graph: noAuthSecurity,
   rank_missions: noAuthSecurity,

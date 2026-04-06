@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { requireScope } from "../../apps/mcp-server/src/auth/auth-context";
 import { createInterestStore } from "../../apps/mcp-server/src/services/interest-store";
 import { handleSaveInterest } from "../../apps/mcp-server/src/tools/save-interest";
-import { toolMetadata } from "../../apps/mcp-server/src/server";
+import { getToolDescriptors } from "../../apps/mcp-server/src/server";
 
 describe("save interest", () => {
   it("writes idempotently for the same user and mission", async () => {
@@ -74,8 +74,10 @@ describe("save interest", () => {
     expect(result.interestId).toMatch(/^interest-/);
   });
 
-  it("exposes oauth metadata for save_interest", () => {
-    expect(toolMetadata.save_interest.securitySchemes).toEqual([
+  it("exposes oauth metadata through the runtime descriptor helper", () => {
+    const descriptor = getToolDescriptors().find((item) => item.name === "save_interest");
+
+    expect(descriptor?.securitySchemes).toEqual([
       { type: "oauth2", scopes: ["mesh.interest.write"] },
     ]);
   });

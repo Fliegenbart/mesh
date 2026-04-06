@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { explainMatch } from "../../apps/mcp-server/src/services/explanation-engine";
 import { handleExplainMatch } from "../../apps/mcp-server/src/tools/explain-match";
-import { toolMetadata } from "../../apps/mcp-server/src/server";
+import { getToolDescriptors } from "../../apps/mcp-server/src/server";
 
 describe("explainMatch", () => {
   it("derives reasons, watchouts, and questions from the score breakdown", () => {
@@ -113,8 +113,10 @@ describe("explainMatch", () => {
     expect(output.explanation).not.toContain("looks promising");
   });
 
-  it("exposes noauth metadata for explain_match", () => {
-    expect(toolMetadata.explain_match.securitySchemes).toEqual([
+  it("exposes noauth metadata through the runtime descriptor helper", () => {
+    const descriptor = getToolDescriptors().find((item) => item.name === "explain_match");
+
+    expect(descriptor?.securitySchemes).toEqual([
       { type: "noauth" },
     ]);
   });

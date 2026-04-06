@@ -63,6 +63,22 @@ function buildWatchouts(breakdown: MatchScoreBreakdown, hardFilterStatus: Ranked
   return watchouts;
 }
 
+function buildFailReason(breakdown: MatchScoreBreakdown) {
+  if (breakdown.penalties > 0) {
+    return "Partial must-skill coverage leaves some risk";
+  }
+
+  if (breakdown.capabilityFit < 20) {
+    return "Capability coverage is thin";
+  }
+
+  if (breakdown.practicalFit <= 0) {
+    return "Practical fit is too weak";
+  }
+
+  return "The hard constraints are not met";
+}
+
 function buildSuggestedQuestions(
   breakdown: MatchScoreBreakdown,
   hardFilterStatus: RankedMission["hardFilterStatus"],
@@ -91,13 +107,14 @@ function buildExplanation(
   watchouts: string[],
   detailLevel: "short" | "full",
   hardFilterStatus: RankedMission["hardFilterStatus"],
+  failReason: string,
 ) {
   const primaryReason = reasons[0] ?? "There is no clear leading strength";
   const primaryWatchout = watchouts[0] ?? "There are no major watchouts";
 
   if (detailLevel === "short") {
     if (hardFilterStatus === "fail") {
-      return `${mission.title} does not look like a fit because ${primaryWatchout.toLowerCase()}.`;
+      return `${mission.title} does not look like a fit because ${failReason.toLowerCase()}.`;
     }
 
     if (hardFilterStatus === "watch") {
@@ -108,7 +125,7 @@ function buildExplanation(
   }
 
   if (hardFilterStatus === "fail") {
-    return `${mission.title} does not look like a fit because ${primaryWatchout.toLowerCase()}.`;
+    return `${mission.title} does not look like a fit because ${failReason.toLowerCase()}.`;
   }
 
   if (watchouts.length > 0) {
@@ -123,12 +140,14 @@ export function explainMatch(input: ExplainMatchInput): ExplainMatchResult {
   const topReasons = sortedReasons.slice(0, 2).map((item) => item.reason);
   const watchouts = buildWatchouts(input.matchResult.breakdown, input.matchResult.hardFilterStatus);
   const suggestedQuestions = buildSuggestedQuestions(input.matchResult.breakdown, input.matchResult.hardFilterStatus, watchouts);
+  const failReason = buildFailReason(input.matchResult.breakdown);
   const explanation = buildExplanation(
     input.mission,
     topReasons,
     watchouts,
     input.detailLevel,
     input.matchResult.hardFilterStatus,
+    failReason,
   );
 
   return {
