@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "echo \"widget scaffold\"",
-    "build": "echo \"widget scaffold\""
+    "dev": "node -e \"console.error('widget scaffold not implemented yet'); process.exit(1)\"",
+    "build": "node -e \"console.error('widget scaffold not implemented yet'); process.exit(1)\""
   }
 }
