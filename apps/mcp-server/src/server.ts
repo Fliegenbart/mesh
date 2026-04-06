@@ -1,4 +1,5 @@
 import { handleBuildCareerGraph } from "./tools/build-career-graph";
+import { handleRankMissions } from "./tools/rank-missions";
 
 export function createServerMetadata() {
   return {
@@ -9,4 +10,5 @@ export function createServerMetadata() {
 
 export const toolRegistry = {
   build_career_graph: handleBuildCareerGraph,
+  rank_missions: handleRankMissions,
 };
