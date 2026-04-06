@@ -1,17 +1,6 @@
-export type Evidence = {
-  id: string;
-  sourceType: "resume" | "portfolio" | "user_statement" | "chat_snippet" | "uploaded_file";
-  label: string;
-  excerpt: string;
-  artifactId?: string;
-  approved: boolean;
-  confidence: number;
-};
+import type { z } from "zod";
 
-export type GraphSignal = {
-  key: string;
-  label: string;
-  weight: number;
-  evidenceIds: string[];
-  confidence: number;
-};
+import type { EvidenceSchema, GraphSignalSchema } from "./schemas.js";
+
+export type Evidence = z.infer<typeof EvidenceSchema>;
+export type GraphSignal = z.infer<typeof GraphSignalSchema>;

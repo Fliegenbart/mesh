@@ -1,6 +1,6 @@
 import type { z } from "zod";
 
-import { MissionSchema } from "./schemas";
+import { MissionSchema } from "./schemas.js";
 
 export type RequiredSkill = z.infer<typeof MissionSchema>["requiredSkills"][number];
 
