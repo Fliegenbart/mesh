@@ -1,4 +1,5 @@
-import { createServerMetadata, getToolDescriptors, toolRegistry } from "../server";
+import type { AuthContext } from "../auth/auth-context";
+import { createServerMetadata, getToolDescriptors, invokeTool, toolRegistry } from "../server";
 
 type AppResponse = {
   headers: Headers;
@@ -43,6 +44,7 @@ function normalizeToolResult(result: unknown) {
     const candidate = result as {
       _meta?: unknown;
       content?: unknown;
+      isError?: boolean;
       structuredContent?: unknown;
     };
 
@@ -56,6 +58,7 @@ function normalizeToolResult(result: unknown) {
               text: JSON.stringify(candidate.structuredContent ?? result, null, 2),
             },
           ],
+        isError: candidate.isError,
         structuredContent: candidate.structuredContent,
         _meta: candidate._meta,
       };
@@ -69,7 +72,22 @@ function normalizeToolResult(result: unknown) {
         text: JSON.stringify(result, null, 2),
       },
     ],
+    isError: false,
     structuredContent: result,
+  };
+}
+
+function getAuthContext(headers: Headers): AuthContext {
+  const userId = headers.get("x-mesh-user-id") ?? undefined;
+  const scopesHeader = headers.get("x-mesh-scopes") ?? "";
+  const scopes = scopesHeader
+    .split(/[,\s]+/)
+    .map((scope) => scope.trim())
+    .filter((scope) => scope.length > 0);
+
+  return {
+    userId,
+    scopes,
   };
 }
 
@@ -124,7 +142,11 @@ async function handleMcpRequest(request: Request) {
     }
 
     try {
-      const result = toolRegistry[params.name as keyof typeof toolRegistry](params.arguments);
+      const result = await invokeTool(
+        params.name as keyof typeof toolRegistry,
+        params.arguments,
+        getAuthContext(request.headers),
+      );
 
       return successResponse(payload.id, normalizeToolResult(result));
     } catch (error) {

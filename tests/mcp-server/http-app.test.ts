@@ -63,13 +63,28 @@ describe("http app", () => {
     });
     const toolsListBody = (await toolsList.json()) as {
       result: {
-        tools: Array<{ name: string }>;
+        tools: Array<{
+          inputSchema?: {
+            properties?: Record<string, unknown>;
+            required?: string[];
+            type?: string;
+          };
+          name: string;
+        }>;
       };
     };
 
     expect(toolsList.status).toBe(200);
     expect(toolsListBody.result.tools.map((tool) => tool.name)).toContain("build_career_graph");
     expect(toolsListBody.result.tools.map((tool) => tool.name)).toContain("render_ranked_matches");
+    expect(toolsListBody.result.tools.find((tool) => tool.name === "save_interest")?.inputSchema).toMatchObject({
+      type: "object",
+      properties: {
+        missionId: expect.any(Object),
+        disposition: expect.any(Object),
+      },
+      required: ["missionId", "disposition"],
+    });
 
     const toolCall = await app.request("/mcp", {
       method: "POST",
@@ -109,5 +124,81 @@ describe("http app", () => {
     expect(toolCall.status).toBe(200);
     expect(toolCallBody.result.content[0].type).toBe("json");
     expect(toolCallBody.result.content[0].text).toContain("\"version\": \"1\"");
+
+    const unauthenticatedSave = await app.request("/mcp", {
+      method: "POST",
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 4,
+        method: "tools/call",
+        params: {
+          name: "save_interest",
+          arguments: {
+            missionId: "mission-1",
+            disposition: "interested",
+          },
+        },
+      }),
+      headers: {
+        "content-type": "application/json",
+      },
+    });
+    const unauthenticatedSaveBody = (await unauthenticatedSave.json()) as {
+      result: {
+        _meta?: {
+          "mcp/www_authenticate"?: string[];
+        };
+        content: Array<{
+          text: string;
+          type: string;
+        }>;
+        isError?: boolean;
+      };
+    };
+
+    expect(unauthenticatedSave.status).toBe(200);
+    expect(unauthenticatedSaveBody.result.isError).toBe(true);
+    expect(unauthenticatedSaveBody.result._meta?.["mcp/www_authenticate"]).toEqual([
+      expect.stringContaining("insufficient_scope"),
+    ]);
+
+    const authenticatedSave = await app.request("/mcp", {
+      method: "POST",
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 5,
+        method: "tools/call",
+        params: {
+          name: "save_interest",
+          arguments: {
+            missionId: "mission-1",
+            disposition: "interested",
+          },
+        },
+      }),
+      headers: {
+        "content-type": "application/json",
+        "x-mesh-scopes": "mesh.interest.write",
+        "x-mesh-user-id": "user-from-header",
+      },
+    });
+    const authenticatedSaveBody = (await authenticatedSave.json()) as {
+      result: {
+        content: Array<{
+          text: string;
+          type: string;
+        }>;
+        structuredContent: {
+          saved: boolean;
+          status: string;
+        };
+      };
+    };
+
+    expect(authenticatedSave.status).toBe(200);
+    expect(authenticatedSaveBody.result.structuredContent).toMatchObject({
+      saved: true,
+      status: "active",
+    });
   });
 });
