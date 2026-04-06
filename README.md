@@ -16,7 +16,12 @@ Mesh is a small local ChatGPT app prototype for building a career graph, ranking
 
 ChatGPT needs an HTTPS URL for the MCP endpoint.
 
-This project currently exposes a small MCP-style JSON-RPC endpoint on `/mcp` for local development. It supports `initialize`, `tools/list`, and `tools/call`.
+This project currently exposes a small MCP-style JSON-RPC endpoint on `/mcp` for local development. It supports `initialize`, `tools/list`, `tools/call`, `resources/list`, and `resources/read`.
+
+Local auth is intentionally simulated for development.
+- `save_interest` can be exercised by sending `x-mesh-user-id` and `x-mesh-scopes` headers.
+- `/.well-known/oauth-protected-resource` exposes local resource metadata so clients can understand the auth requirement.
+- This is not a full production OAuth authorization flow.
 
 1. Keep `pnpm dev:mcp` running on port `3001`.
 2. Open a tunnel:
@@ -25,6 +30,7 @@ This project currently exposes a small MCP-style JSON-RPC endpoint on `/mcp` for
 3. Copy the public HTTPS host.
 4. In ChatGPT, enable Developer Mode and add the app with `https://<your-host>/mcp`.
 5. Use `https://<your-host>/debug/tools` if you want a quick check that the exposed tool list looks right.
+6. Use `https://<your-host>/.well-known/oauth-protected-resource` if you want to inspect the local auth metadata exposed by the server.
 
 ## First prompts
 

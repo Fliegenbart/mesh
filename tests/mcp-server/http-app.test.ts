@@ -38,6 +38,14 @@ describe("http app", () => {
     const initializeBody = (await initialize.json()) as {
       id: number;
       result: {
+        capabilities: {
+          resources?: {
+            listChanged: boolean;
+          };
+          tools?: {
+            listChanged: boolean;
+          };
+        };
         protocolVersion: string;
         serverInfo: {
           name: string;
@@ -49,6 +57,7 @@ describe("http app", () => {
     expect(initialize.status).toBe(200);
     expect(initializeBody.result.protocolVersion).toBe("2024-11-05");
     expect(initializeBody.result.serverInfo.name).toBe("mesh");
+    expect(initializeBody.result.capabilities.resources?.listChanged).toBe(false);
 
     const toolsList = await app.request("/mcp", {
       method: "POST",
@@ -200,5 +209,82 @@ describe("http app", () => {
       saved: true,
       status: "active",
     });
+
+    const resourcesList = await app.request("/mcp", {
+      method: "POST",
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 6,
+        method: "resources/list",
+      }),
+      headers: {
+        "content-type": "application/json",
+      },
+    });
+    const resourcesListBody = (await resourcesList.json()) as {
+      result: {
+        resources: Array<{
+          mimeType: string;
+          name: string;
+          uri: string;
+        }>;
+      };
+    };
+
+    expect(resourcesList.status).toBe(200);
+    expect(resourcesListBody.result.resources).toContainEqual(
+      expect.objectContaining({
+        mimeType: "text/html;profile=mcp-app",
+        uri: "ui://mesh/ranked-matches.html",
+      }),
+    );
+
+    const resourceRead = await app.request("/mcp", {
+      method: "POST",
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 7,
+        method: "resources/read",
+        params: {
+          uri: "ui://mesh/ranked-matches.html",
+        },
+      }),
+      headers: {
+        "content-type": "application/json",
+      },
+    });
+    const resourceReadBody = (await resourceRead.json()) as {
+      result: {
+        contents: Array<{
+          mimeType: string;
+          text: string;
+          uri: string;
+        }>;
+      };
+    };
+
+    expect(resourceRead.status).toBe(200);
+    expect(resourceReadBody.result.contents[0]).toMatchObject({
+      mimeType: "text/html;profile=mcp-app",
+      uri: "ui://mesh/ranked-matches.html",
+    });
+    expect(resourceReadBody.result.contents[0].text).toContain("<div id=\"root\"></div>");
+    expect(resourceReadBody.result.contents[0].text).toContain("/widget/dist/main.js");
+  });
+
+  it("exposes local oauth resource metadata for development auth simulation", async () => {
+    const app = createHttpApp("http://localhost:3001");
+
+    const response = await app.request("/.well-known/oauth-protected-resource");
+    const body = (await response.json()) as {
+      authorization_servers: string[];
+      resource: string;
+      scopes_supported: string[];
+    };
+
+    expect(response.status).toBe(200);
+    expect(body.resource).toBe("http://localhost:3001");
+    expect(body.authorization_servers).toEqual(["http://localhost:3001/dev/oauth"]);
+    expect(body.scopes_supported).toContain("mesh.interest.write");
   });
 });

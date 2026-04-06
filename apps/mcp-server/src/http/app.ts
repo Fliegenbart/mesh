@@ -1,5 +1,6 @@
 import type { AuthContext } from "../auth/auth-context";
 import { createServerMetadata, getToolDescriptors, invokeTool, toolRegistry } from "../server";
+import { listResources, readResource } from "../ui/resources";
 
 type AppResponse = {
   headers: Headers;
@@ -91,6 +92,18 @@ function getAuthContext(headers: Headers): AuthContext {
   };
 }
 
+function getBaseUrl(request: Request) {
+  return new URL(request.url).origin;
+}
+
+function getLocalOAuthProtectedResourceMetadata(baseUrl: string) {
+  return {
+    authorization_servers: [`${baseUrl}/dev/oauth`],
+    resource: baseUrl,
+    scopes_supported: ["mesh.interest.write"],
+  };
+}
+
 async function handleMcpRequest(request: Request) {
   if (request.method !== "POST") {
     return new Response("method not allowed", {
@@ -121,10 +134,48 @@ async function handleMcpRequest(request: Request) {
       protocolVersion: MCP_PROTOCOL_VERSION,
       serverInfo: server,
       capabilities: {
+        resources: {
+          listChanged: false,
+        },
         tools: {
           listChanged: false,
         },
       },
+    });
+  }
+
+  if (payload.method === "resources/list") {
+    return successResponse(payload.id, {
+      resources: listResources().map((resource) => ({
+        name: resource.name,
+        uri: resource.uri,
+        mimeType: resource.mimeType,
+        description: resource.description,
+      })),
+    });
+  }
+
+  if (payload.method === "resources/read") {
+    const params = payload.params as { uri?: string } | undefined;
+
+    if (!params?.uri) {
+      return errorResponse(payload.id, -32602, "Missing resource uri.");
+    }
+
+    const resource = readResource(params.uri);
+
+    if (!resource) {
+      return errorResponse(payload.id, -32001, `Resource ${params.uri} was not found.`, 404);
+    }
+
+    return successResponse(payload.id, {
+      contents: [
+        {
+          uri: resource.uri,
+          mimeType: resource.mimeType,
+          text: resource.text,
+        },
+      ],
     });
   }
 
@@ -145,7 +196,10 @@ async function handleMcpRequest(request: Request) {
       const result = await invokeTool(
         params.name as keyof typeof toolRegistry,
         params.arguments,
-        getAuthContext(request.headers),
+        {
+          ...getAuthContext(request.headers),
+          oauthResourceMetadataUrl: `${getBaseUrl(request)}/.well-known/oauth-protected-resource`,
+        },
       );
 
       return successResponse(payload.id, normalizeToolResult(result));
@@ -170,6 +224,10 @@ function jsonResponse(body: unknown, init?: ResponseInit) {
 
 async function handleRequest(request: Request) {
   const { pathname } = new URL(request.url);
+
+  if (pathname === "/.well-known/oauth-protected-resource") {
+    return jsonResponse(getLocalOAuthProtectedResourceMetadata(getBaseUrl(request)));
+  }
 
   if (pathname === "/healthz") {
     return new Response("ok", {

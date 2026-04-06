@@ -1,4 +1,5 @@
 export type AuthContext = {
+  oauthResourceMetadataUrl?: string;
   userId?: string;
   scopes: string[];
 };
@@ -13,12 +14,14 @@ type AuthErrorResponse = {
 
 export function requireScope(context: AuthContext, scope: string): AuthErrorResponse | null {
   if (!context.userId || !context.scopes.includes(scope)) {
+    const resourceMetadataUrl = context.oauthResourceMetadataUrl ?? "http://localhost:3001/.well-known/oauth-protected-resource";
+
     return {
       isError: true,
       content: [{ type: "text", text: "Authentication required." }],
       _meta: {
         "mcp/www_authenticate": [
-          'Bearer resource_metadata="https://mesh.local/.well-known/oauth-protected-resource", error="insufficient_scope", error_description="Please link your account to save interest."',
+          `Bearer resource_metadata="${resourceMetadataUrl}", error="insufficient_scope", error_description="Please link your account to save interest."`,
         ],
       },
     };
@@ -26,4 +29,3 @@ export function requireScope(context: AuthContext, scope: string): AuthErrorResp
 
   return null;
 }
-
