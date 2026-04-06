@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { CareerGraphSchema } from "../../../../packages/shared/src/schemas";
-import { buildCareerGraph } from "../services/career-graph-builder";
+import { CareerGraphSchema } from "../../../../packages/shared/src/schemas.js";
+import { buildCareerGraph } from "../services/career-graph-builder.js";
 
 const artifactSchema = z.object({
   artifactId: z.string(),

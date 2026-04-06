@@ -1,6 +1,6 @@
 import type { z } from "zod";
 
-import type { CareerGraphSchema, EvidenceSchema, GraphSignalSchema } from "../../../../packages/shared/src/schemas";
+import type { CareerGraphSchema, EvidenceSchema, GraphSignalSchema } from "../../../../packages/shared/src/schemas.js";
 
 export type ArtifactSourceType = "resume" | "portfolio" | "user_statement" | "chat_snippet" | "uploaded_file";
 

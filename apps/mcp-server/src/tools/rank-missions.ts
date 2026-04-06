@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { CareerGraphSchema, MissionSchema } from "../../../../packages/shared/src/schemas";
-import { rankMissions } from "../services/match-engine";
+import { CareerGraphSchema, MissionSchema } from "../../../../packages/shared/src/schemas.js";
+import { rankMissions } from "../services/match-engine.js";
 
 const rankingConfigSchema = z.object({
   minimumMustSkillCoverage: z.number().int().min(0).max(100).optional(),

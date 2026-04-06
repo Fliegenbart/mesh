@@ -1,4 +1,4 @@
-import type { MatchScoreBreakdown, RankedMission } from "./match-engine";
+import type { MatchScoreBreakdown, RankedMission } from "./match-engine.js";
 
 type MissionLike = {
   id: string;

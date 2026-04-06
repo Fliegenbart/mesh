@@ -1,17 +1,12 @@
 import type { z } from "zod";
 
-import type { AuthContext } from "./auth/auth-context";
-import { handleBuildCareerGraph } from "./tools/build-career-graph";
-import { buildCareerGraphInputSchema } from "./tools/build-career-graph";
-import { handleExplainMatch } from "./tools/explain-match";
-import { explainMatchInputSchema } from "./tools/explain-match";
-import { handleRankMissions } from "./tools/rank-missions";
-import { rankMissionsInputSchema } from "./tools/rank-missions";
-import { handleRenderRankedMatches } from "./tools/render-ranked-matches";
-import { renderRankedMatchesInputSchema } from "./tools/render-ranked-matches";
-import { handleSaveInterest } from "./tools/save-interest";
-import { saveInterestInputSchema } from "./tools/save-interest";
-import { noAuthSecurity, saveInterestSecurity } from "./auth/security-schemes";
+import type { AuthContext } from "./auth/auth-context.js";
+import { noAuthSecurity, saveInterestSecurity } from "./auth/security-schemes.js";
+import { handleBuildCareerGraph, buildCareerGraphInputSchema } from "./tools/build-career-graph.js";
+import { handleExplainMatch, explainMatchInputSchema } from "./tools/explain-match.js";
+import { handleRankMissions, rankMissionsInputSchema } from "./tools/rank-missions.js";
+import { handleRenderRankedMatches, renderRankedMatchesInputSchema } from "./tools/render-ranked-matches.js";
+import { handleSaveInterest, saveInterestInputSchema } from "./tools/save-interest.js";
 
 type JsonSchema = {
   additionalProperties?: boolean;

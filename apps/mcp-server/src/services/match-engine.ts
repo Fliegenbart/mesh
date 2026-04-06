@@ -3,8 +3,8 @@ import {
   capabilityTaxonomy,
   motivationTaxonomy,
   workstyleTaxonomy,
-} from "../../../../packages/shared/src/taxonomies";
-import { computeMustSkillCoverage, matchWeights, normalizePercent } from "../../../../packages/shared/src/scoring";
+} from "../../../../packages/shared/src/taxonomies.js";
+import { computeMustSkillCoverage, matchWeights, normalizePercent } from "../../../../packages/shared/src/scoring.js";
 
 type CareerGraph = {
   version: "1";

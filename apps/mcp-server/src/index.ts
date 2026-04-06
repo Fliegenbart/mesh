@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import { Buffer } from "node:buffer";
 
-import { createHttpApp } from "./http/app";
+import { createHttpApp } from "./http/app.js";
 
 const app = createHttpApp();
 const port = Number(process.env.PORT ?? 3001);

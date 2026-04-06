@@ -1,6 +1,10 @@
-import type { AuthContext } from "../auth/auth-context";
-import { createServerMetadata, getToolDescriptors, invokeTool, toolRegistry } from "../server";
-import { listResources, readResource } from "../ui/resources";
+import { resolve } from "node:path";
+import { readFile } from "node:fs/promises";
+import { ZodError } from "zod";
+
+import type { AuthContext } from "../auth/auth-context.js";
+import { createServerMetadata, getToolDescriptors, invokeTool, toolRegistry } from "../server.js";
+import { listResources, readResource } from "../ui/resources.js";
 
 type AppResponse = {
   headers: Headers;
@@ -17,6 +21,8 @@ type JsonRpcRequest = {
 };
 
 const MCP_PROTOCOL_VERSION = "2024-11-05";
+const widgetBundlePath = resolve(process.cwd(), "apps/widget/dist/main.js");
+const widgetBundleRoutes = new Set(["/widget/main.js", "/widget/dist/main.js"]);
 
 function errorResponse(id: JsonRpcRequest["id"], code: number, message: string, status = 400) {
   return jsonResponse(
@@ -94,6 +100,17 @@ function getAuthContext(headers: Headers): AuthContext {
 
 function getBaseUrl(request: Request) {
   return new URL(request.url).origin;
+}
+
+function formatValidationError(error: ZodError) {
+  const details = error.issues
+    .map((issue) => {
+      const path = issue.path.length > 0 ? `${issue.path.join(".")}: ` : "";
+      return `${path}${issue.message}`;
+    })
+    .join("; ");
+
+  return details.length > 0 ? `Invalid tool arguments: ${details}` : "Invalid tool arguments.";
 }
 
 function getLocalOAuthProtectedResourceMetadata(baseUrl: string) {
@@ -204,6 +221,10 @@ async function handleMcpRequest(request: Request) {
 
       return successResponse(payload.id, normalizeToolResult(result));
     } catch (error) {
+      if (error instanceof ZodError) {
+        return errorResponse(payload.id, -32602, formatValidationError(error));
+      }
+
       const message = error instanceof Error ? error.message : "Tool call failed.";
 
       return errorResponse(payload.id, -32000, message, 500);
@@ -220,6 +241,26 @@ function jsonResponse(body: unknown, init?: ResponseInit) {
     },
     ...init,
   });
+}
+
+async function handleWidgetAssetRequest() {
+  try {
+    const bundle = await readFile(widgetBundlePath, "utf8");
+
+    return new Response(bundle, {
+      status: 200,
+      headers: {
+        "content-type": "text/javascript; charset=utf-8",
+      },
+    });
+  } catch {
+    return new Response("widget bundle not found", {
+      status: 404,
+      headers: {
+        "content-type": "text/plain; charset=utf-8",
+      },
+    });
+  }
 }
 
 async function handleRequest(request: Request) {
@@ -242,6 +283,10 @@ async function handleRequest(request: Request) {
     return jsonResponse({
       tools: getToolDescriptors(),
     });
+  }
+
+  if (widgetBundleRoutes.has(pathname)) {
+    return handleWidgetAssetRequest();
   }
 
   if (pathname === "/mcp") {

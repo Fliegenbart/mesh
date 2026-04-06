@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { requireScope, type AuthContext } from "../auth/auth-context";
-import { createInterestStore } from "../services/interest-store";
+import { requireScope, type AuthContext } from "../auth/auth-context.js";
+import { createInterestStore } from "../services/interest-store.js";
 
 const interestStore = createInterestStore();
 
@@ -32,4 +32,3 @@ export async function handleSaveInterest(input: unknown, auth: AuthContext) {
     nextStep: parsed.disposition === "request_intro_draft" ? "Prepare intro draft" : "Saved for later",
   };
 }
-

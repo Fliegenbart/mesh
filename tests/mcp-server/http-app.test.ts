@@ -1,6 +1,35 @@
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+
 import { describe, expect, it } from "vitest";
 
 import { createHttpApp } from "../../apps/mcp-server/src/http/app";
+
+const widgetBundlePath = fileURLToPath(new URL("../../apps/widget/dist/main.js", import.meta.url));
+
+async function withWidgetBundle(bundleText: string, run: () => Promise<void>) {
+  let previousBundle: Buffer | null = null;
+
+  try {
+    previousBundle = await readFile(widgetBundlePath);
+  } catch {
+    previousBundle = null;
+  }
+
+  await mkdir(fileURLToPath(new URL("../../apps/widget/dist", import.meta.url)), { recursive: true });
+  await writeFile(widgetBundlePath, bundleText, "utf8");
+
+  try {
+    await run();
+  } finally {
+    if (previousBundle) {
+      await writeFile(widgetBundlePath, previousBundle);
+      return;
+    }
+
+    await rm(widgetBundlePath, { force: true });
+  }
+}
 
 describe("http app", () => {
   it("exposes a health endpoint and the mesh tool registry", async () => {
@@ -290,7 +319,7 @@ describe("http app", () => {
       uri: "ui://mesh/ranked-matches.html",
     });
     expect(resourceReadBody.result.contents[0].text).toContain("<div id=\"root\"></div>");
-    expect(resourceReadBody.result.contents[0].text).toContain("/widget/dist/main.js");
+    expect(resourceReadBody.result.contents[0].text).toContain("/widget/main.js");
   });
 
   it("exposes local oauth resource metadata for development auth simulation", async () => {
@@ -307,5 +336,61 @@ describe("http app", () => {
     expect(body.resource).toBe("http://localhost:3001");
     expect(body.authorization_servers).toEqual(["http://localhost:3001/dev/oauth"]);
     expect(body.scopes_supported).toContain("mesh.interest.write");
+  });
+
+  it("serves the widget bundle from the public widget route", async () => {
+    await withWidgetBundle("console.log('mesh widget bundle');", async () => {
+      const app = createHttpApp();
+
+      const widget = await app.request("/widget/main.js");
+      const legacyWidget = await app.request("/widget/dist/main.js");
+
+      expect(widget.status).toBe(200);
+      expect(await widget.text()).toContain("mesh widget bundle");
+      expect(widget.headers.get("content-type")).toContain("text/javascript");
+
+      expect(legacyWidget.status).toBe(200);
+      expect(await legacyWidget.text()).toContain("mesh widget bundle");
+    });
+  });
+
+  it("maps invalid tool arguments to invalid params errors", async () => {
+    const app = createHttpApp();
+
+    const response = await app.request("/mcp", {
+      method: "POST",
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 8,
+        method: "tools/call",
+        params: {
+          name: "build_career_graph",
+          arguments: {
+            artifacts: [],
+          },
+        },
+      }),
+      headers: {
+        "content-type": "application/json",
+      },
+    });
+    const body = (await response.json()) as {
+      error: {
+        code: number;
+        message: string;
+      };
+      id: number;
+      jsonrpc: string;
+    };
+
+    expect(response.status).toBe(400);
+    expect(body).toMatchObject({
+      jsonrpc: "2.0",
+      id: 8,
+      error: {
+        code: -32602,
+      },
+    });
+    expect(body.error.message).toContain("Invalid tool arguments");
   });
 });

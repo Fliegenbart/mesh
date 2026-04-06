@@ -3,8 +3,8 @@ import {
   capabilityTaxonomy,
   motivationTaxonomy,
   workstyleTaxonomy,
-} from "../../../../packages/shared/src/taxonomies";
-import { CareerGraphSchema, EvidenceSchema, GraphSignalSchema } from "../../../../packages/shared/src/schemas";
+} from "../../../../packages/shared/src/taxonomies.js";
+import { CareerGraphSchema, EvidenceSchema, GraphSignalSchema } from "../../../../packages/shared/src/schemas.js";
 
 import type {
   CareerGraph,
@@ -14,7 +14,7 @@ import type {
   Evidence,
   GraphSignal,
   SourceAuditRecord,
-} from "../domain/types";
+} from "../domain/types.js";
 
 const taxonomyGroups: Array<Record<string, readonly string[]>> = [
   capabilityTaxonomy,

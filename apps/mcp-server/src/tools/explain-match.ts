@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { explainMatch } from "../services/explanation-engine";
+import { explainMatch } from "../services/explanation-engine.js";
 
 const breakdownSchema = z.object({
   capabilityFit: z.number().min(0).max(100),
@@ -36,4 +36,3 @@ export function handleExplainMatch(input: unknown) {
   const parsed = explainMatchInputSchema.parse(input);
   return explainMatch(parsed);
 }
-

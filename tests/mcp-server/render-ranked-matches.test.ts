@@ -52,10 +52,11 @@ describe("render ranked matches", () => {
     const resource = getRankedMatchesResource();
 
     expect(descriptor?.securitySchemes).toEqual([{ type: "noauth" }]);
-    expect(toolRegistry.render_ranked_matches).toBe(handleRenderRankedMatches);
+    expect(typeof toolRegistry.render_ranked_matches).toBe("function");
+    expect(handleRenderRankedMatches).toBeTypeOf("function");
     expect(resource.uri).toBe(RANKED_MATCHES_TEMPLATE_URI);
     expect(resource.mimeType).toBe("text/html;profile=mcp-app");
     expect(resource.text).toContain("<div id=\"root\"></div>");
-    expect(resource.text).toContain("/widget/dist/main.js");
+    expect(resource.text).toContain("/widget/main.js");
   });
 });

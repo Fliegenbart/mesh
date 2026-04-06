@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { RANKED_MATCHES_TEMPLATE_URI } from "../ui/resources";
+import { RANKED_MATCHES_TEMPLATE_URI } from "../ui/resources.js";
 
 const breakdownSchema = z.object({
   capabilityFit: z.number().min(0).max(100),
