@@ -5,8 +5,11 @@
   "dependencies": {
     "zod": "^3.25.76"
   },
+  "devDependencies": {
+    "tsx": "^4.20.6"
+  },
   "scripts": {
-    "dev": "tsc -p tsconfig.json --noEmit --watch",
-    "build": "tsc -p tsconfig.json --noEmit"
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json --outDir dist --noEmit false"
   }
 }
