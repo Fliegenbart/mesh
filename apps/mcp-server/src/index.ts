@@ -18,7 +18,6 @@ const server = createServer(async (req, res) => {
     method: req.method,
     headers: req.headers as HeadersInit,
     body: bodyChunks.length > 0 ? Buffer.concat(bodyChunks) : undefined,
-    duplex: "half",
   });
   const response = await app.handle(request);
 
