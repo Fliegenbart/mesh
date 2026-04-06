@@ -38,6 +38,8 @@ type Mission = {
 type RankingConfig = {
   minimumMustSkillCoverage?: number;
   timezoneOverlapGraceHours?: number;
+  preferredLanguages?: string[];
+  acceptedContractModels?: string[];
 };
 
 export type RankMissionsInput = {
@@ -79,8 +81,6 @@ export type RankMissionsResult = {
 };
 
 const scoringVersion = "v1";
-const defaultPreferredLanguages = ["en"];
-const defaultAcceptedContractModels = ["full-time"];
 const defaultMinimumMustSkillCoverage = 40;
 const defaultTimezoneOverlapGraceHours = 4;
 
@@ -196,37 +196,30 @@ function hasLanguageMatch(mission: Mission, preferredLanguages: string[]) {
 }
 
 function hasContractMatch(mission: Mission, acceptedContractModels: string[]) {
-  return mission.contractModel.some((model) => acceptedContractModels.includes(model));
+  const accepted = acceptedContractModels.map((model) => model.toLowerCase());
+
+  if (accepted.length === 0) {
+    return true;
+  }
+
+  return mission.contractModel.some((model) => accepted.includes(model.toLowerCase()));
 }
 
 function buildTopReasons(breakdown: MatchScoreBreakdown) {
-  const reasons: string[] = [];
+  const contributions: Array<{ score: number; reason: string; order: number }> = [
+    { score: breakdown.capabilityFit, reason: "Strong capability overlap", order: 1 },
+    { score: breakdown.motivationFit, reason: "Mission motivation fit is strong", order: 2 },
+    { score: breakdown.workstyleFit, reason: "Workstyle matches the mission", order: 3 },
+    { score: breakdown.aiLeverageFit, reason: "AI operating style aligns", order: 4 },
+    { score: breakdown.teamContextFit, reason: "Team context looks compatible", order: 5 },
+    { score: breakdown.practicalFit, reason: "Practical constraints are acceptable", order: 6 },
+  ];
 
-  if (breakdown.capabilityFit > 0) {
-    reasons.push("Strong capability overlap");
-  }
-
-  if (breakdown.workstyleFit > 0) {
-    reasons.push("Workstyle matches the mission");
-  }
-
-  if (breakdown.aiLeverageFit > 0) {
-    reasons.push("AI operating style aligns");
-  }
-
-  if (breakdown.motivationFit > 0) {
-    reasons.push("Mission motivation fit is strong");
-  }
-
-  if (breakdown.teamContextFit > 0) {
-    reasons.push("Team context looks compatible");
-  }
-
-  if (breakdown.practicalFit > 0) {
-    reasons.push("Practical constraints are acceptable");
-  }
-
-  return reasons.slice(0, 2);
+  return contributions
+    .filter((item) => item.score > 0)
+    .sort((left, right) => right.score - left.score || left.order - right.order)
+    .slice(0, 2)
+    .map((item) => item.reason);
 }
 
 function buildWatchouts(breakdown: MatchScoreBreakdown, hardFilterStatus: RankedMission["hardFilterStatus"], timezoneOverlapGraceHours: number, overlapHours: number) {
@@ -262,8 +255,8 @@ function buildSuggestedQuestions(hardFilterStatus: RankedMission["hardFilterStat
 export function rankMissions(input: RankMissionsInput): RankMissionsResult {
   const minimumMustSkillCoverage = input.rankingConfig?.minimumMustSkillCoverage ?? defaultMinimumMustSkillCoverage;
   const timezoneOverlapGraceHours = input.rankingConfig?.timezoneOverlapGraceHours ?? defaultTimezoneOverlapGraceHours;
-  const preferredLanguages = defaultPreferredLanguages;
-  const acceptedContractModels = defaultAcceptedContractModels;
+  const preferredLanguages = input.rankingConfig?.preferredLanguages ?? [];
+  const acceptedContractModels = input.rankingConfig?.acceptedContractModels ?? [];
 
   const graphCapabilityKeys = new Set(input.careerGraph.capability.map((signal) => signal.key));
   const graphWorkstyleKeys = new Set(input.careerGraph.workstyle.map((signal) => signal.key));
@@ -356,7 +349,7 @@ export function rankMissions(input: RankMissionsInput): RankMissionsResult {
       confidenceScore: input.careerGraph.confidence.overall,
       topReasons,
       watchouts,
-      suggestedQuestions: buildSuggestedQuestions(hardFilterStatus, []),
+      suggestedQuestions: buildSuggestedQuestions(hardFilterStatus, reasons),
       breakdown: {
         capabilityFit,
         workstyleFit,

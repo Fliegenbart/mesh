@@ -6,6 +6,8 @@ import { rankMissions } from "../services/match-engine";
 const rankingConfigSchema = z.object({
   minimumMustSkillCoverage: z.number().int().min(0).max(100).optional(),
   timezoneOverlapGraceHours: z.number().int().min(0).max(24).optional(),
+  preferredLanguages: z.array(z.string().min(1)).optional(),
+  acceptedContractModels: z.array(z.enum(["full-time", "contract", "part-time", "advisory"])).optional(),
 }).optional();
 
 export const rankMissionsInputSchema = z.object({

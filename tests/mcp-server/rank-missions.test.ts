@@ -85,14 +85,60 @@ describe("rankMissions", () => {
       suggestedQuestions: expect.any(Array),
       breakdown: expect.any(Object),
     });
+    expect(output.results[0]?.topReasons).toEqual([
+      "Strong capability overlap",
+      "Mission motivation fit is strong",
+    ]);
     expect(output.results[0]?.matchScore).toBeGreaterThan(70);
     expect(output.results[1]?.missionId).toBe("mission-borderline");
     expect(output.results[1]?.hardFilterStatus).toBe("watch");
     expect(output.filteredOut).toHaveLength(1);
     expect(output.filteredOut[0]).toMatchObject({
       missionId: "mission-bad",
-      reasons: expect.arrayContaining(["language_mismatch", "contract_mismatch", "timezone_overlap_below_grace", "must_skill_coverage_below_threshold"]),
+      reasons: ["must_skill_coverage_below_threshold", "timezone_overlap_below_grace"],
     });
     expect(output.scoringVersion).toBe("v1");
+  });
+
+  it("does not hard-filter language or contract when no preferences are provided", () => {
+    const output = rankMissions({
+      careerGraph: {
+        version: "1",
+        capability: [
+          { key: "systems_thinking", label: "Systems thinking", weight: 1, evidenceIds: ["e1"], confidence: 0.9 },
+        ],
+        workstyle: [],
+        aiLeverage: [],
+        motivation: [],
+        evidence: [],
+        confidence: {
+          overall: 80,
+          capability: 80,
+          workstyle: 80,
+          aiLeverage: 80,
+          motivation: 80,
+        },
+      },
+      missions: [
+        {
+          id: "mission-open",
+          title: "Open mission",
+          problemStatement: "Systems work for a multilingual team.",
+          desiredOutcomes: ["Better execution"],
+          teamContext: ["Async-first team"],
+          requiredSkills: [
+            { key: "systems_thinking", label: "Systems thinking", importance: "must" },
+          ],
+          aiMaturity: "high",
+          language: ["ja"],
+          timezone: { primary: "Europe/Berlin", minOverlapHours: 5 },
+          contractModel: ["contract"],
+        },
+      ],
+    });
+
+    expect(output.results).toHaveLength(1);
+    expect(output.filteredOut).toHaveLength(0);
+    expect(output.results[0]?.missionId).toBe("mission-open");
   });
 });
