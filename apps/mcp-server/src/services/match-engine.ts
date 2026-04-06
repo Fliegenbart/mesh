@@ -37,8 +37,7 @@ type Mission = {
 
 type RankingConfig = {
   minimumMustSkillCoverage?: number;
-  preferredLanguages?: string[];
-  acceptedContractModels?: string[];
+  timezoneOverlapGraceHours?: number;
 };
 
 export type RankMissionsInput = {
@@ -59,17 +58,18 @@ export type MatchScoreBreakdown = {
 
 export type RankedMission = {
   missionId: string;
-  title: string;
+  hardFilterStatus: "pass" | "watch" | "fail";
   matchScore: number;
   confidenceScore: number;
+  topReasons: string[];
+  watchouts: string[];
+  suggestedQuestions: string[];
   breakdown: MatchScoreBreakdown;
 };
 
 export type FilteredMission = {
   missionId: string;
-  title: string;
   reasons: string[];
-  mustSkillCoverage: number;
 };
 
 export type RankMissionsResult = {
@@ -81,10 +81,19 @@ export type RankMissionsResult = {
 const scoringVersion = "v1";
 const defaultPreferredLanguages = ["en"];
 const defaultAcceptedContractModels = ["full-time"];
-const defaultMinimumMustSkillCoverage = 60;
+const defaultMinimumMustSkillCoverage = 40;
+const defaultTimezoneOverlapGraceHours = 4;
 
 function normalizeText(parts: string[]) {
   return parts.join(" ").toLowerCase();
+}
+
+function normalizeLanguageTag(language: string) {
+  return language.toLowerCase().replace("_", "-");
+}
+
+function languageBaseTag(language: string) {
+  return normalizeLanguageTag(language).split("-")[0] ?? "";
 }
 
 function hasAnyTerm(text: string, terms: readonly string[]) {
@@ -126,12 +135,21 @@ function scoreAiLeverage(mission: Mission, graphSignals: Array<{ key: string }>)
 
 function scoreCapabilityFit(mission: Mission, graphCapabilityKeys: Set<string>) {
   const relevantSkills = mission.requiredSkills.filter((skill) => skill.importance !== "nice");
-  if (relevantSkills.length === 0) {
+  const totalWeight = relevantSkills.reduce((sum, skill) => sum + (skill.importance === "must" ? 1 : 0.6), 0);
+
+  if (totalWeight === 0) {
     return 0;
   }
 
-  const matchedSkills = relevantSkills.filter((skill) => graphCapabilityKeys.has(skill.key));
-  return scoreWeightedRatio(matchedSkills.length / relevantSkills.length, matchWeights.capabilityFit);
+  const matchedWeight = relevantSkills.reduce((sum, skill) => {
+    if (!graphCapabilityKeys.has(skill.key)) {
+      return sum;
+    }
+
+    return sum + (skill.importance === "must" ? 1 : 0.6);
+  }, 0);
+
+  return scoreWeightedRatio(matchedWeight / totalWeight, matchWeights.capabilityFit);
 }
 
 function scoreTeamContextFit(mission: Mission, graphWorkstyleSignals: Array<{ key: string }>, graphCapabilitySignals: Array<{ key: string }>) {
@@ -149,7 +167,7 @@ function scoreTeamContextFit(mission: Mission, graphWorkstyleSignals: Array<{ ke
 
 function scorePracticalFit(mission: Mission) {
   const overlapHours = mission.timezone.minOverlapHours ?? 0;
-  const ratio = overlapHours >= 4 ? 1 : overlapHours >= 3 ? 0.8 : overlapHours >= 2 ? 0.6 : 0.3;
+  const ratio = overlapHours >= 6 ? 1 : overlapHours >= 5 ? 0.9 : overlapHours >= 4 ? 0.8 : overlapHours >= 3 ? 0.6 : 0.3;
 
   return scoreWeightedRatio(ratio, matchWeights.practicalFit);
 }
@@ -163,35 +181,103 @@ function scorePenalty(mustSkillCoverage: number) {
 }
 
 function hasLanguageMatch(mission: Mission, preferredLanguages: string[]) {
-  return mission.language.some((language) => preferredLanguages.includes(language));
+  const preferred = preferredLanguages.map(normalizeLanguageTag);
+
+  if (preferred.length === 0) {
+    return true;
+  }
+
+  return mission.language.some((language) => {
+    const normalized = normalizeLanguageTag(language);
+    const base = languageBaseTag(language);
+
+    return preferred.some((required) => required === normalized || required === base || languageBaseTag(required) === base);
+  });
 }
 
 function hasContractMatch(mission: Mission, acceptedContractModels: string[]) {
   return mission.contractModel.some((model) => acceptedContractModels.includes(model));
 }
 
+function buildTopReasons(breakdown: MatchScoreBreakdown) {
+  const reasons: string[] = [];
+
+  if (breakdown.capabilityFit > 0) {
+    reasons.push("Strong capability overlap");
+  }
+
+  if (breakdown.workstyleFit > 0) {
+    reasons.push("Workstyle matches the mission");
+  }
+
+  if (breakdown.aiLeverageFit > 0) {
+    reasons.push("AI operating style aligns");
+  }
+
+  if (breakdown.motivationFit > 0) {
+    reasons.push("Mission motivation fit is strong");
+  }
+
+  if (breakdown.teamContextFit > 0) {
+    reasons.push("Team context looks compatible");
+  }
+
+  if (breakdown.practicalFit > 0) {
+    reasons.push("Practical constraints are acceptable");
+  }
+
+  return reasons.slice(0, 2);
+}
+
+function buildWatchouts(breakdown: MatchScoreBreakdown, hardFilterStatus: RankedMission["hardFilterStatus"], timezoneOverlapGraceHours: number, overlapHours: number) {
+  const watchouts: string[] = [];
+
+  if (hardFilterStatus === "watch") {
+    watchouts.push(`Timezone overlap is borderline at ${overlapHours}h (grace ${timezoneOverlapGraceHours}h)`);
+  }
+
+  if (breakdown.penalties > 0) {
+    watchouts.push("Partial must-skill coverage leaves some risk");
+  }
+
+  if (breakdown.practicalFit > 0 && breakdown.practicalFit < matchWeights.practicalFit) {
+    watchouts.push("Practical fit is not ideal");
+  }
+
+  return watchouts;
+}
+
+function buildSuggestedQuestions(hardFilterStatus: RankedMission["hardFilterStatus"], filteredReasons: string[]) {
+  if (hardFilterStatus === "watch") {
+    return ["Is the timezone overlap enough for the day-to-day cadence?"];
+  }
+
+  if (filteredReasons.length > 0) {
+    return ["Which hard constraint is negotiable, if any?"];
+  }
+
+  return [];
+}
+
 export function rankMissions(input: RankMissionsInput): RankMissionsResult {
-  const preferredLanguages = input.rankingConfig?.preferredLanguages ?? defaultPreferredLanguages;
-  const acceptedContractModels = input.rankingConfig?.acceptedContractModels ?? defaultAcceptedContractModels;
   const minimumMustSkillCoverage = input.rankingConfig?.minimumMustSkillCoverage ?? defaultMinimumMustSkillCoverage;
+  const timezoneOverlapGraceHours = input.rankingConfig?.timezoneOverlapGraceHours ?? defaultTimezoneOverlapGraceHours;
+  const preferredLanguages = defaultPreferredLanguages;
+  const acceptedContractModels = defaultAcceptedContractModels;
 
   const graphCapabilityKeys = new Set(input.careerGraph.capability.map((signal) => signal.key));
   const graphWorkstyleKeys = new Set(input.careerGraph.workstyle.map((signal) => signal.key));
   const graphAiLeverageKeys = new Set(input.careerGraph.aiLeverage.map((signal) => signal.key));
   const graphMotivationKeys = new Set(input.careerGraph.motivation.map((signal) => signal.key));
-  const graphKeys = [
-    ...graphCapabilityKeys,
-    ...graphWorkstyleKeys,
-    ...graphAiLeverageKeys,
-    ...graphMotivationKeys,
-  ];
 
   const results: RankedMission[] = [];
   const filteredOut: FilteredMission[] = [];
 
   for (const mission of input.missions) {
-    const mustSkillCoverage = computeMustSkillCoverage(graphKeys, mission.requiredSkills);
+    const mustSkillCoverage = computeMustSkillCoverage([...graphCapabilityKeys], mission.requiredSkills);
+    const overlapHours = mission.timezone.minOverlapHours ?? 0;
     const reasons: string[] = [];
+    let hardFilterStatus: RankedMission["hardFilterStatus"] = "pass";
 
     if (!hasLanguageMatch(mission, preferredLanguages)) {
       reasons.push("language_mismatch");
@@ -205,14 +291,20 @@ export function rankMissions(input: RankMissionsInput): RankMissionsResult {
       reasons.push("must_skill_coverage_below_threshold");
     }
 
+    if (overlapHours < timezoneOverlapGraceHours) {
+      reasons.push("timezone_overlap_below_grace");
+    }
+
     if (reasons.length > 0) {
       filteredOut.push({
         missionId: mission.id,
-        title: mission.title,
         reasons,
-        mustSkillCoverage,
       });
       continue;
+    }
+
+    if (overlapHours === timezoneOverlapGraceHours) {
+      hardFilterStatus = "watch";
     }
 
     const capabilityFit = scoreCapabilityFit(mission, graphCapabilityKeys);
@@ -224,21 +316,47 @@ export function rankMissions(input: RankMissionsInput): RankMissionsResult {
     );
     const aiLeverageFit = scoreAiLeverage(mission, input.careerGraph.aiLeverage);
     const motivationFit = scoreSignalOverlap(
-      normalizeText([mission.title, mission.problemStatement, ...mission.desiredOutcomes, ...mission.teamContext]),
+      normalizeText([mission.problemStatement, ...mission.desiredOutcomes, ...mission.teamContext]),
       input.careerGraph.motivation,
       motivationTaxonomy,
       matchWeights.motivationFit,
     );
     const teamContextFit = scoreTeamContextFit(mission, input.careerGraph.workstyle, input.careerGraph.capability);
     const practicalFit = scorePracticalFit(mission);
-    const penalties = scorePenalty(mustSkillCoverage);
+    const penalties = scorePenalty(mustSkillCoverage) + (hardFilterStatus === "watch" ? 3 : 0);
     const matchScore = Math.max(0, Math.min(100, capabilityFit + workstyleFit + aiLeverageFit + motivationFit + teamContextFit + practicalFit - penalties));
+    const topReasons = buildTopReasons({
+      capabilityFit,
+      workstyleFit,
+      aiLeverageFit,
+      motivationFit,
+      teamContextFit,
+      practicalFit,
+      penalties,
+    });
+    const watchouts = buildWatchouts(
+      {
+        capabilityFit,
+        workstyleFit,
+        aiLeverageFit,
+        motivationFit,
+        teamContextFit,
+        practicalFit,
+        penalties,
+      },
+      hardFilterStatus,
+      timezoneOverlapGraceHours,
+      overlapHours,
+    );
 
     results.push({
       missionId: mission.id,
-      title: mission.title,
+      hardFilterStatus,
       matchScore,
       confidenceScore: input.careerGraph.confidence.overall,
+      topReasons,
+      watchouts,
+      suggestedQuestions: buildSuggestedQuestions(hardFilterStatus, []),
       breakdown: {
         capabilityFit,
         workstyleFit,

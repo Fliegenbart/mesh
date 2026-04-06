@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { rankMissions } from "../../apps/mcp-server/src/services/match-engine";
 
 describe("rankMissions", () => {
-  it("ranks the compatible mission first and filters the incompatible one", () => {
+  it("ranks the compatible mission first, filters impossible missions, and exposes the agreed result shape", () => {
     const output = rankMissions({
       careerGraph: {
         version: "1",
@@ -40,6 +40,20 @@ describe("rankMissions", () => {
             { key: "ai_workflow_design", label: "AI workflow design", importance: "should" },
           ],
           aiMaturity: "high",
+          language: ["EN-US"],
+          timezone: { primary: "Europe/Berlin", minOverlapHours: 5 },
+          contractModel: ["full-time"],
+        },
+        {
+          id: "mission-borderline",
+          title: "Borderline mission",
+          problemStatement: "Good work, but the timezone overlap is barely enough.",
+          desiredOutcomes: ["Reasonable collaboration"],
+          teamContext: ["Async-first team"],
+          requiredSkills: [
+            { key: "systems_thinking", label: "Systems thinking", importance: "must" },
+          ],
+          aiMaturity: "high",
           language: ["en"],
           timezone: { primary: "Europe/Berlin", minOverlapHours: 4 },
           contractModel: ["full-time"],
@@ -53,15 +67,32 @@ describe("rankMissions", () => {
           requiredSkills: [{ key: "sales", label: "Sales", importance: "must" }],
           aiMaturity: "low",
           language: ["ja"],
-          timezone: { primary: "Asia/Tokyo", minOverlapHours: 8 },
+          timezone: { primary: "Asia/Tokyo", minOverlapHours: 1 },
           contractModel: ["contract"],
         },
       ],
+      rankingConfig: {
+        minimumMustSkillCoverage: 40,
+        timezoneOverlapGraceHours: 4,
+      },
     });
 
-    expect(output.results[0]?.missionId).toBe("mission-good");
+    expect(output.results[0]).toMatchObject({
+      missionId: "mission-good",
+      hardFilterStatus: "pass",
+      topReasons: expect.any(Array),
+      watchouts: expect.any(Array),
+      suggestedQuestions: expect.any(Array),
+      breakdown: expect.any(Object),
+    });
     expect(output.results[0]?.matchScore).toBeGreaterThan(70);
-    expect(output.filteredOut.map((item) => item.missionId)).toContain("mission-bad");
+    expect(output.results[1]?.missionId).toBe("mission-borderline");
+    expect(output.results[1]?.hardFilterStatus).toBe("watch");
+    expect(output.filteredOut).toHaveLength(1);
+    expect(output.filteredOut[0]).toMatchObject({
+      missionId: "mission-bad",
+      reasons: expect.arrayContaining(["language_mismatch", "contract_mismatch", "timezone_overlap_below_grace", "must_skill_coverage_below_threshold"]),
+    });
     expect(output.scoringVersion).toBe("v1");
   });
 });
