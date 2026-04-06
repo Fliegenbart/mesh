@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { CareerGraphSchema } from "../../packages/shared/src/schemas";
 import { buildCareerGraph } from "../../apps/mcp-server/src/services/career-graph-builder";
+import { handleBuildCareerGraph } from "../../apps/mcp-server/src/tools/build-career-graph";
 
 describe("buildCareerGraph", () => {
   it("extracts structured signals from approved artifacts", () => {
@@ -32,5 +34,86 @@ describe("buildCareerGraph", () => {
     expect(result.sourceAudit).toHaveLength(2);
     expect(result.missingSignals).toEqual([]);
     expect(result.confidence.overall).toBeGreaterThan(0);
+  });
+
+  it("keeps merge evidence ids unique and preserves existing data", () => {
+    const existingGraph = CareerGraphSchema.parse({
+      version: "1",
+      capability: [],
+      workstyle: [],
+      aiLeverage: [],
+      motivation: [],
+      evidence: [
+        {
+          id: "evidence-1",
+          sourceType: "resume",
+          label: "Existing resume",
+          excerpt: "Existing evidence",
+          approved: true,
+          confidence: 0.9,
+          artifactId: "existing-1",
+        },
+      ],
+      confidence: {
+        overall: 25,
+        capability: 0,
+        workstyle: 0,
+        aiLeverage: 0,
+        motivation: 0,
+      },
+    });
+
+    const result = buildCareerGraph({
+      artifacts: [
+        {
+          artifactId: "resume-2",
+          sourceType: "resume",
+          label: "Resume",
+          text: "Built async operating systems and designed AI workflows.",
+          approved: true,
+        },
+      ],
+      existingCareerGraph: existingGraph,
+      mode: "merge",
+    });
+
+    const evidenceIds = result.careerGraph.evidence.map((item) => item.id);
+
+    expect(evidenceIds).toContain("evidence-1");
+    expect(evidenceIds).toContain("merge-evidence-2-resume-2");
+    expect(new Set(evidenceIds).size).toBe(evidenceIds.length);
+  });
+
+  it("rejects merge mode without a valid existing career graph at the tool boundary", () => {
+    expect(() =>
+      handleBuildCareerGraph({
+        artifacts: [
+          {
+            artifactId: "resume-3",
+            sourceType: "resume",
+            label: "Resume",
+            text: "Built async operating systems and mission-focused workflows.",
+            approved: true,
+          },
+        ],
+        mode: "merge",
+      }),
+    ).toThrow();
+
+    expect(() =>
+      handleBuildCareerGraph({
+        artifacts: [
+          {
+            artifactId: "resume-4",
+            sourceType: "resume",
+            label: "Resume",
+            text: "Built async operating systems and mission-focused workflows.",
+            approved: true,
+          },
+        ],
+        existingCareerGraph: { version: "1" },
+        mode: "merge",
+      }),
+    ).toThrow();
   });
 });

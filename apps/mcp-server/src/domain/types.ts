@@ -12,11 +12,21 @@ export type CareerGraphArtifact = {
   approved: true;
 };
 
-export type CareerGraphBuilderInput = {
+type CareerGraphBuilderBaseInput = {
   artifacts: CareerGraphArtifact[];
-  existingCareerGraph?: unknown;
-  mode: "replace" | "merge";
 };
+
+export type CareerGraphBuilderReplaceInput = CareerGraphBuilderBaseInput & {
+  mode: "replace";
+  existingCareerGraph?: undefined;
+};
+
+export type CareerGraphBuilderMergeInput = CareerGraphBuilderBaseInput & {
+  mode: "merge";
+  existingCareerGraph: CareerGraph;
+};
+
+export type CareerGraphBuilderInput = CareerGraphBuilderReplaceInput | CareerGraphBuilderMergeInput;
 
 export type Evidence = z.infer<typeof EvidenceSchema>;
 export type GraphSignal = z.infer<typeof GraphSignalSchema>;

@@ -32,6 +32,14 @@ function excerptText(text: string) {
   return compact.length > 180 ? `${compact.slice(0, 177)}...` : compact;
 }
 
+function toEvidenceId(mode: CareerGraphBuilderInput["mode"], artifactId: string, index: number, existingEvidenceCount: number) {
+  if (mode === "merge") {
+    return `merge-evidence-${existingEvidenceCount + index + 1}-${artifactId}`;
+  }
+
+  return `evidence-${index + 1}`;
+}
+
 function labelFromKey(key: string) {
   return key
     .split("_")
@@ -51,9 +59,14 @@ function getMatchedSignalKeys(text: string, taxonomy: Record<string, readonly st
     .map(([key]) => key);
 }
 
-function buildEvidence(artifact: CareerGraphArtifact, index: number): Evidence {
+function buildEvidence(
+  artifact: CareerGraphArtifact,
+  index: number,
+  mode: CareerGraphBuilderInput["mode"],
+  existingEvidenceCount: number,
+): Evidence {
   return EvidenceSchema.parse({
-    id: `evidence-${index + 1}`,
+    id: toEvidenceId(mode, artifact.artifactId, index, existingEvidenceCount),
     sourceType: artifact.sourceType,
     label: artifact.label,
     excerpt: excerptText(artifact.text ?? artifact.label),
@@ -182,7 +195,14 @@ function buildMissingSignals(careerGraph: CareerGraph) {
 
 export function buildCareerGraph(input: CareerGraphBuilderInput): CareerGraphBuildResult {
   const approvedArtifacts = input.artifacts.filter((artifact) => artifact.approved);
-  const evidence = approvedArtifacts.map((artifact, index) => buildEvidence(artifact, index));
+  const existingGraphResult = input.mode === "merge" ? CareerGraphSchema.safeParse(input.existingCareerGraph) : null;
+
+  if (input.mode === "merge" && !existingGraphResult?.success) {
+    throw new Error("buildCareerGraph merge mode requires a valid existingCareerGraph");
+  }
+
+  const existingEvidenceCount = existingGraphResult?.success ? existingGraphResult.data.evidence.length : 0;
+  const evidence = approvedArtifacts.map((artifact, index) => buildEvidence(artifact, index, input.mode, existingEvidenceCount));
   const evidenceByArtifactId = new Map(
     approvedArtifacts.map((artifact, index) => [artifact.artifactId, evidence[index]] as const),
   );
@@ -207,18 +227,14 @@ export function buildCareerGraph(input: CareerGraphBuilderInput): CareerGraphBui
   const aiLeverage = buildSignals(aiLeverageTaxonomy, artifactMatches, evidenceByArtifactId);
   const motivation = buildSignals(motivationTaxonomy, artifactMatches, evidenceByArtifactId);
 
-  const parsedExisting = input.mode === "merge"
-    ? CareerGraphSchema.safeParse(input.existingCareerGraph)
-    : null;
-
   const careerGraph = CareerGraphSchema.parse({
     version: "1",
-    capability: parsedExisting?.success ? mergeSignals(parsedExisting.data.capability, capability) : capability,
-    workstyle: parsedExisting?.success ? mergeSignals(parsedExisting.data.workstyle, workstyle) : workstyle,
-    aiLeverage: parsedExisting?.success ? mergeSignals(parsedExisting.data.aiLeverage, aiLeverage) : aiLeverage,
-    motivation: parsedExisting?.success ? mergeSignals(parsedExisting.data.motivation, motivation) : motivation,
-    evidence: parsedExisting?.success
-      ? [...parsedExisting.data.evidence, ...evidence]
+    capability: existingGraphResult?.success ? mergeSignals(existingGraphResult.data.capability, capability) : capability,
+    workstyle: existingGraphResult?.success ? mergeSignals(existingGraphResult.data.workstyle, workstyle) : workstyle,
+    aiLeverage: existingGraphResult?.success ? mergeSignals(existingGraphResult.data.aiLeverage, aiLeverage) : aiLeverage,
+    motivation: existingGraphResult?.success ? mergeSignals(existingGraphResult.data.motivation, motivation) : motivation,
+    evidence: existingGraphResult?.success
+      ? [...existingGraphResult.data.evidence, ...evidence]
       : evidence,
     confidence: {
       overall: 0,
