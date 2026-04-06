@@ -10,11 +10,13 @@ Mesh is a small local ChatGPT app prototype for building a career graph, ranking
 4. Check the local server:
    - `http://localhost:3001/healthz`
    - `http://localhost:3001/debug/tools`
-   - `http://localhost:3001/mcp`
+   - `http://localhost:3001/mcp` with a `POST` JSON body
 
 ## HTTPS tunneling for ChatGPT
 
 ChatGPT needs an HTTPS URL for the MCP endpoint.
+
+This project currently exposes a small MCP-style JSON-RPC endpoint on `/mcp` for local development. It supports `initialize`, `tools/list`, and `tools/call`.
 
 1. Keep `pnpm dev:mcp` running on port `3001`.
 2. Open a tunnel:
