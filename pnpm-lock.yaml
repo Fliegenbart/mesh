@@ -57,6 +57,9 @@ importers:
       jsdom:
         specifier: ^26.1.0
         version: 26.1.0
+      vite:
+        specifier: ^7.3.2
+        version: 7.3.2(@types/node@24.12.2)
 
   packages/shared:
     dependencies:

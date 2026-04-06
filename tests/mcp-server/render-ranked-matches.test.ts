@@ -56,5 +56,6 @@ describe("render ranked matches", () => {
     expect(resource.uri).toBe(RANKED_MATCHES_TEMPLATE_URI);
     expect(resource.mimeType).toBe("text/html;profile=mcp-app");
     expect(resource.text).toContain("<div id=\"root\"></div>");
+    expect(resource.text).toContain("/widget/dist/main.js");
   });
 });

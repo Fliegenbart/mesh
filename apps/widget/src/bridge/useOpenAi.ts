@@ -19,15 +19,17 @@ export function readToolOutput<T>() {
 
 export function useOpenAi<T>() {
   const [toolOutput, setToolOutput] = useState<T | null>(() => readToolOutput<T>());
+  const [toolResponseMetadata, setToolResponseMetadata] = useState<unknown>(() => window.openai?.toolResponseMetadata ?? null);
 
   useEffect(() => {
     setToolOutput(readToolOutput<T>());
+    setToolResponseMetadata(window.openai?.toolResponseMetadata ?? null);
   }, []);
 
   return {
     callTool: window.openai?.callTool,
     setWidgetState: window.openai?.setWidgetState,
     toolOutput,
-    toolResponseMetadata: window.openai?.toolResponseMetadata,
+    toolResponseMetadata,
   };
 }

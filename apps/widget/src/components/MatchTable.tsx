@@ -9,12 +9,17 @@ export type MatchRow = {
   watchouts: string[];
 };
 
-type MatchTableProps = {
-  results: MatchRow[];
-  onSaveInterest?: (missionId: string) => void | Promise<void>;
+type ScoreBreakdown = {
+  capabilityFit: number;
 };
 
-export function MatchTable({ results, onSaveInterest }: MatchTableProps) {
+type MatchTableProps = {
+  results: MatchRow[];
+  scoreBreakdowns?: Record<string, ScoreBreakdown>;
+  onSaveInterest?: (missionId: string, disposition: "interested") => void | Promise<void>;
+};
+
+export function MatchTable({ results, scoreBreakdowns, onSaveInterest }: MatchTableProps) {
   return (
     <table>
       <thead>
@@ -39,6 +44,7 @@ export function MatchTable({ results, onSaveInterest }: MatchTableProps) {
                 missionId={result.missionId}
                 topReasons={result.topReasons}
                 watchouts={result.watchouts}
+                capabilityFit={scoreBreakdowns?.[result.missionId]?.capabilityFit}
               />
             </td>
           </tr>
