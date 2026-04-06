@@ -86,6 +86,27 @@ describe("http app", () => {
     expect(toolsList.status).toBe(200);
     expect(toolsListBody.result.tools.map((tool) => tool.name)).toContain("build_career_graph");
     expect(toolsListBody.result.tools.map((tool) => tool.name)).toContain("render_ranked_matches");
+    expect(toolsListBody.result.tools.find((tool) => tool.name === "build_career_graph")?.inputSchema).toMatchObject({
+      anyOf: [
+        {
+          properties: {
+            artifacts: expect.any(Object),
+            mode: expect.any(Object),
+          },
+          required: ["artifacts", "mode"],
+          type: "object",
+        },
+        {
+          properties: {
+            artifacts: expect.any(Object),
+            mode: expect.any(Object),
+            existingCareerGraph: expect.any(Object),
+          },
+          required: ["artifacts", "mode", "existingCareerGraph"],
+          type: "object",
+        },
+      ],
+    });
     expect(toolsListBody.result.tools.find((tool) => tool.name === "save_interest")?.inputSchema).toMatchObject({
       type: "object",
       properties: {

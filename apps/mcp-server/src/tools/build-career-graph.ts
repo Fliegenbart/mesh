@@ -11,20 +11,19 @@ const artifactSchema = z.object({
   approved: z.literal(true),
 });
 
-export const buildCareerGraphInputSchema = z.object({
+const buildCareerGraphBaseSchema = z.object({
   artifacts: z.array(artifactSchema),
-}).and(
-  z.union([
-    z.object({
-      mode: z.literal("replace"),
-      existingCareerGraph: z.undefined().optional(),
-    }),
-    z.object({
-      mode: z.literal("merge"),
-      existingCareerGraph: CareerGraphSchema,
-    }),
-  ]),
-);
+});
+
+export const buildCareerGraphInputSchema = z.union([
+  buildCareerGraphBaseSchema.extend({
+    mode: z.literal("replace"),
+  }),
+  buildCareerGraphBaseSchema.extend({
+    mode: z.literal("merge"),
+    existingCareerGraph: CareerGraphSchema,
+  }),
+]);
 
 export function handleBuildCareerGraph(input: unknown) {
   return buildCareerGraph(buildCareerGraphInputSchema.parse(input));
