@@ -18,7 +18,11 @@ importers:
         specifier: ^3.2.0
         version: 3.2.4(@types/node@24.12.2)
 
-  apps/mcp-server: {}
+  apps/mcp-server:
+    dependencies:
+      zod:
+        specifier: ^3.25.76
+        version: 3.25.76
 
   apps/widget: {}
 
