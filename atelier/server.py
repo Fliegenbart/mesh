@@ -6,7 +6,7 @@ import json
 import os
 import re
 import secrets
-import socket
+import gzip
 import sqlite3
 import threading
 import time
@@ -27,8 +27,22 @@ FILES = {
     for f in (ROOT / "static").iterdir()
     if f.is_file() and f.suffix[1:] in TYPES
 }
+GZIP = {
+    k: gzip.compress(body, compresslevel=6)
+    for k, (mime, body) in FILES.items()
+    if mime.startswith("text/") and len(body) > 900
+}
 WEEK = 7 * 86400
-TOPICS = ["Fahrräder reparieren · Hilfe mit Ersatzteilen", "Einen Raum für ein Vorhaben finden", "Eine App auf Verständlichkeit prüfen", "Einen barrierefreien Weg beurteilen", "Eine Prognose fachlich prüfen", "Gemeinsam einen Kurs vorbereiten", "Über einen Berufswechsel sprechen", "Einen Text gegenlesen", "Ein Gerät im Alltag testen",
+TOPICS = [
+    "Fahrräder reparieren · Hilfe mit Ersatzteilen",
+    "Einen Raum für ein Vorhaben finden",
+    "Eine App auf Verständlichkeit prüfen",
+    "Einen barrierefreien Weg beurteilen",
+    "Eine Prognose fachlich prüfen",
+    "Gemeinsam einen Kurs vorbereiten",
+    "Über einen Berufswechsel sprechen",
+    "Einen Text gegenlesen",
+    "Ein Gerät im Alltag testen",
     "Etwas ausprobieren",
     "Erfahrungen austauschen",
     "Fachlich mitdenken",
@@ -151,7 +165,15 @@ def api(db, owner_side, data):
             )
             prof = one(db, "SELECT bio,rev FROM profiles WHERE owner=?", owner)
             return dict(
-                threads=[dict(**info(t, now), count=t["total"],connected=bool(t["connected"]),pending=bool(t["pending"])) for t in rows],
+                threads=[
+                    dict(
+                        **info(t, now),
+                        count=t["total"],
+                        connected=bool(t["connected"]),
+                        pending=bool(t["pending"])
+                    )
+                    for t in rows
+                ],
                 profile=dict(prof) if prof else {"bio": "", "rev": 0},
                 guest=guest_url,
                 lan=config.lan,
@@ -248,7 +270,8 @@ def api(db, owner_side, data):
             n = one(
                 db,
                 "SELECT * FROM notes WHERE ref=? AND thread=?",
-                key(data, "noteId"), t["id"],
+                key(data, "noteId"),
+                t["id"],
             )
     else:
         if action in ["read", "reply", "receipt"]:
@@ -257,7 +280,8 @@ def api(db, owner_side, data):
                 n = one(
                     db,
                     "SELECT * FROM notes WHERE id=? AND thread=?",
-                    key(data, "noteId"), data["id"],
+                    key(data, "noteId"),
+                    data["id"],
                 )
                 if not n or not t or t["archived"]:
                     raise Invalid()
@@ -310,7 +334,8 @@ def api(db, owner_side, data):
                         author,
                         topic,
                         token() if topic else None,
-                        now, token(),
+                        now,
+                        token(),
                     ),
                 )
                 changed(t)
@@ -371,12 +396,17 @@ def api(db, owner_side, data):
 
 
 class Handler(BaseHTTPRequestHandler):
+    timeout = 8
+
     def log_message(self, *args):
         pass
 
-    def send(self, status, mime, body):
+    def send(self, status, mime, body, zipped=False):
         self.send_response(status)
         self.send_header("Content-Type", mime)
+        if zipped:
+            self.send_header("Content-Encoding", "gzip")
+            self.send_header("Vary", "Accept-Encoding")
         self.send_header("Content-Length", str(len(body)))
         self.send_header(
             "Cache-Control",
@@ -410,7 +440,10 @@ class Handler(BaseHTTPRequestHandler):
             else ["index.html", "app.js"]
         ):
             return self.answer({}, 404)
-        self.send(200, *FILES[k])
+        if k in GZIP and "gzip" in self.headers.get("Accept-Encoding", ""):
+            self.send(200, FILES[k][0], GZIP[k], True)
+        else:
+            self.send(200, *FILES[k])
 
     def do_POST(self):
         try:
@@ -429,7 +462,12 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError()
             with contextlib.closing(connect()) as db:
                 with db:
-                    db.execute("BEGIN IMMEDIATE")
+                    db.execute(
+                        "BEGIN"
+                        if d.get("action")
+                        in ("list", "detail", "read", "receipt", "status", "qr")
+                        else "BEGIN IMMEDIATE"
+                    )
                     result = api(db, self.server.owner, d)
             self.answer(result)
         except Invalid as e:
