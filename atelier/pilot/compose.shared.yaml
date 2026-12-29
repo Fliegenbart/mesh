@@ -9,6 +9,11 @@ services:
       PILOT_DB: /data/pilot.sqlite
       PILOT_CONTACT: ${PILOT_CONTACT:?Kontakt und Testzeitraum fehlen}
       PILOT_ORIGIN: https://${PILOT_DOMAIN:?Domain fehlt}
+    ports:
+      - target: 8000
+        published: "${PILOT_PROXY_PORT:?Freien Proxy-Port angeben}"
+        host_ip: "${PILOT_BRIDGE_IP:?Interne Adresse der Docker-Bridge angeben}"
+        protocol: tcp
     restart: unless-stopped
     volumes:
       - app_data:/data
@@ -45,7 +50,7 @@ services:
       start_period: 12s
 networks:
   default:
-    internal: true
+    driver: bridge
     ipam:
       config:
         - subnet: ${PILOT_SUBNET:?Freies privates Subnetz angeben}
