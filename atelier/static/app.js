@@ -36,15 +36,18 @@ const row = (icon, title, sub, act) =>
   );
 const get = (k) => recall(sessionStorage, k),
   set = (k, v) => persist(sessionStorage, k, v);
+const seenCount = (id) =>
+  Number(recall(localStorage, owner + ":seen:" + id) || get("seen" + id));
 function nav(active) {
   $("header").innerHTML =
-    '<a href="#fragen" class="brand" aria-label="Mesh, Fragen">' +
+    '<a href="#fragen" class="brand" aria-label="Mesh, neue Frage">' +
     brand +
     '</a><nav aria-label="Hauptnavigation">' +
     [
-      ["fragen", "Fragen"],
-      ["post", "Rückmeldungen"],
-      ["profil", "Mein Profil"],
+      ["heute", "Heute"],
+      ["post", "Verbindungen"],
+      ["chancen", "Möglichkeiten"],
+      ["profil", "Ich"],
     ]
       .map(
         ([k, t]) =>
@@ -55,17 +58,21 @@ function nav(active) {
           ">" +
           t +
           (k === "post" &&
-          state?.threads.some(
-            (i) => !i.archived && i.count > Number(get("seen" + i.id)),
-          )
+          state?.threads.some((i) => !i.archived && i.count > seenCount(i.id))
             ? '<span class="dot" aria-label="Neue Antwort"></span>'
             : "") +
           "</a>",
       )
       .join("") +
-    '</nav><button class="end" data-act="settings" aria-label="Einstellungen">' +
+    '</nav><div class="end tools">' +
+    (active !== "fragen"
+      ? '<button class="primary newQuestion" data-act="home" aria-label="Neue Frage">' +
+        ico("plus") +
+        "<span>Neue Frage</span></button>"
+      : "") +
+    '<button class="end" data-act="settings" aria-label="Einstellungen">' +
     ico("settings-2") +
-    "</button>";
+    "</button></div>";
 }
 function home() {
   nav("fragen");
@@ -231,7 +238,7 @@ function draft() {
   nav("fragen");
   const raw = kind === "help" ? get("thought") : "";
   show(
-    '<div class="split"><section>' +
+    '<div class="split draft-layout"><section>' +
       back("Zurück", "home") +
       "<h1>" +
       (kind === "help" ? "So könntest du fragen." : heading[kind]) +
@@ -256,6 +263,9 @@ function draft() {
       esc(draftText) +
       "</textarea></div>" +
       contextButton() +
+      "</section>" +
+      streamEntry(raw || draftText, kind) +
+      '<section class="guest-actions">' +
       err +
       '<div class="bar">' +
       button("Gastvorschau", "preview", "plain", "eye") +
@@ -291,10 +301,10 @@ function inbox(archived = false) {
     '<div class="narrow">' +
       (archived ? back("Rückmeldungen", "inbox") : "") +
       '<div class="bar"><h1>' +
-      (archived ? "Ablage" : "Rückmeldungen") +
+      (archived ? "Ablage" : "Verbindungen") +
       "</h1>" +
-      button("Neue Frage", "home", "line", "plus") +
       "</div>" +
+      (archived ? "" : myConnections()) +
       (rows.length
         ? "<p>Deine Fragen, Antworten und Vorstellungen.</p>" +
           (rows.length >= 6
@@ -328,7 +338,7 @@ function inbox(archived = false) {
           row(
             t.active ? "message-circle" : "lock",
             short(t.question),
-            (t.count > Number(get("seen" + t.id)) ? "Neu · " : "") +
+            (t.count > seenCount(t.id) ? "Neu · " : "") +
               date(t.created) +
               " · " +
               t.count +
@@ -416,7 +426,7 @@ function note(n, i, t) {
 }
 function detail(t) {
   current = t;
-  set("seen" + t.id, t.notes.length);
+  persist(localStorage, owner + ":seen:" + t.id, t.notes.length);
   nav("post");
   let archived = t.archived;
   show(
@@ -431,6 +441,7 @@ function detail(t) {
       esc(t.question) +
       "</h1>" +
       echo(t) +
+      streamDoor(t) +
       '<div class="stack"><div class="bar"><h2>' +
       (t.notes.length
         ? t.notes.length + (t.notes.length === 1 ? " Antwort" : " Antworten")
@@ -528,7 +539,9 @@ function profile() {
       button("Profil speichern", "save", "primary", "check") +
       button("Karte gestalten", "card", "line", "pen-line") +
       button("Export prüfen", "export", "plain", "file-text") +
-      '</div><section class="rule"><h2>Was andere in dir sehen</h2><p>Wähle eine Rückmeldung als Ausgangspunkt für deine eigenen Worte.</p>' +
+      "</div>" +
+      profileSignals() +
+      '<section class="rule"><h2>Was andere in dir sehen</h2><p>Wähle eine Rückmeldung als Ausgangspunkt für deine eigenen Worte.</p>' +
       sources
         .map((t) =>
           row(
@@ -555,13 +568,20 @@ async function route() {
   const [k, v] = location.hash.slice(1).split("/");
   try {
     if (!owner) owner = identity(localStorage, "owner");
-    if (!k || k === "fragen") {
+    if (k === "fragen" || (!k && !hasStream())) {
       home();
       first = false;
     }
     const data = await api("list");
     if (id !== routeVersion) return;
     state = data;
+    if (
+      k === "heute" ||
+      k === "morgen" ||
+      (!k && (hasStream() || data.threads.some((t) => !t.archived)))
+    )
+      return stream(k === "morgen");
+    if (k === "chancen") return opportunities();
     if (!k || k === "fragen") {
       if (!$("header :focus")) nav("fragen");
       return;
@@ -603,7 +623,8 @@ function askConfirm(title, body, act, cta) {
       "</div>",
   );
 }
-bind(async (act, id) => {
+bind(async (act, id, target) => {
+  if (act.startsWith("s-")) return socialAction(act.slice(2), id, target);
   switch (act) {
     case "home":
       go("fragen");
@@ -614,7 +635,7 @@ bind(async (act, id) => {
     case "settings":
       popup(
         "Deine Daten",
-        "<p>Fragen, Antworten und Profil liegen in einer lokalen Datenbank auf diesem Mac. Den Zugang speichert dieser Browser. Wer ihn benutzt, kann deine Inhalte öffnen. Löschen der Browserdaten trennt den Zugang.</p><p>Deine Rohnotiz bleibt im aktuellen Tab. Die Frage entsteht durch lokale Textregeln, ohne externe KI. Es gibt keinen automatischen Versand.</p><p>Im Gastmodus bleibt ein Wechsel zu anderen Tabs möglich. Gib das Gerät nur einer vertrauten Person.</p>" +
+        "<p>Fragen, Antworten und Profil liegen in einer lokalen Datenbank auf diesem Mac. Den Zugang speichert dieser Browser. Wer ihn benutzt, kann deine Inhalte öffnen. Löschen der Browserdaten trennt den Zugang.</p><p>Deine Rohnotiz bleibt im aktuellen Tab. Die Frage entsteht durch lokale Textregeln, ohne externe KI. Es gibt keinen automatischen Versand. Themen, Beiträge zu Beispielgeschichten und gemerkte Projekte bleiben in diesem Browser. Du kannst sie im Stream unter „So entsteht dein Stream“ zurücksetzen.</p><p>Im Gastmodus bleibt ein Wechsel zu anderen Tabs möglich. Gib das Gerät nur einer vertrauten Person.</p>" +
           button("Private Notiz verwerfen", "clear", "line", "trash-2") +
           button("Ablage öffnen", "archiveList", "plain"),
       );
@@ -741,6 +762,10 @@ bind(async (act, id) => {
       } finally {
         window.inFlight = false;
       }
+      seedFromQuestion({
+        ...t,
+        question: kind === "help" ? get("thought") || q : q,
+      });
       set("proposal", "");
       if (kind === "help") {
         set("thought", "");
@@ -952,6 +977,10 @@ async function update() {
   try {
     const data = await api("list");
     if (hash !== location.hash || dialog.open) return;
+    if ($("#stream-page")) {
+      streamChanges(data);
+      return;
+    }
     const t = data.threads.find((t) => hash === "#frage/" + t.id);
     if (
       t &&
@@ -981,7 +1010,11 @@ async function update() {
 window.addEventListener("focus", update);
 document.addEventListener("visibilitychange", update);
 setInterval(() => {
-  if (location.hash.startsWith("#frage/") || location.hash === "#post")
+  if (
+    $("#stream-page") ||
+    location.hash.startsWith("#frage/") ||
+    location.hash === "#post"
+  )
     update();
 }, 7000);
 route();

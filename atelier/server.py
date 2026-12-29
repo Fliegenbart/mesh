@@ -95,6 +95,8 @@ def init():
         ref TEXT UNIQUE, topic TEXT, ticket TEXT UNIQUE, receiver TEXT, contactA TEXT,
         contactB TEXT, stopped INTEGER DEFAULT 0, posted INTEGER);
         CREATE INDEX IF NOT EXISTS replies ON notes(thread);
+        CREATE TABLE IF NOT EXISTS circle(
+        thread TEXT PRIMARY KEY, alias TEXT NOT NULL, shared INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS profiles(owner TEXT PRIMARY KEY, bio TEXT, rev INTEGER);
         """)
         db.commit()
@@ -160,15 +162,24 @@ def api(db, owner_side, data):
         owner = key(data, "owner")
         if action == "list":
             rows = db.execute(
-                "SELECT t.*, (SELECT count(*) FROM notes n WHERE n.thread=t.id) AS total, EXISTS(SELECT 1 FROM notes n WHERE n.thread=t.id AND n.contactA IS NOT NULL AND n.contactB IS NOT NULL AND n.stopped=0) AS connected, EXISTS(SELECT 1 FROM notes n WHERE n.thread=t.id AND n.topic!='' AND n.stopped=0 AND (n.contactA IS NULL OR n.contactB IS NULL)) AS pending FROM threads t WHERE owner=? ORDER BY updated DESC,rowid DESC",
+                "SELECT t.*, (SELECT alias FROM circle WHERE thread=t.id) AS alias, (SELECT count(*) FROM notes n WHERE n.thread=t.id) AS total, EXISTS(SELECT 1 FROM notes n WHERE n.thread=t.id AND n.contactA IS NOT NULL AND n.contactB IS NOT NULL AND n.stopped=0) AS connected, EXISTS(SELECT 1 FROM notes n WHERE n.thread=t.id AND n.topic!='' AND n.stopped=0 AND (n.contactA IS NULL OR n.contactB IS NULL)) AS pending FROM threads t WHERE owner=? ORDER BY updated DESC,rowid DESC",
                 (owner,),
             )
             prof = one(db, "SELECT bio,rev FROM profiles WHERE owner=?", owner)
+            visible = db.execute(
+                """SELECT t.id,t.question,t.kind,c.alias,c.shared
+             FROM circle c JOIN threads t ON t.id=c.thread
+             WHERE t.owner!=? AND t.archived=0 AND t.closed=0 AND t.created>?
+             ORDER BY c.shared DESC LIMIT 100""",
+                (owner, now - WEEK),
+            )
             return dict(
+                circle=[dict(item) for item in visible],
                 threads=[
                     dict(
                         **info(t, now),
                         count=t["total"],
+                        alias=t["alias"] if active(t, now) else None,
                         connected=bool(t["connected"]),
                         pending=bool(t["pending"])
                     )
@@ -226,6 +237,19 @@ def api(db, owner_side, data):
                 "img": "data:image/png;base64,"
                 + base64.b64encode(buf.getvalue()).decode()
             }
+        if action in ("share", "unshare"):
+            if t["rev"] != data.get("rev"):
+                raise Invalid("Die Frage hat sich geändert. Bitte neu laden.", 409)
+            if action == "share":
+                ask(t)
+                db.execute(
+                    "INSERT OR REPLACE INTO circle VALUES(?,?,?)",
+                    (t["id"], field(data, "alias", 36), now),
+                )
+            else:
+                db.execute("DELETE FROM circle WHERE thread=?", (t["id"],))
+            changed(t)
+            return info(thread(), now)
         if action == "detail":
             ns = db.execute(
                 "SELECT * FROM notes WHERE thread=? ORDER BY rowid DESC", (t["id"],)
@@ -248,6 +272,8 @@ def api(db, owner_side, data):
                 raise Invalid(
                     "Es gibt einen neueren Stand. Bitte lade die Frage erneut.", 409
                 )
+            if action != "outcome":
+                db.execute("DELETE FROM circle WHERE thread=?", (t["id"],))
             if action == "purge":
                 if not t["archived"]:
                     raise Invalid("Erst ablegen.", 409)

@@ -1,10 +1,22 @@
-# Mesh · Privater Einstieg
+# Mesh · Heute
 
 **Auf dem Mac „Mesh starten.command“ doppelklicken.** Die Datei startet Python 3 und öffnet die App im Standardbrowser. Das Terminal offen lassen. Zum Beenden im Terminal Ctrl+C drücken. Falls macOS das Öffnen einer kopierten Datei blockiert, im Ordner atelier mit `python3 server.py --open` starten. Ohne laufenden Dienst funktionieren die HTML-Dateien in static nicht eigenständig. Keine Node-Installation für die App nötig.
 
 Für eine frische Vorführung [die lokale Startseite](http://127.0.0.1:43870/) in einem neuen privaten Browserfenster öffnen. Für dauerhafte Einträge immer dasselbe normale Browserprofil verwenden. Der Browser hält den persönlichen Zugang. Bei gelöschten Browserdaten oder geschlossener privater Sitzung ist dieser weg. Den Mac nur an Vertraute weiterreichen. Andere Tabs und die Rückkehr zur Eigentümeransicht werden nicht gesperrt.
 
-## In einer Minute
+## Vom ersten Gedanken zum nächsten Morgen
+
+1. Auf [Neue Frage](http://127.0.0.1:43870/#fragen) „Beispiel einsetzen“, „Frage formen“ und „Meinen Stream ansehen“ wählen. „Heute“ ist beim nächsten Start im selben Browser die Startseite. Für einen anderen Start mit einer eigenen Frage zu einer Prognose, einem Raum oder Musik ausprobieren.
+2. Unter „Mitdenken“ einen Gedanken aufschreiben oder „Ich kenne jemanden“ und Mira wählen. „Morgen erleben“ zeigt, was daraus werden könnte. Zurück zu heute lässt den Kalender und die echten Freigaben unverändert. Auch ohne Vorschau erscheinen Fortsetzungen ab dem nächsten lokalen Kalendertag.
+3. „Verbindungen“ sammelt die eigenen Fragen und Geschichten. „Möglichkeiten“ zeigt passende Beispielprojekte. Unter „Ich“ eine Situation prüfen und selbst formulieren, was in den privaten Profilentwurf soll.
+
+Die acht Geschichten, Menschen, Fortsetzungen und Projekte im Beispielkreis sind erfunden. Es wird niemand kontaktiert. Lokale Regeln nutzen Themen und Beteiligung zur Auswahl. Beiträge im Beispielkreis, auch in der Vorschau, bleiben im Browser gespeichert. Unter „So entsteht dein Stream“ lässt sich der Beispielkreis zurücksetzen. Bereits selbst ins Profil übernommene Texte bleiben erhalten.
+
+### Einen echten Beitrag ausprobieren
+
+Im Entwurf „Einladung erstellen“ und anschließend „Im Kreis teilen“ wählen. In einem zweiten Browserprofil auf demselben Mac „Heute“ öffnen. Erst nach Freigabe sehen andere lokale Nutzer die Frage mit dem gewählten Namen und einem Gastlink. Antworten kommen über die Gastansicht zurück. Im ersten Browser die Startseite neu öffnen oder „Neuigkeiten laden“ wählen. „Im Kreis sichtbar“ hebt die Freigabe nach Bestätigung auf. Verteilte Gastlinks bleiben bis zum Schließen oder Ablauf der Einladung nutzbar.
+
+## Fremdbild in einer Minute
 
 1. „Wie siehst du mich?“ wählen und „Gerät weitergeben“ drücken. Die sichtbare Frage kann vorher geändert werden.
 2. Eine andere Person beschreibt eine Situation. Sie prüft ihre Antwort, gibt sie frei und reicht das Gerät zurück. „Zurück zur eigenen Frage“ zeigt das Ergebnis.
@@ -31,6 +43,7 @@ npm install --prefix qa --no-save --package-lock=false playwright axe-core
 export MESH_URL=http://127.0.0.1:43850/
 node qa/journey.cjs chromium:320 chromium:360 chromium:390 chromium:820 chromium:1366 webkit:390 webkit:1280
 AXE=1 node qa/journey.cjs chromium:390
+node qa/stream.cjs chromium:320 chromium:390 chromium:1366 webkit:390
 node qa/resilience.cjs
 node qa/edges.cjs
 node qa/repeat.cjs
