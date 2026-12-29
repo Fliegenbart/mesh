@@ -1,0 +1,46 @@
+OK input, access, duplicate create
+OK 15 parallel replies → one record, mismatch rejected
+OK restart, independent database read
+OK two-sided consent, no contact before mutual opt-in; receipt separate
+OK decline, conflict, archive, undo without reopening, permanent deletion
+100 create HTTP median/p95 ms 0.58 0.76
+1000 thread list ms 6.7 expiry OK
+OK raw isolation, literal question, undo copy cleared
+OK direct handoff, lost response after commit, single retry receipt
+OK second guest, shared word in two sources, private suggestion, profile and image export
+OK durable conflict and explicit resolution
+OK offline retry, closed guest before receipt, owner independently reread
+OK 12 widths, 1800-character note, 600-character question
+chromium 320 OK
+chromium 360 OK
+chromium 390 OK
+chromium 820 OK
+chromium 1366 OK
+webkit 390 OK
+webkit 1280 OK
+axe home []
+axe draft []
+axe share []
+axe guest []
+axe thanks []
+axe beforeYes []
+axe reply []
+axe both []
+axe profile []
+chromium 390 OK
+a 5 39 Ich baue ein Radio für meinen Vater. Was würdest du als Erstes ausprobieren?
+
+Nur dieser Ausschnitt steht im Entwurf.
+b 2 39 Ich baue ein Radio für meinen Vater. Ich schäme mich, weil ich es nicht gut erklären kann.
+Hast du eine Idee dazu?
+c 1 87 Wenn jemand zu viele Knöpfe an einem Gerät hat.
+http://127.0.0.1:43719/Mesh-Anfang.html [[36,19.80000000447035,104362,3937],[36,20.600000001490116,104362,3937],[36,19.799999997019768,104362,3937],[36,22,104362,3937],[36,20.19999999552965,104362,3937],[36,18.700000002980232,104362,3937],[32,16.69999999552965,104362,3937],[32,17,104362,3937],[36,19.799999997019768,104362,3937],[36,20.5,104362,3937],[36,21.5,104362,3937]]
+http://127.0.0.1:43850/ [[32,18.30000000447035,55835,79],[28,15,55835,79],[28,14.700000002980232,55835,79],[28,13.800000004470348,55835,79],[28,12.399999998509884,55835,79],[28,16,55835,79],[28,14.900000005960464,55835,79],[32,16.299999997019768,55835,79],[28,13.700000002980232,55835,79],[32,16.30000000447035,55835,79],[28,14.399999998509884,55835,79]]
+100 UI invitations 169 102 median 101 p95 104
+OK sentence chooser and enlarged preview
+OK keyboard handoff and retrieval
+200% width 390
+simple note ms 13 length 90
+OK timeout 6.5s, retry same key, missing image fallback
+OK storage denied with remedy
+OK original context only by explicit selection

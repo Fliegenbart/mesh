@@ -1,5 +1,9 @@
 # Mesh
 
+## Lokale App mit echten Gastantworten
+
+[Anleitung und geprüfter Stand](atelier/README.md) · Auf dem Mac die Datei `atelier/Mesh starten.command` öffnen. Die übrigen Versionen bleiben separat erhalten.
+
 ## Soziales Netzwerk · Übergabe
 
 [Hier starten](prototypes/UEBERGABE.md) · [Produktstand](prototypes/PRODUKT.md) · [Konzept als PDF](prototypes/Mesh-Produktkonzept.pdf)
