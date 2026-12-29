@@ -1,0 +1,50 @@
+# Standalone compose file for a host with its own reverse proxy.
+name: mesh-pilot
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: pilot/Dockerfile
+    environment:
+      PILOT_DB: /data/pilot.sqlite
+      PILOT_CONTACT: ${PILOT_CONTACT:?Kontakt und Testzeitraum fehlen}
+      PILOT_ORIGIN: https://${PILOT_DOMAIN:?Domain fehlt}
+    restart: unless-stopped
+    volumes:
+      - app_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777,noexec,nosuid,nodev
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    cpus: 0.75
+    mem_limit: 384m
+    pids_limit: 72
+    stop_grace_period: 20s
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+        max-file: "3"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import http.client, os, sqlite3
+          from urllib.parse import urlparse
+          c = http.client.HTTPConnection('127.0.0.1', 8000, timeout=3)
+          c.request('GET', '/', headers={'Host':urlparse(os.environ['PILOT_ORIGIN']).netloc})
+          assert c.getresponse().status == 200
+          with sqlite3.connect('file:'+os.environ['PILOT_DB']+'?mode=ro', uri=True) as db:
+              db.execute('SELECT 1 FROM member LIMIT 1')
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 12s
+networks:
+  default:
+    internal: true
+volumes:
+  app_data:
