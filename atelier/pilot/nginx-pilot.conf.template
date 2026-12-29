@@ -1,5 +1,15 @@
 # Included in the http block of the existing edge. HTTP-01 uses its port 80 webroot.
-limit_req_zone $binary_remote_addr zone=mesh_kreis:2m rate=5r/s;
+# Shared Wi-Fi: page resources must not consume the API request budget.
+map $uri $mesh_api_client {
+    default "";
+    /api $binary_remote_addr;
+}
+map $uri $mesh_page_client {
+    default $binary_remote_addr;
+    /api "";
+}
+limit_req_zone $mesh_api_client zone=mesh_pilot_api:2m rate=8r/s;
+limit_req_zone $mesh_page_client zone=mesh_pilot_pages:2m rate=60r/s;
 server {
     listen 443 ssl;
     http2 on;
@@ -13,7 +23,8 @@ server {
     add_header X-Content-Type-Options nosniff always;
     add_header Referrer-Policy no-referrer always;
     location / {
-        limit_req zone=mesh_kreis burst=60 nodelay;
+        limit_req zone=mesh_pilot_api burst=60 nodelay;
+        limit_req zone=mesh_pilot_pages burst=240 nodelay;
         limit_req_status 429;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
