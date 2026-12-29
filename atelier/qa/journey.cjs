@@ -14,7 +14,7 @@ const run=async(engine,w)=>{
  await click(p,'create');await see(p,'Gastansicht öffnen');await shot(p,'share');
  const url=await p.locator('a[target]').getAttribute('href');
  await g.goto(url);await g.locator('#reply').waitFor();A(!(await g.content()).includes('schäme'));await shot(g,'guest');
- const msg='Du hast beim Test etwas Wichtiges bemerkt. <b>Die Pause</b> ist entscheidend.';
+ const msg='Du hast die Bedienung getestet. <b>Die Pause</b> ist entscheidend.';
  await g.fill('#reply',msg);await g.reload();await g.locator('#reply').waitFor();A.equal(await g.inputValue('#reply'),msg);
  await g.fill('#author','Lou');await click(g,'introduce');await click(g,'check');await click(g,'send');await see(g,'Deine Antwort ist da');await shot(g,'thanks');const ticket=await g.inputValue('#link');
  await r.goto(ticket);await see(r,'Anfrage öffnen');A(!/Radio|Lou|entscheidend/.test(await r.innerText('body')));await click(r,'join');await see(r,'Ja, Kontakt angeben');await shot(r,'beforeYes');

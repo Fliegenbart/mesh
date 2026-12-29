@@ -28,7 +28,7 @@ FILES = {
     if f.is_file() and f.suffix[1:] in TYPES
 }
 WEEK = 7 * 86400
-TOPICS = [
+TOPICS = ["Fahrräder reparieren · Hilfe mit Ersatzteilen", "Einen Raum für ein Vorhaben finden", "Eine App auf Verständlichkeit prüfen", "Einen barrierefreien Weg beurteilen", "Eine Prognose fachlich prüfen", "Gemeinsam einen Kurs vorbereiten", "Über einen Berufswechsel sprechen", "Einen Text gegenlesen", "Ein Gerät im Alltag testen",
     "Etwas ausprobieren",
     "Erfahrungen austauschen",
     "Fachlich mitdenken",
@@ -146,12 +146,12 @@ def api(db, owner_side, data):
         owner = key(data, "owner")
         if action == "list":
             rows = db.execute(
-                "SELECT t.*, (SELECT count(*) FROM notes n WHERE n.thread=t.id) AS total FROM threads t WHERE owner=? ORDER BY updated DESC,rowid DESC",
+                "SELECT t.*, (SELECT count(*) FROM notes n WHERE n.thread=t.id) AS total, EXISTS(SELECT 1 FROM notes n WHERE n.thread=t.id AND n.contactA IS NOT NULL AND n.contactB IS NOT NULL AND n.stopped=0) AS connected, EXISTS(SELECT 1 FROM notes n WHERE n.thread=t.id AND n.topic!='' AND n.stopped=0 AND (n.contactA IS NULL OR n.contactB IS NULL)) AS pending FROM threads t WHERE owner=? ORDER BY updated DESC,rowid DESC",
                 (owner,),
             )
             prof = one(db, "SELECT bio,rev FROM profiles WHERE owner=?", owner)
             return dict(
-                threads=[dict(**info(t, now), count=t["total"]) for t in rows],
+                threads=[dict(**info(t, now), count=t["total"],connected=bool(t["connected"]),pending=bool(t["pending"])) for t in rows],
                 profile=dict(prof) if prof else {"bio": "", "rev": 0},
                 guest=guest_url,
                 lan=config.lan,

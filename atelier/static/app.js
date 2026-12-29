@@ -19,28 +19,31 @@ function prompts(){
  if(kind==='portrait')return [['Eine Stärke','Wann würdest du mich als Erstes anrufen? Erzähl mir von einem Moment, in dem ich dir damit geholfen habe.'],['Etwas Unerwartetes','Was fällt mir so leicht, dass ich selbst gar nicht merke, wie wertvoll es ist?'],['Ein nächster Schritt','Welche Aufgabe würdest du mir zutrauen, an die ich selbst noch nicht denke?']];
  if(kind==='intro')return [['Erfahrung','Kennst du jemanden, der vor einer ähnlichen Entscheidung stand und mir davon erzählen würde?'],['Mitmachen','Kennst du jemanden, der Lust hätte, mit mir eine erste Version auszuprobieren?'],['Fachlicher Blick','Wer könnte mir sagen, welchen Fehler ich gerade übersehe?']];
  const t=get('thought');
- let focus=/radio|bedien|gerät|knopf|prototyp|app\b/i.test(t)?'Hättest du fünf Minuten, um es ohne Erklärung auszuprobieren? Ich möchte sehen, wo du hängen bleibst.':/prognose|forecast|modell|vorhersag/i.test(t)?'Mit welcher einfachen Alternative würdest du mein Ergebnis vergleichen, bevor du ihm vertraust?':/text|buch|brief|schreib/i.test(t)?'An welcher Stelle verlierst du beim Lesen den Faden?':/route|rollstuhl|karte\b/i.test(t)?'Welche Stelle auf der Strecke würdest du zuerst vor Ort prüfen?':'Was würdest du als Erstes ausprobieren, wenn du an meiner Stelle wärst?';
- return [['Ausprobieren',focus],['Ehrliche Kritik','Was würde dich daran zweifeln lassen, dass die Idee funktioniert? Ein konkretes Beispiel hilft mir.'],['Kontakt','Kennst du jemanden, der so etwas schon einmal gemacht hat und kurz mit mir sprechen würde?']]
+ const g=guides.find(([r])=>r.test(t));
+ const base=g?g[1]+'. ':'';
+ return [['Vorschlag',g?g[2]:'Ich brauche einen zweiten Blick auf eine unfertige Idee. Hättest du zehn Minuten, um mit mir den nächsten Schritt zu finden?'],['Kritik',base+'Was würdest du unbedingt prüfen, bevor du mit so einer Idee weitermachst?'],['Kontakt',base+'Kennst du jemanden mit praktischer Erfahrung, der kurz mit mir sprechen würde?']]
 }
 function parts(){
  const t=get('thought').trim();
  return t.match(/[^.!?\n]+[.!?]?/g)?.map(s=>s.trim()).filter(Boolean)||[]
 }
-function safeLine(s){return s&&s.length<210&&!/[@\d]|https?:|www\.|schäm|peinlich|unsicher|angst|heimlich|traue|privat|vertraulich|sorge|arbeitslos|zweifel|nicht öffentlich|fürchte|will nicht|panik|krank|blöd|fliege|kündig|geheim/i.test(s)}
-function suggestion(){
- let line=parts()[0],q=prompts()[mode][1];
- return kind==='help'&&safeLine(line)&&!line.endsWith('?')?line+(/[.!]$/.test(line)?' ':'. ')+q:q
+function suggestion(){return prompts()[mode][1]}
+function picks(){
+ const qs=parts().filter(s=>s.endsWith('?')&&s.length<=600);
+ if(kind!=='help'||!qs.length)return '';
+ return '<div class="pick"><strong>Du hast schon eine Frage formuliert.</strong>'+qs.map((q,i)=>'<button data-act="pick:'+i+'">'+esc(q)+ico('arrow-right')+'</button>').join('')+'<small>Antippen, um den Wortlaut zu übernehmen.</small></div>'
 }
 function start(k){
  kind=k;mode=0;draftId=random();draftText=original=suggestion();saveDraft();go('entwurf')
 }
 function saveDraft(){set('proposal',JSON.stringify({kind,mode,draftId,draftText,original}))}
+function autosize(el){el.rows=2;el.style.height='auto';el.style.height=(el.scrollHeight+3)+'px'}
 function draft(){
  const d=JSON.parse(get('proposal')||'null');if(!d)return go('fragen');
  ({kind,mode,draftId,draftText,original}=d);
  nav('fragen');const raw=kind==='help'?get('thought'):'';
- show('<div class="split"><section>'+back('Zurück','home')+'<h1>'+ (kind==='help'?'So könntest du fragen.':heading[kind])+'</h1><p>Was möchtest du erfahren?</p><div class="options">'+prompts().map(([s],i)=>'<button data-act="mode:'+i+'" aria-pressed="'+(mode===i)+'">'+s+'</button>').join('')+'</div><div class="fold"><label for="draft">'+ico('eye')+' Nur dieser Text ist für deinen Gast sichtbar</label><textarea rows="5" maxlength="600" id="draft">'+esc(draftText)+'</textarea></div>'+err+'<div class="bar">'+button('Gastvorschau','preview','plain','eye')+primary('Einladung erstellen','create')+'</div>'+hint('Kein Versand. Du entscheidest danach, wer die Frage bekommt.')+'</section><aside>'+art+(raw?'<h2>Bleibt bei dir</h2><p class="quoted">'+esc(raw)+'</p><details><summary>Wie entsteht der Vorschlag?</summary>Mesh wählt lokal anhand einzelner Wörter eine Frage aus. Höchstens der erste Satz wird als Kontext eingesetzt. Hinweise auf Zweifel und Kontaktdaten können dabei unentdeckt bleiben. Prüfe den Entwurf vor dem Teilen.</details>':'<h2>Eine Person genügt.</h2><p>Gib das Gerät gleich weiter oder bereite eine Einladung vor. Dein Gegenüber braucht kein Konto.</p>')+'</aside></div>','Entwurf');
- $('#draft').oninput=e=>{draftText=e.target.value;saveDraft()}
+ show('<div class="split"><section>'+back('Zurück','home')+'<h1>'+ (kind==='help'?'So könntest du fragen.':heading[kind])+'</h1><p>Was möchtest du erfahren?</p>'+picks()+'<div class="options">'+prompts().map(([s],i)=>'<button data-act="mode:'+i+'" aria-pressed="'+(mode===i)+'">'+s+'</button>').join('')+'</div><div class="fold"><label for="draft">'+ico('eye')+' Nur dieser Text ist für deinen Gast sichtbar</label><textarea rows="5" maxlength="600" id="draft">'+esc(draftText)+'</textarea></div>'+err+'<div class="bar">'+button('Gastvorschau','preview','plain','eye')+primary('Einladung erstellen','create')+'</div>'+hint('Kein Versand. Du entscheidest danach, wer die Frage bekommt.')+'</section><aside>'+art+(raw?'<h2>Deine private Notiz</h2><p class="quoted">'+esc(raw)+'</p><details><summary>Wie entsteht der Vorschlag?</summary>Mesh wählt lokal anhand einzelner Wörter eine Frage aus. Nur Sätze, die du selbst auswählst oder eintippst, werden wörtlich übernommen. Prüfe den Entwurf vor dem Teilen.</details>':'<h2>Eine Person genügt.</h2><p>Gib das Gerät gleich weiter oder bereite eine Einladung vor. Dein Gegenüber braucht kein Konto.</p>')+'</aside></div>','Entwurf');
+ autosize($('#draft'));$('#draft').oninput=e=>{draftText=e.target.value;saveDraft();autosize(e.target)}
 }
 const short=q=>q.length>94?q.slice(0,93)+'…':q;
 function inbox(archived=false){
@@ -48,28 +51,32 @@ function inbox(archived=false){
  show('<div class="narrow">'+(archived?back('Rückmeldungen','inbox'):'')+'<div class="bar"><h1>'+(archived?'Ablage':'Rückmeldungen')+'</h1>'+button('Neue Frage','home','line','plus')+'</div>'+(rows.length?'<p>Deine Fragen, Antworten und Vorstellungen.</p>'+(rows.length>=6?'<input id="find" type="search" aria-label="Fragen durchsuchen" placeholder="Fragen durchsuchen">':'')+'<div id="rows"></div>':'<section class="empty">'+(archived?'Keine abgelegten Fragen.':'<h2>Wer kennt dich gut?</h2><p>Frag einen vertrauten Menschen, wann er dich anrufen würde. Seine Antwort erscheint hier.</p>'+primary('Um ein Fremdbild bitten','portrait'))+'</section>')+(archived?'':'<div class="actions">'+button('Aktualisieren','refresh','plain','rotate-ccw')+button('Ablage','archiveList','plain','layers')+'</div>')+'</div>','Rückmeldungen');
  if(!rows.length)return;
  let limit=20;
- function list(){const term=$('#find')?.value?.trim().toLowerCase()||'';let matches=rows.filter(t=>t.question.toLowerCase().includes(term));$('#rows').innerHTML=matches.slice(0,limit).map(t=>row(t.active?'message-circle':'lock',short(t.question),(t.count>Number(get('seen'+t.id))?'Neu · ':'')+date(t.created)+' · '+t.count+(t.count===1?' Antwort':' Antworten')+(t.active?'':' · Geschlossen'),'detail:'+t.id)).join('')||'<p>Keine passende Frage.</p>';if(matches.length>limit){$('#rows').insertAdjacentHTML('beforeend',button('Mehr anzeigen','more'));$('[data-act=more]').onclick=()=>{limit+=20;list()}}}
+ function list(){const term=$('#find')?.value?.trim().toLowerCase()||'';let matches=rows.filter(t=>t.question.toLowerCase().includes(term));$('#rows').innerHTML=matches.slice(0,limit).map(t=>row(t.active?'message-circle':'lock',short(t.question),(t.count>Number(get('seen'+t.id))?'Neu · ':'')+date(t.created)+' · '+t.count+(t.count===1?' Antwort':' Antworten')+(t.connected?' · Kontakt freigegeben':t.pending&&t.active?' · Vorstellung offen':'')+(t.outcome?' · Rückblick geteilt':'')+(t.active?'':' · Geschlossen'),'detail:'+t.id)).join('')||'<p>Keine passende Frage.</p>';if(matches.length>limit){$('#rows').insertAdjacentHTML('beforeend',button('Mehr anzeigen','more'));$('[data-act=more]').onclick=()=>{limit+=20;list()}}}
  list();if($('#find'))$('#find').oninput=()=>{limit=20;list()}
 }
 function invite(t){
  let url=state.guest+'#f/'+t.id;
  return '<h2>Jetzt weitergeben</h2><p>'+(state.lan?'Im selben WLAN kann dein Gast den Link auf seinem Gerät öffnen. Die Verbindung ist unverschlüsselt.':'Öffne die Gastansicht und gib das Gerät weiter. Der Link funktioniert nur auf diesem Mac.')+'</p><a class="btn primary" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+ico('user-round')+'Gastansicht öffnen'+ico('arrow-up-right')+'</a>'+(state.lan?'<div id="qr"></div>':'')+'<details '+(state.lan?'open':'')+'><summary>'+(state.lan?'Link teilen':'Link für diesen Mac')+'</summary>'+linkField(url)+'</details><p class="quiet">Bis '+date(t.expires)+' kann jeder mit dem Link die Frage lesen und antworten.</p>'+button('Einladung schließen','close','plain','lock')
 }
-function note(n,i,t){return '<article><div class="bar"><h3>'+esc(n.author||'Ohne Namen')+'</h3><time>'+date(n.posted)+'</time></div>'+(n.note?'<blockquote>'+esc(n.note)+'</blockquote>'+button('Für mein Profil prüfen','take:'+i,'line','user-round'):'')+(n.bridge?'<section class="soft"><p>Vorschlag für eine Vorstellung</p>'+connection(n.bridge,t.active,n.id)+'</section>':'')+'</article>'}
+function note(n,i,t){return '<article><div class="bar"><h3>'+esc(n.author||'Ohne Namen')+'</h3><time>'+date(n.posted)+'</time></div>'+(n.note?'<blockquote>'+esc(n.note)+'</blockquote>'+(t.kind==='portrait'||offer(n.note)?button('Für mein Profil prüfen','take:'+i,'line','user-round'):button('Rückblick schreiben','respond','plain','pen-line')):'')+(n.bridge?'<section class="soft"><p>Vorschlag für eine Vorstellung</p>'+connection(n.bridge,t.active,n.id)+'</section>':'')+'</article>'}
 function detail(t){
  current=t;set('seen'+t.id,t.notes.length);nav('post');
  let archived=t.archived;
- show('<div class="split"><section>'+back(archived?'Zur Ablage':'Alle Rückmeldungen',archived?'archiveList':'inbox')+'<h1 class="quoted">'+esc(t.question)+'</h1><div class="stack"><div class="bar"><h2>'+(t.notes.length? t.notes.length+(t.notes.length===1?' Antwort':' Antworten'):'Rückmeldungen')+'</h2>'+button('Aktualisieren','refresh','plain','rotate-ccw')+'</div>'+(t.notes.length?t.notes.map((n,i)=>note(n,i,t)).join(''):'<p>'+(t.active?'Noch keine Antwort. Lass diese Seite offen, während dein Gast antwortet.':'Keine Rückmeldungen.')+'</p>')+'</div></section><aside>'+(archived?'<h2>Abgelegt</h2><p>Die Einladung bleibt auch nach dem Wiederherstellen geschlossen.</p>'+button('Wiederherstellen','restore')+button('Endgültig löschen','purge','plain danger'):((t.active?invite(t):'<h2>Einladung geschlossen</h2><p>Keine neuen Antworten möglich.</p>'+button('Noch einmal fragen','again'))+(t.notes.length?'<section class="rule"><h2>Was daraus wurde</h2><p>Dein Rückblick ist für alle sichtbar, die geantwortet und ihren Rücklink behalten haben.</p><label for="outcome">Ein kurzes Update</label><textarea id="outcome" maxlength="600" rows="4" placeholder="Dein Hinweis hat mir geholfen, …">'+esc(get('update'+t.id)||t.outcome)+'</textarea>'+button(t.outcome?'Update ändern':'Rückblick teilen','outcome','line')+'</section>':'')+'<div class="rule">'+button('In die Ablage','archive','plain','layers')+'</div>'))+'</aside></div>','Deine Frage');
+ show('<div class="split thread '+(!t.notes.length&&t.active?'fresh':'')+'"><section>'+back(archived?'Zur Ablage':'Alle Rückmeldungen',archived?'archiveList':'inbox')+'<h1 class="quoted">'+esc(t.question)+'</h1>'+echo(t)+'<div class="stack"><div class="bar"><h2>'+(t.notes.length? t.notes.length+(t.notes.length===1?' Antwort':' Antworten'):'Rückmeldungen')+'</h2>'+button('Aktualisieren','refresh','plain','rotate-ccw')+'</div>'+(t.notes.length?t.notes.map((n,i)=>note(n,i,t)).join(''):'<p>'+(t.active?'Noch keine Antwort. Lass diese Seite offen, während dein Gast antwortet.':'Keine Rückmeldungen.')+'</p>')+'</div></section><aside>'+(archived?'<h2>Abgelegt</h2><p>Die Einladung bleibt auch nach dem Wiederherstellen geschlossen.</p>'+button('Wiederherstellen','restore')+button('Endgültig löschen','purge','plain danger'):((t.active?invite(t):'<h2>Einladung geschlossen</h2><p>Keine neuen Antworten möglich.</p>'+button('Noch einmal fragen','again'))+(t.notes.length?'<section class="rule"><h2>Was daraus wurde</h2><p>Dein Rückblick ist für alle sichtbar, die geantwortet und ihren Rücklink behalten haben.</p><label for="outcome">Ein kurzes Update</label><textarea id="outcome" maxlength="600" rows="4" placeholder="Dein Hinweis hat mir geholfen, …">'+esc(get('update'+t.id)||t.outcome)+'</textarea>'+button(t.outcome?'Update ändern':'Rückblick teilen','outcome','line')+'</section>':'')+'<div class="rule">'+button('In die Ablage','archive','plain','layers')+'</div>'))+'</aside></div>','Deine Frage');
  if($('#outcome'))$('#outcome').oninput=e=>set('update'+t.id,e.target.value);
  if($('#qr'))qr(t.id)
 }
 async function qr(id){try{let r=await api('qr',{id});if($('#qr')&&current.id===id&&r.img)$('#qr').innerHTML='<img width="198" height="198" alt="QR-Code zum Gastzugang" src="'+esc(r.img)+'">'}catch{}}
-function profile(){
+function conflict(){
+ popup('Zwei Fassungen','<p>Auf diesem Mac gespeichert</p><blockquote>'+esc(state.profile.bio||'Leer')+'</blockquote><p>In diesem Tab</p><blockquote>'+esc(get('bio')||'Leer')+'</blockquote><p>Welche Fassung möchtest du weiterbearbeiten? Erst Speichern ändert das Profil.</p><div class="actions">'+button('Gespeicherte nehmen','resolve:saved')+button('Meinen Entwurf behalten','resolve:mine')+'</div>')
+ }
+ function profile(){
  nav('profil');profileRev=state.profile.rev;
- let saved=get('bio');let text=saved||state.profile.bio;
+ let saved=get('bioRev')!=='';let text=saved?get('bio'):state.profile.bio;
+ if(saved)profileRev=Number(get('bioRev'));
  const sources=state.threads.filter(t=>!t.archived&&t.count);
  show('<div class="narrow"><h1>Mein Profil</h1><p class="lede">Wofür darf man dich anrufen?</p>'+hint('Privat. Nur den Text, den du selbst exportierst, kannst du weitergeben.')+'<label for="bio">So möchte ich vorgestellt werden</label><textarea id="bio" class="profile" rows="5" maxlength="1200" placeholder="Frag mich, wenn …">'+esc(text)+'</textarea><p class="quiet" id="saveState">'+(saved?'Ungesicherter Entwurf in diesem Tab':profileRev?'Gespeichert auf diesem Mac':'Noch kein Eintrag')+'</p>'+err+'<div class="actions">'+button('Profil speichern','save','primary','check')+button('Export prüfen','export','line','file-text')+'</div><section class="rule"><h2>Was andere in dir sehen</h2><p>Wähle eine Rückmeldung als Ausgangspunkt für deine eigenen Worte.</p>'+sources.map(t=>row('quote',short(t.question),t.count+(t.count===1?' Antwort':' Antworten'),'detail:'+t.id)).join('')+button('Um ein Fremdbild bitten','portrait','line','user-round')+'</section></div>','Mein Profil');
- $('#bio').oninput=e=>{set('bio',e.target.value);$('#saveState').textContent='Ungesicherter Entwurf in diesem Tab'}
+ $('#bio').oninput=e=>{set('bioRev',String(profileRev));set('bio',e.target.value);$('#saveState').textContent='Ungesicherter Entwurf in diesem Tab'};if(saved&&profileRev!==state.profile.rev)conflict()
 }
 async function route(){
  const id=++routeVersion;const [k,v]=location.hash.slice(1).split('/');
@@ -92,15 +99,17 @@ bind(async(act,id)=>{
  case 'home':go('fragen');break;
  case 'inbox':go('post');break;
  case 'settings':popup('Deine Daten','<p>Fragen, Antworten und Profil liegen in einer lokalen Datenbank auf diesem Mac. Den Zugang speichert dieser Browser. Wer ihn benutzt, kann deine Inhalte öffnen. Löschen der Browserdaten trennt den Zugang.</p><p>Deine Rohnotiz bleibt im aktuellen Tab. Die Frage entsteht durch lokale Textregeln, ohne externe KI. Es gibt keinen automatischen Versand.</p><p>Im Gastmodus bleibt ein Wechsel zu anderen Tabs möglich. Gib das Gerät nur einer vertrauten Person.</p>'+button('Private Notiz verwerfen','clear','line','trash-2')+button('Ablage öffnen','archiveList','plain'));break;
- case 'clear':set('thought','');set('proposal','');dialog.close();go('fragen');break;
+ case 'clear':set('old','');set('thought','');set('proposal','');dialog.close();go('fragen');break;
  case 'example':{const el=$('#thought');if(el.value)set('old',el.value);el.value=el.value?'':example;el.dispatchEvent(new Event('input'));el.focus();if(!el.value){$('.hint').innerHTML=button('Leeren rückgängig machen','undo','plain','rotate-ccw')}break}
- case 'undo':set('thought',get('old'));home();break;
+ case 'undo':set('thought',get('old'));set('old','');home();break;
  case 'form':if(!$('#thought').value.trim()){$('#thought').focus();$('.hero .hint').innerHTML='Schreib einen Gedanken auf oder nutze das Beispiel.';return}start('help');break;
  case 'portrait':case 'intro':start(act);break;
+ case 'pick':{const q=parts().filter(s=>s.endsWith('?')&&s.length<=600)[+id];if(draftText!==original){askConfirm('Text ersetzen?','Deine Bearbeitung wird durch die ausgewählte Frage ersetzt.','usePick:'+id,'Frage einsetzen');break} draftText=original=q;mode=-1;saveDraft();draft();$('#draft').focus();break}
+ case 'usePick':draftText=original=parts().filter(s=>s.endsWith('?')&&s.length<=600)[+id];mode=-1;saveDraft();draft();$('#draft').focus();break;
  case 'mode':if(+id===mode)break;if(draftText!==original){askConfirm('Text ersetzen?','Deine Bearbeitung wird durch den neuen Vorschlag ersetzt.','replace:'+id,'Vorschlag wechseln');break}
  case 'replace':mode=+id;draftText=original=suggestion();saveDraft();draft();break;
  case 'preview':popup('So sieht dein Gast die Frage','<blockquote>'+esc(readField('#draft'))+'</blockquote><p>Dein Gast kann antworten oder jemanden vorschlagen. Nur deine Frage ist sichtbar.</p>'+button('Zurück zum Entwurf','dismiss'));break;
- case 'create':{let q=readField('#draft');let t=await api('create',{id:draftId,kind,question:q});set('proposal','');if(kind==='help')set('thought','');go('frage/'+t.id);break}
+ case 'create':{let q=readField('#draft');let t=await api('create',{id:draftId,kind,question:q});set('proposal','');if(kind==='help'){set('thought','');set('old','')}go('frage/'+t.id);break}
  case 'refresh':await route();break;
  case 'detail':go('frage/'+id);break;
  case 'archiveList':go('ablage');break;
@@ -110,9 +119,11 @@ bind(async(act,id)=>{
  case 'confirmed':await change(id);dialog.close();if(id==='purge')go('ablage');else if(id==='archive'){go('ablage')}else await route();break;
  case 'restore':await change('restore');await route();break;
  case 'outcome':{const value=$('#outcome').value.trim();if(!current.outcome&&!value)readField('#outcome');current={...current,...await api('outcome',{id:current.id,rev:current.rev,outcome:value})};set('update'+current.id,'');notify(value?'Rückblick für deine Gäste verfügbar.':'Rückblick entfernt.');break}
- case 'take':{const n=current.notes[+id];popup('Was davon passt zu dir?','<p>'+esc(n.author||'Ein Gast')+' hat geschrieben</p><blockquote>'+esc(n.note)+'</blockquote><label for="mine">Übertrage nur, was du selbst anbieten möchtest.</label><textarea id="mine" rows="4" maxlength="600" placeholder="Frag mich, wenn …"></textarea><p class="quiet">Das Zitat und der Name bleiben außerhalb deines Profils.</p>'+primary('In den Profilentwurf','add'));break}
- case 'add':{let text=[get('bio')||state.profile.bio,readField('#mine')].filter(Boolean).join('\n\n');if(text.length>1200)throw Error('Das Profil hat Platz für 1.200 Zeichen. Bitte kürze deinen Satz.');set('bio',text);go('profil');break}
- case 'save':{const userBio=$('#bio').value.trim();const result=await api('profile',{bio:userBio,rev:profileRev});state.profile=result;profileRev=result.rev;set('bio','');$('#saveState').textContent='Gespeichert auf diesem Mac';notify('Privates Profil gespeichert.');break}
+ case 'respond':$('#outcome')?.focus();break;
+ case 'take':{const n=current.notes[+id];popup('Was davon passt zu dir?','<p>'+esc(n.author||'Ein Gast')+' hat geschrieben</p><blockquote>'+esc(n.note)+'</blockquote><label for="mine">Übertrage nur, was du selbst anbieten möchtest.</label><textarea id="mine" rows="4" maxlength="600" placeholder="Frag mich, wenn …">'+esc(offer(n.note))+'</textarea>'+(offer(n.note)?hint('Ein Formulierungsvorschlag zum Zitat. Prüfe, ob er zu dir passt.','feather'):'')+'<p class="quiet">Das Zitat und der Name bleiben außerhalb deines Profils.</p>'+primary('In den Profilentwurf','add'));break}
+ case 'add':{let text=[get('bioRev')?get('bio'):state.profile.bio,readField('#mine')].filter(Boolean).join('\n\n');if(text.length>1200)throw Error('Das Profil hat Platz für 1.200 Zeichen. Bitte kürze deinen Satz.');if(!get('bioRev'))set('bioRev',String(state.profile.rev));set('bio',text);go('profil');break}
+ case 'resolve':if(id==='saved'){set('bio','');set('bioRev','')}else{set('bioRev',String(state.profile.rev))}profile();break;
+ case 'save':{const userBio=$('#bio').value.trim();let result;try{result=await api('profile',{bio:userBio,rev:profileRev})}catch(e){if(e.status!==409)throw e;state=await api('list');conflict();break}state.profile=result;profileRev=result.rev;set('bio','');set('bioRev','');$('#saveState').textContent='Gespeichert auf diesem Mac';notify('Privates Profil gespeichert.');break}
  case 'export':popup('Das steht in der Textdatei','<blockquote id="exported">'+esc(readField('#bio'))+'</blockquote>'+primary('Textdatei laden','download'));break;
  case 'download':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#exported').textContent],{type:'text/plain;charset=utf-8'}));a.download='Mein-Mesh-Profil.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);dialog.close();break}
  case 'yes':consent(id);break;
@@ -128,7 +139,7 @@ async function update(){
  const t=data.threads.find(t=>hash==='#frage/'+t.id);
  if(t&&t.rev!==current?.rev&&!$('#outcome')?.matches(':focus')&&!get('update'+t.id)){await route();return}
  if(hash==='#post'&&!$('#find')&&JSON.stringify(state.threads)!==JSON.stringify(data.threads)){await route();return}
- if(!hash||hash==='#fragen'){state=data;if(!$('header :focus'))nav('fragen')}
+ if(!hash||hash==='#fragen'){const changed=JSON.stringify(state.threads)!==JSON.stringify(data.threads);state=data;if(changed&&!$('header :focus'))nav('fragen')}
  }catch{}
 }
 document.addEventListener('visibilitychange',update);

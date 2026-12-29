@@ -19,3 +19,14 @@ dialog{background:var(--paper);color:var(--ink);width:min(92vw,570px);border:1px
 @media(prefers-reduced-motion:no-preference){main>div,dialog[open]{animation:arrive .18s ease-out}@keyframes arrive{from{transform:translateY(4px);opacity:.7}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(forced-colors:active){button,nav [aria-current]{border:1px solid}.hero .art{mix-blend-mode:normal}}
+.art{display:block}
+.echo{border-left:3px solid #d65b2a;padding:5px 0 2px 17px;margin:26px 0}
+.echo h2{margin-top:8px}.echo details{margin:0}
+.pick{border-left:3px solid #d65b2a;padding-left:14px;margin:18px 0}
+.pick button{display:flex;text-align:left;border-radius:4px;padding:8px 0;font:1.16rem/1.35 var(--serif)}
+.pick button svg{margin-left:auto}
+.thread h1{font-size:clamp(1.7rem,2.4vw,2.6rem);line-height:1.18}
+.guest .actions{margin-top:.7rem}.guest .narrow{margin-top:32px}
+@media(min-width:851px){.hero h1{font-size:min(4.6vw,4.1rem);width:119%}.hero .art{margin-left:-3%;width:115%}.hero{padding:42px 0}.hero .lede{max-width:37ch}}
+@media(max-width:850px){.fresh>section{display:contents}.fresh{gap:0}.fresh .stack{order:3}.fresh aside{margin-top:22px}.fresh .back{align-self:flex-start}.fresh h1{font-size:1.52rem}.guest .narrow{margin-top:20px}.guest h1{font-size:1.68rem}.guest textarea{min-height:84px}.guest .lede{font-size:1.01rem}.guest label{margin-top:10px}.split .options{gap:6px}.options button{padding:8px 11px}.fold{margin:16px 0}.fold label{margin-bottom:10px}.split .bar button{font-size:.92rem;padding:10px 11px}.split .bar{gap:5px}.thread .stack{width:100%}}
+@media(max-width:370px){.compose .bar button{font-size:.82rem;padding:.5rem}.compose .bar{gap:2px}.compose .bar button.line{padding-left:0}.options button{font-size:.85rem;padding:6px 9px}}

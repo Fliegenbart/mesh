@@ -44,7 +44,7 @@ function bind(handler){
  });
  document.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&e.target.tagName==='TEXTAREA'){let b=(dialog.open?dialog:main).querySelector('button.primary');if(b){e.preventDefault();b.click()}}})
 }
-const topics=['Etwas ausprobieren','Erfahrungen austauschen','Fachlich mitdenken','Zusammenarbeiten'];
+const topics=["Fahrräder reparieren · Hilfe mit Ersatzteilen", "Einen Raum für ein Vorhaben finden", "Eine App auf Verständlichkeit prüfen", "Einen barrierefreien Weg beurteilen", "Eine Prognose fachlich prüfen", "Gemeinsam einen Kurs vorbereiten", "Über einen Berufswechsel sprechen", "Einen Text gegenlesen", "Ein Gerät im Alltag testen",'Etwas ausprobieren','Erfahrungen austauschen','Fachlich mitdenken','Zusammenarbeiten'];
 function connection(b,active,id=''){
  if(b.status==='open')return '<h3>Ihr habt beide Ja gesagt.</h3><p>So erreichst du die andere Person</p><blockquote>'+esc(b.other)+'</blockquote>';
  if(b.status==='closed'||!active)return '<p>Diese Vorstellung ist beendet. Es wurden keine Kontaktdaten ausgetauscht.</p>';
