@@ -16,13 +16,19 @@ python3 -m venv .venv
 
 Der lokale Dienst bindet nur an 127.0.0.1 auf Port 43890. Je Start gibt es drei persönliche Einmalzugänge in einer lokalen HTML-Datei. Öffne sie in drei getrennten Browserprofilen. Normale Tabs teilen die Anmeldung. Nur erfundene Testdaten verwenden. Das Terminal zeigt den Pfad zur Datei. Nach dem Beenden bleiben Testdaten und die Datei im temporären Ordner, bis sie entfernt werden. Diese Probelinks gehören nicht in die externe Einladung.
 
-## Was vor der ersten echten Einladung fehlt
+## Aktueller Pilot auf mesh.labpulse.de
+
+Für [Mesh](https://mesh.labpulse.de/) gelten die [Betriebshinweise zum gemeinsamen Host](SHARED-HOST.md). Der Testkreis läuft hinter dem vorhandenen Webserver. Für diesen Host ausschließlich compose.shared.yaml verwenden. Die spätere Anleitung für einen eigenen, bislang unbelegten Server ist eine Alternative.
+
+[Impressum](https://mesh.labpulse.de/impressum) und [Datenschutz](https://mesh.labpulse.de/datenschutz) sind vor und nach dem Beitritt erreichbar. Die veröffentlichten Angaben stehen in impressum.html und datenschutz.html. Der kurze Kontakttext der Oberfläche kommt aus PILOT_CONTACT. Eine Änderung der Umgebungsvariable allein aktualisiert die beiden HTML-Seiten nicht.
+
+## Checkliste vor der ersten echten Einladung
 
 1. Einen freigegebenen Server mit persistentem Speicher, eigener Subdomain, DNS und freien Ports 80 und 443 bereitstellen. Die beigelegte Compose-Datei nimmt einen eigenen Host an. Auf einem Server mit vorhandenem Proxy zuerst dessen Routing prüfen. Keine bestehende Website überschreiben.
 2. Verantwortung, Kontakt für Moderation und Löschung, Testanfang und spätesten Löschtermin einschließlich Backups festlegen. Vor dem Start Datenschutzhinweise, Einwilligung, Datenstandort, Zugriff auf Server und Sicherungen prüfen. Den Kontakt und die Frist direkt in PILOT_CONTACT hinterlegen. Die Anzeige ist auch vor Anmeldung sichtbar. Eine rechtliche Prüfung steht aus.
 3. Das System mit einer separaten Testinstanz und zwei fremden Geräten über Mobilfunk prüfen. Einladung nur einmal einlösbar, privater Beitrag in drittem Zugang unsichtbar, zwei Zusagen, Rückblick, Melden, Sperren und Löschen ausprobieren. Leere Datenbank für den Feldversuch nutzen. Zugangskontrolle, Anfragelimits vor der App, Wartung und Wiederherstellung vor dem externen Start testen. Das Paket ist keine Freigabe für öffentlichen Dauerbetrieb.
 
-## Auf einem eigenen Testserver
+## Alternative auf einem eigenen Testserver
 
 Das Paket mit atelier/pilot und atelier/static entpacken. Im Ordner atelier/pilot eine private .env mit zwei Zeilen anlegen. Die Beispielwerte vollständig ersetzen.
 
@@ -78,6 +84,6 @@ node check.cjs chromium
 node check.cjs webkit
 ```
 
-Lokal geprüft wurden die API mit simulierten Beitritten, drei getrennte Browserkontexte je Browser-Engine, der Bau und Start des Gunicorn-Containers ohne veröffentlichte Ports und die Caddy-Konfigurationsprüfung. Ein externer HTTPS-Abruf und ein Test mit echten Teilnehmenden stehen aus.
+Lokal geprüft wurden die API mit simulierten Beitritten, drei getrennte Browserkontexte je Browser-Engine, der Bau und Start des Gunicorn-Containers ohne veröffentlichte Ports und die Caddy-Konfigurationsprüfung. Die separate Bereitstellung unter mesh.labpulse.de wurde extern mit Chromium und WebKit über HTTPS geprüft. Ein Feldversuch mit echten Teilnehmenden steht aus.
 
 Technische Referenzen sind die [Flask-Hinweise zum Betrieb mit Gunicorn](https://flask.palletsprojects.com/en/stable/deploying/gunicorn/), die [Flask-Sicherheitshinweise](https://flask.palletsprojects.com/en/stable/web-security/) und die [Caddy-Dokumentation zu HTTPS](https://caddyserver.com/docs/automatic-https).
