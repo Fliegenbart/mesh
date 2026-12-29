@@ -243,3 +243,8 @@ function readField(sel) {
   }
   return el.value.trim();
 }
+$(".skip").addEventListener("click", (event) => {
+  event.preventDefault();
+  main.focus();
+  main.scrollIntoView({block:"start"});
+});

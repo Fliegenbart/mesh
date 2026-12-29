@@ -9,11 +9,11 @@ Vergleich im selben Chromium, je elf neue Browserkontexte mit 390 × 844 Pixeln,
 |Messung, Median|Vorher|Nachher|Ziel für den lokalen Mobiltest|
 |---|---:|---:|---:|
 |Erste sichtbare Inhalte, FCP|36 ms|28 ms|unter 100 ms|
-|Ende des Ladeereignisses|19,8 ms|14,9 ms|unter 100 ms|
-|Kodierte Antwortkörper einschließlich Ressourcen|104.362 B|55.835 B|unter 90.000 B|
+|Ende des Ladeereignisses|18,7 ms|14,6 ms|unter 100 ms|
+|Kodierte Antwortkörper einschließlich Ressourcen|104.362 B|56.053 B|unter 90.000 B|
 |DOM-Elemente|3.937|79|unter 300|
 
-Die ungefähr 46,5 % geringere Datenmenge gilt für den mobilen Start. Dort nutzt Mesh ein kleineres WebP und komprimierte Textressourcen. Große Ansichten laden die umfangreichere Illustration. Eine detaillierte SVG-Landschaft der älteren Demo erklärte einen Großteil der DOM-Elemente. Der neue Prozess hat einen anderen Funktionsumfang und einen eigenen Server. Die Werte isolieren keine einzelne Optimierung. Das Ladeereignis kann vor dem ersten Paint liegen. Keine Aussagen zu Mobilfunk, Batterieverbrauch oder realen Geräten.
+Die ungefähr 46,3 % geringere Datenmenge gilt für den mobilen Start. Dort nutzt Mesh ein kleineres WebP und komprimierte Textressourcen. Große Ansichten laden die umfangreichere Illustration. Eine detaillierte SVG-Landschaft der älteren Demo erklärte einen Großteil der DOM-Elemente. Der neue Prozess hat einen anderen Funktionsumfang und einen eigenen Server. Die Werte isolieren keine einzelne Optimierung. Das Ladeereignis kann vor dem ersten Paint liegen. Keine Aussagen zu Mobilfunk, Batterieverbrauch oder realen Geräten.
 
 ## Was tatsächlich geprüft wurde
 
@@ -35,3 +35,7 @@ Die ungefähr 46,5 % geringere Datenmenge gilt für den mobilen Start. Dort nutz
 Die Testumgebung umfasst kein Konto, keine produktive Identitätsprüfung und keine unabhängige Sicherheitsprüfung. Die Einführung schützt vor versehentlich weitergegebenen Texten, aber ein weitergereichter Link kann von der falschen Person zuerst geöffnet werden. Zwei berechtigte Sitzungen garantieren keine zwei verschiedenen Menschen. Es gibt keine Sperre anderer Tabs bei Geräteübergabe. Der Server speichert die Inhalte lokal im Klartext. Keine Garantie für die Unwiderruflichkeit der Löschung in Betriebssystem-Backups. Ein abgelaufener Zugang beendet neue Eingaben, die Historie bleibt bis zum Löschen.
 
 Der WLAN-Modus ist optional. Die reale Übertragung über ein zweites physisches Gerät und das Scannen des QR-Codes wurden nicht getestet. Kein Internetbetrieb, keine automatische Nachricht, kein KI-Dienst, kein Synchronisieren zwischen Macs. Lokale Regeln können inhaltlich danebenliegen. Die vorgeschlagenen Formulierungen sind ausdrücklich editierbar. Die Prüfung umfasst weder repräsentative Menschen noch Screenreader-Nutzung, Betrieb über Monate, kommerzielle Nachfrage oder einen wissenschaftlich validierten Kompetenztest.
+
+## Letzter Kontrolllauf
+
+Auf dem 1280 × 720 großen Bildschirm lag der zweite Einstieg zunächst unter dem sichtbaren Rand. Die endgültige [Laptopansicht](bilder/Laptop.png) zeigt „Wie siehst du mich?“ vollständig von y = 602 bis 683. Der Tastatursprung zum Hauptinhalt blieb im Profil. Nach dieser Anpassung haben Chromium bei 390 und 1280 und WebKit bei 390 Pixeln den kompletten Ablauf erneut bestanden, ebenso der Störungstest. Die Vergleichstabelle verwendet die letzte Messreihe auf Port 43852. Die vollständige Breitenmatrix und der axe-Durchgang stammen aus dem vorherigen Kontrolllauf. Der Film wurde vor der Anpassung für flache Laptops im mobilen Layout aufgenommen.

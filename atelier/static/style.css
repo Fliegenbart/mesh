@@ -1081,3 +1081,18 @@ nav a,
     font-size: min(2rem, 10vw);
   }
 }
+/* On a short laptop screen the second way in must stay within reach. */
+@media (min-width: 851px) and (max-height: 830px) {
+  header { min-height: 67px; }
+  .hero { padding: clamp(18px, 3.2vh, 30px) 0; }
+  .hero h1 { font-size: min(4.5vw, 7.6vh); }
+  .hero .art { width: min(114%, 90vh); justify-self: center; margin: 0; }
+  .hero .lede { margin-block: .8rem 1.15rem; }
+  .compose textarea { height: 96px; min-height: 84px; padding-block: 12px; }
+  .other { padding-top: 1.05rem; }
+  .other h2 { margin-bottom: .35rem; }
+  .other .row { padding-block: .8rem; }
+}
+@media (min-width: 851px) and (max-height: 580px) {
+  .hero h1 { font-size: 2.45rem; }
+}

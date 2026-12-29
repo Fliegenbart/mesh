@@ -44,3 +44,21 @@ simple note ms 13 length 90
 OK timeout 6.5s, retry same key, missing image fallback
 OK storage denied with remedy
 OK original context only by explicit selection
+Freigabeprüfung nach der Anpassung für flache Laptopfenster
+chromium 390 OK
+webkit 390 OK
+chromium 1280 OK
+OK raw isolation, literal question, undo copy cleared
+OK direct handoff, lost response after commit, single retry receipt
+OK second guest, shared word in two sources, private suggestion, profile and image export
+OK durable conflict and explicit resolution
+OK offline retry, closed guest before receipt, owner independently reread
+OK 12 widths, 1800-character note, 600-character question
+a 5 40 Ich baue ein Radio für meinen Vater. Was würdest du als Erstes ausprobieren?
+
+Nur dieser Ausschnitt steht im Entwurf.
+b 2 23 Ich baue ein Radio für meinen Vater. Ich schäme mich, weil ich es nicht gut erklären kann.
+Hast du eine Idee dazu?
+c 1 87 Wenn jemand zu viele Knöpfe an einem Gerät hat.
+http://127.0.0.1:43719/Mesh-Anfang.html [[36,21.399999998509884,104362,3937],[32,17.700000002980232,104362,3937],[32,17.299999997019768,104362,3937],[32,17.30000000447035,104362,3937],[32,18.299999997019768,104362,3937],[36,17.600000001490116,104362,3937],[36,19,104362,3937],[36,20.200000002980232,104362,3937],[36,19.899999998509884,104362,3937],[40,22.799999997019768,104362,3937],[36,18.69999999552965,104362,3937]]
+http://127.0.0.1:43852/ [[28,14.100000001490116,56053,79],[28,15.799999997019768,56053,79],[28,15.200000002980232,56053,79],[28,15.799999997019768,56053,79],[28,15,56053,79],[28,13.5,56053,79],[28,13.700000002980232,56053,79],[28,15,56053,79],[28,14.299999997019768,56053,79],[28,14.5,56053,79],[28,14.600000001490116,56053,79]]
