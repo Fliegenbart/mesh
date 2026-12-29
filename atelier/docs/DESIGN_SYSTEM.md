@@ -1,0 +1,5 @@
+# Die Frage steht vorn
+
+Der erste Bildschirm ist ein Arbeitsplatz. In A führt der orange Faden durch zwei getrennte Landschaften. Er steht für Hilfe zwischen zwei Menschen, die sich noch nicht kennen müssen. B war als Notizzettel effizient, übernahm aber auch Scham in den Entwurf. C beginnt mit der anderen Person. Diese Umkehr funktioniert vor allem am selben Tisch. Die Bestfassung verbindet A mit C.
+
+Papier #fff9ee, Tinte #103b2a, Aktion #12563c, Markierung #b53416. Georgia für Fragen, Systemschrift für Bedienung und längere Texte, fluid von 2.25 bis 4.65 rem für die Hauptfrage. Ein Inhaltsrahmen mit Haarlinien statt verschachtelter Panels. Rund sind Aktionen. Symbole stammen aus dem vorhandenen Lucide-Satz. Primärhandlung am unteren Rand der jeweiligen Aufgabe. Orange markiert Fokus und Hinweise. Rückmeldungen bleiben in der Wortwahl der Person, die sie abgegeben hat. Bewegungsreduktion und erhöhte Schriftgrößen berücksichtigen. Keine Sounds, keine Warteschleifen für lokale Vorschläge.

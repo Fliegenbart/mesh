@@ -1,0 +1,1 @@
+Die drei isolierten Interaktionen lassen sich lokal über index.html?a, ?b, ?c öffnen. A prüft die Trennung von Rohtext und Bitte, B setzt alles sofort in eine Nachricht, C sammelt zuerst die Stimme des Gegenübers. Nur Versuchscode ohne Speicherung. Keine vertraulichen Daten eingeben.
