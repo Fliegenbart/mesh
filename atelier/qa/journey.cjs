@@ -2,8 +2,8 @@ const {chromium,webkit}=require("playwright"),A=require("node:assert/strict"),fs
 const root=process.env.MESH_URL||"http://127.0.0.1:43840/",out=process.env.MESH_EVIDENCE||'evidence';
 fs.mkdirSync(out,{recursive:true});
 const run=async(engine,w)=>{
- const b=await (engine==='webkit'?webkit:chromium).launch({executablePath:engine==='webkit'?undefined:process.env.MESH_CHROMIUM});const errors=[];
- const page=async()=>{const p=await b.newPage({viewport:{width:w,height:844},hasTouch:w<=430,reducedMotion:'reduce'});p.setDefaultTimeout(4000);p.on('pageerror',e=>errors.push(e.message));return p};
+ const b=await (engine==='webkit'?webkit:chromium).launch({executablePath:engine==='webkit'?process.env.MESH_WEBKIT:process.env.MESH_CHROMIUM});const errors=[];
+ const page=async()=>{const p=await b.newPage({bypassCSP:!!process.env.AXE,viewport:{width:w,height:844},hasTouch:w<=430,reducedMotion:'reduce'});p.setDefaultTimeout(4000);p.on('pageerror',e=>errors.push(e.message));return p};
  const click=async(p,a)=>p.locator('[data-act="'+a+'"]').first().click();
  const see=async(p,s)=>p.getByText(s,{exact:false}).first().waitFor();
  const shot=async(p,s)=>{await p.screenshot({path:out+'/'+engine+w+s+'.png',fullPage:true});A(await p.evaluate(()=>document.body.scrollWidth<=innerWidth+1),s+' overflow');if(w===390&&engine==='chromium'&&process.env.AXE){await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')}).catch(()=>{});let result=await p.evaluate(async()=>window.axe?(await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>v.id+':'+v.nodes.map(n=>n.target[0])):null);console.log('axe',s,result)}};
@@ -23,7 +23,7 @@ const run=async(engine,w)=>{
  await p.reload();await see(p,'Kai im Hof');await p.fill('#outcome','Das Radio braucht nur einen Knopf.');await click(p,'outcome');await see(p,'Rückblick für deine Gäste verfügbar');await g.reload();await see(g,'nur einen Knopf');A(!/Pia|Kai/.test(await g.innerText('body')));
  await click(p,'take:0');const bio='Frag mich, wenn du eine Bedienung testen möchtest.';await p.fill('#mine',bio);await click(p,'add');await p.locator('#bio').waitFor();A.equal(await p.inputValue('#bio'),bio);await click(p,'save');await see(p,'Privates Profil gespeichert');await p.reload();await p.locator('#bio').waitFor();A.equal(await p.inputValue('#bio'),bio);await shot(p,'profile');
  await click(p,'export');const download=p.waitForEvent('download');await click(p,'download');const path=await(await download).path();A.equal(fs.readFileSync(path,'utf8'),bio);
- await p.locator('[data-act^="detail:"]').first().click();await see(p,'Kai im Hof');await click(p,'archive');await click(p,'confirmed:archive');await see(p,'Zurück' .replace('Zurück','Ablage'));await p.locator('[data-act^="detail:"]').first().click();await click(p,'restore');await see(p,'Einladung geschlossen');await g.goto(url);await g.reload();await see(g,'Frage nicht verfügbar');
+ await p.locator('[data-act^="detail:"]').first().click();await see(p,'Kai im Hof');await click(p,'archive');await click(p,'confirmed:archive');await see(p,'Ablage');await p.locator('[data-act^="detail:"]').first().click();await click(p,'restore');await see(p,'Einladung geschlossen');const late=await page();await late.goto(url);await see(late,'Frage nicht verfügbar');
  A.deepEqual(errors,[]);console.log(engine,w,'OK')
  }finally{await b.close()}
 };

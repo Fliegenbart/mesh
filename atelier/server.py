@@ -78,7 +78,7 @@ def init():
         CREATE INDEX IF NOT EXISTS user_threads ON threads(owner,updated);
         CREATE TABLE IF NOT EXISTS notes(
         id TEXT PRIMARY KEY, thread TEXT, note TEXT, author TEXT,
-        topic TEXT, ticket TEXT UNIQUE, receiver TEXT, contactA TEXT,
+        ref TEXT UNIQUE, topic TEXT, ticket TEXT UNIQUE, receiver TEXT, contactA TEXT,
         contactB TEXT, stopped INTEGER DEFAULT 0, posted INTEGER);
         CREATE INDEX IF NOT EXISTS replies ON notes(thread);
         CREATE TABLE IF NOT EXISTS profiles(owner TEXT PRIMARY KEY, bio TEXT, rev INTEGER);
@@ -212,7 +212,7 @@ def api(db, owner_side, data):
                 **info(t, now),
                 notes=[
                     dict(
-                        id=n["id"],
+                        id=n["ref"],
                         author=n["author"],
                         note=n["note"],
                         posted=n["posted"],
@@ -247,8 +247,8 @@ def api(db, owner_side, data):
         if action == "decide":
             n = one(
                 db,
-                "SELECT * FROM notes WHERE id=? AND thread=?",
-                (key(data, "noteId"), t["id"]),
+                "SELECT * FROM notes WHERE ref=? AND thread=?",
+                key(data, "noteId"), t["id"],
             )
     else:
         if action in ["read", "reply", "receipt"]:
@@ -257,7 +257,7 @@ def api(db, owner_side, data):
                 n = one(
                     db,
                     "SELECT * FROM notes WHERE id=? AND thread=?",
-                    (key(data, "noteId"), data["id"]),
+                    key(data, "noteId"), data["id"],
                 )
                 if not n or not t or t["archived"]:
                     raise Invalid()
@@ -302,7 +302,7 @@ def api(db, owner_side, data):
                 ):
                     raise Invalid("Für diese Frage ist das Antwortlimit erreicht.", 429)
                 db.execute(
-                    "INSERT INTO notes(id,thread,note,author,topic,ticket,posted) VALUES(?,?,?,?,?,?,?)",
+                    "INSERT INTO notes(id,thread,note,author,topic,ticket,posted,ref) VALUES(?,?,?,?,?,?,?,?)",
                     (
                         nid,
                         t["id"],
@@ -310,13 +310,13 @@ def api(db, owner_side, data):
                         author,
                         topic,
                         token() if topic else None,
-                        now,
+                        now, token(),
                     ),
                 )
                 changed(t)
             return dict(saved=True)
         if action in ["join", "decide", "status"]:
-            n = one(db, "SELECT * FROM notes WHERE ticket=?", (key(data, "ticket"),))
+            n = one(db, "SELECT * FROM notes WHERE ticket=?", key(data, "ticket"))
             if not n:
                 raise Invalid()
             t = one(db, "SELECT * FROM threads WHERE id=?", n["thread"])
