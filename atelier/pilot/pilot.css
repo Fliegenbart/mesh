@@ -1,0 +1,130 @@
+select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-weight: 450;
+  margin: 20px 0;
+}
+.agree input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--green);
+}
+.initial {
+  display: grid;
+  place-items: center;
+  min-width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #ffdfaa;
+  color: #6b391c;
+  font: bold 1.65rem var(--serif);
+}
+article:nth-child(even) .initial {
+  background: #d6e8d0;
+  color: var(--ink);
+}
+.result,
+.answer {
+  background: #eef3e8;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 17px 0;
+}
+.result {
+  background: #fff0d3;
+}
+.result p,
+.answer p {
+  margin: 8px 0;
+}
+.story h2 {
+  margin-bottom: 20px;
+}
+.story details {
+  margin: 8px 0 0;
+}
+.story summary {
+  font-size: 0.85rem;
+  font-weight: 450;
+}
+.story details summary {
+  color: var(--dim);
+}
+.pair h2 {
+  margin-top: 12px;
+}
+.pair {
+  padding-bottom: 22px;
+}
+.narrow h2 {
+  margin-top: 28px;
+}
+.hero .agree input {
+  padding: 0;
+}
+.quoted,
+.author strong,
+.pair blockquote {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+@media (max-width: 850px) {
+  .hero .tag {
+    order: 1;
+  }
+  .hero section > p:not(.lede),
+  .hero section > details,
+  .hero section > label,
+  .hero section > input,
+  .hero section > button {
+    order: 7;
+  }
+  .tools .primary {
+    padding: 9px 13px;
+    font-size: 0.88rem;
+  }
+  .journal-title {
+    margin-bottom: 20px;
+  }
+  .journal-title .line {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+  }
+  .hero section > .error {
+    order: 7;
+  }
+  header .end.tag {
+    font-size: 0.75rem;
+    padding-inline: 0;
+  }
+  .hero .art {
+    max-height: 225px;
+  }
+}
+@media (max-width: 365px) {
+  .brand {
+    font-size: 1.55rem;
+  }
+  .tools .primary {
+    font-size: 0.8rem;
+  }
+  header .end.tag {
+    font-size: 0.7rem;
+  }
+}
+@media (min-width: 851px) {
+  .hero .art {
+    width: 102%;
+    margin-left: 2%;
+  }
+}

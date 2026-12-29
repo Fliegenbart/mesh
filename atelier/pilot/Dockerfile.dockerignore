@@ -1,0 +1,17 @@
+**
+!static/
+!static/icons.js
+!static/common.js
+!static/language.js
+!static/style.css
+!static/stream.css
+!static/mark.svg
+!static/faden.webp
+!static/klein.webp
+!pilot/
+!pilot/pilot.py
+!pilot/pilot.js
+!pilot/pilot.css
+!pilot/themes.js
+!pilot/index.html
+!pilot/requirements.txt

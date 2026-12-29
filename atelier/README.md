@@ -58,3 +58,5 @@ Alternativ MESH_CHROMIUM und MESH_WEBKIT auf vorhandene Browser setzen. Im Test 
 [Recherche und Geschäftsmodell](docs/RESEARCH.md) · [Experimente](docs/EXPERIMENTS.md) · [Gestaltung](docs/DESIGN_SYSTEM.md) · [Produktrat](docs/QUALITY_SCORECARD.md) · [Messungen und Grenzen](docs/TEST_RESULTS.md) · [Rohwerte](docs/Lauf.txt)
 
 Die nächste Produktfrage ist, ob ein Gast nach einer echten Hilfe später aus eigenem Antrieb zum Rückblick zurückkehrt. Dafür braucht es einen Versuch mit Menschen und geschütztem Mehrgerätebetrieb. Eine lokale Vorführung kann diese Frage nicht beantworten.
+
+[Geschlossener Pilot mit echten Teilnehmenden](pilot/README.md) · [Versuchsplan und Einladung](pilot/PILOT.md)
