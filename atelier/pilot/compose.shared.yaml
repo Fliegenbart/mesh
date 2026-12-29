@@ -46,5 +46,8 @@ services:
 networks:
   default:
     internal: true
+    ipam:
+      config:
+        - subnet: ${PILOT_SUBNET:?Freies privates Subnetz angeben}
 volumes:
   app_data:
