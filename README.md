@@ -1,5 +1,13 @@
 # Mesh
 
+## Soziales Netzwerk · Übergabe
+
+[Hier starten](prototypes/UEBERGABE.md) · [Produktstand](prototypes/PRODUKT.md) · [Konzept als PDF](prototypes/Mesh-Produktkonzept.pdf)
+
+Nach dem Klonen auf dem Mac `open prototypes/index.html` ausführen. Die vier Demos laufen offline. Die neuesten Teile sind der Erstbesuch mit Fremdbild und der Stream mit persönlichen Vorstellungen.
+
+## Original ChatGPT prototype
+
 Mesh is a small local ChatGPT app prototype for building a career graph, ranking missions, explaining fit, saving interest, and rendering a ranked-match widget.
 
 ## Local development

@@ -1,0 +1,4 @@
+qa/screenshots/
+qa/downloads/
+__pycache__/
+.venv/

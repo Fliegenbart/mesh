@@ -1,0 +1,3519 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mesh – Dein Stream</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #172f29;
+  --muted: #607169;
+  --pine: #09634f;
+  --soft: #dfefe6;
+  --mint: #eaf5ee;
+  --bg: #f6f7f3;
+  --line: #e1e6df;
+  --lilac: #efedfa;
+  --purple: #635196;
+  --gold: #ffecd1;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.49 -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  line-height: 1.28;
+  text-align: inherit;
+  font-weight: 560;
+}
+button:hover {
+  color: var(--pine);
+}
+button:active {
+  transform: translateY(1px);
+}
+:focus-visible {
+  outline: 3px solid #c17d14;
+  outline-offset: 3px;
+}
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+.ic {
+  height: 20px;
+  width: 20px;
+  vertical-align: middle;
+}
+h1,
+h2,
+h3,
+p,
+blockquote {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.18;
+  letter-spacing: -0.032em;
+}
+h1 {
+  font-size: 30px;
+  font-weight: 690;
+}
+h2 {
+  font-size: 23px;
+  font-weight: 670;
+}
+h3 {
+  font-size: 18px;
+  font-weight: 650;
+}
+p,
+blockquote,
+.copy,
+.source,
+.break {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+small,
+.small {
+  font-size: 13px;
+  font-weight: 440;
+  color: var(--muted);
+  line-height: 1.42;
+}
+.muted {
+  color: var(--muted);
+}
+.mini {
+  font-size: 14px;
+}
+.strong,
+b {
+  font-weight: 640;
+}
+.row,
+.split,
+.btn,
+.bare,
+.action,
+.tabs,
+.navbtn,
+.brand,
+.link,
+.who,
+.actions,
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.split {
+  justify-content: space-between;
+}
+.row,
+.split {
+  min-width: 0;
+}
+.wrap,
+.actions {
+  flex-wrap: wrap;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.actions {
+  gap: 9px;
+}
+.bare {
+  height: 36px;
+  width: 36px;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: var(--muted);
+}
+.bare:hover,
+.action:hover,
+.topic:hover,
+.navbtn:hover,
+.tabs button:hover,
+.filter:hover,
+.soft {
+  background: #e8efe9;
+  color: var(--pine);
+}
+.btn {
+  width: fit-content;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  background: var(--pine);
+  color: white;
+  min-height: 42px;
+  padding: 11px 18px;
+  font-weight: 600;
+  border-radius: 24px;
+  text-align: center;
+}
+.btn:hover {
+  background: #084737;
+  color: white;
+}
+.btn .ic,
+.link .ic,
+.action .ic {
+  width: 17px;
+  height: 17px;
+}
+.btn.light {
+  background: white;
+  border: 1px solid #d5dfd9;
+  color: var(--ink);
+}
+.btn.soft {
+  background: var(--soft);
+  color: var(--pine);
+}
+.btn.light:hover,
+.btn.soft:hover {
+  background: #d7e8df;
+}
+.btn.big {
+  width: 100%;
+  font-size: 15px;
+  min-height: 46px;
+}
+.btn.smallbtn {
+  min-height: 35px;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+.btn.danger {
+  background: #922e34;
+}
+.link {
+  color: var(--pine);
+  font-size: 14px;
+  gap: 6px;
+  min-height: 30px;
+}
+.link:hover,
+.underline:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.link.danger {
+  color: #922e34;
+}
+.shell {
+  max-width: 1280px;
+  width: 96%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 215px minmax(0, 664px) minmax(276px, 314px);
+  gap: clamp(20px, 2.4vw, 36px);
+  justify-content: center;
+  align-items: start;
+  padding: 0 12px;
+}
+#left {
+  position: sticky;
+  top: 0;
+  padding: 30px 4px 22px 0;
+  display: flex;
+  flex-direction: column;
+  min-height: min(100vh, 800px);
+  max-height: 100vh;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.brand {
+  gap: 8px;
+  font-size: 37px;
+  letter-spacing: -2.3px;
+  font-weight: 770;
+  margin: 0 0 37px 9px;
+  width: fit-content;
+  line-height: 1;
+}
+.brand svg {
+  width: 47px;
+  height: 38px;
+}
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.navbtn {
+  font-size: 16px;
+  padding: 14px 15px;
+  gap: 14px;
+  width: 100%;
+  font-weight: 540;
+  border-radius: 14px;
+  position: relative;
+}
+.navbtn .ic {
+  width: 22px;
+  height: 22px;
+}
+.navbtn.active {
+  background: #dcece2;
+  color: #07563e;
+  font-weight: 650;
+}
+.count {
+  margin-left: auto;
+  background: #175b46;
+  color: white;
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  font-size: 12px;
+  border-radius: 20px;
+  padding: 0 5px;
+}
+.leftshare {
+  margin: 25px 0 0;
+}
+.leftshare .ic {
+  width: 18px;
+  height: 18px;
+}
+.topics {
+  margin: 30px 5px 25px;
+  border-top: 1px solid #d8e0d9;
+  padding: 18px 0;
+}
+.topics > .split {
+  margin: 0 0 6px 9px;
+}
+.topic {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: #67a888;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+.demo {
+  border-top: 1px solid var(--line);
+  margin: auto 0 0 7px;
+  padding: 17px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--muted);
+}
+main {
+  padding: 31px 0 100px;
+}
+.heading {
+  margin: 0 0 22px;
+  padding: 0 3px;
+}
+.heading p {
+  margin-top: 5px;
+}
+.heading .bare {
+  background: white;
+  border: 1px solid var(--line);
+  width: 39px;
+  height: 39px;
+  color: var(--ink);
+}
+.heading .bare:hover {
+  background: var(--soft);
+}
+#side {
+  position: sticky;
+  top: 0;
+  padding-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: 100vh;
+  overflow: auto;
+  scrollbar-width: none;
+  padding-bottom: 24px;
+}
+.box {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 3px #162c1a03;
+}
+.pad {
+  padding: 23px 24px;
+}
+.ava {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  width: var(--a, 44px);
+  height: var(--a, 44px);
+  align-items: center;
+  justify-content: center;
+  background: #e6e3f3;
+  color: #605690;
+}
+.ava > svg {
+  width: 100%;
+  height: 100%;
+}
+.ava > .ic {
+  width: 48%;
+  height: 48%;
+}
+.who {
+  text-align: left;
+  gap: 12px;
+  line-height: 1.3;
+  min-width: 0;
+}
+.who > span:last-child {
+  min-width: 0;
+}
+.who b {
+  display: block;
+  font-size: 15px;
+}
+.who small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+}
+.who:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.write {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 18px;
+  width: 100%;
+  text-align: left;
+  font-weight: 450;
+  color: #5a6e66;
+}
+.write:hover {
+  border-color: #8da99c;
+}
+.write .bare {
+  background: var(--mint);
+  color: var(--pine);
+}
+.tabs {
+  gap: 24px;
+  min-height: 60px;
+  padding: 0 4px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.tabs button {
+  font-size: 14px;
+  white-space: nowrap;
+  position: relative;
+  padding: 11px 1px 9px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-weight: 520;
+}
+.tabs button:hover {
+  background: none;
+  color: var(--pine);
+}
+.tabs button.on {
+  border-color: var(--pine);
+  font-weight: 660;
+  color: var(--pine);
+}
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.post .body {
+  padding: 22px 24px 0;
+}
+.post h2 {
+  margin: 18px 0 9px;
+  letter-spacing: -0.028em;
+}
+.copy {
+  font-size: 16px;
+  line-height: 1.54;
+  color: #283e36;
+}
+.post .image {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 16px;
+  position: relative;
+  cursor: zoom-in;
+}
+.art {
+  width: 100%;
+  height: auto;
+}
+.post .image:hover .art {
+  transform: scale(1.015);
+}
+.image .art {
+  transition: transform 0.35s;
+}
+.ask {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  margin: 16px 0 0;
+  color: #265746;
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 530;
+}
+.ask .ic {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+.action {
+  font-size: 14px;
+  color: #465c52;
+  border-radius: 9px;
+  padding: 10px 9px;
+  gap: 7px;
+  justify-content: center;
+  min-height: 39px;
+}
+.action.first {
+  background: var(--mint);
+  color: var(--pine);
+  padding: 10px 15px;
+  border-radius: 22px;
+}
+.action.first:hover,
+.action.on {
+  background: var(--soft);
+  color: var(--pine);
+}
+.action.on {
+  border-radius: 22px;
+}
+.postfoot {
+  margin: 17px 24px 0;
+  padding: 11px 0 13px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.postfoot .ic {
+  width: 18px;
+  height: 18px;
+}
+.openquote {
+  background: var(--lilac);
+  padding: 21px 23px;
+  font:
+    22px/1.36 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+  border-radius: 12px;
+  margin: 19px 0 15px;
+  color: #3e355a;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 560;
+  background: var(--mint);
+  color: var(--pine);
+}
+.tag.lilac,
+.lilac {
+  background: var(--lilac);
+  color: #545085;
+}
+.tag .ic,
+.meta .ic {
+  height: 14px;
+  width: 14px;
+}
+.meta {
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 450;
+  flex-wrap: wrap;
+}
+.threads {
+  width: 100%;
+  height: 85px;
+}
+.cardbody {
+  padding: 0 21px 21px;
+}
+.idline {
+  margin: -32px 0 12px;
+  align-items: flex-end;
+}
+.idline .ava {
+  box-shadow: 0 0 0 4px white;
+  background: white;
+}
+.cardbody h2 {
+  font-size: 21px;
+}
+.cardbody .small {
+  margin-top: 5px;
+}
+.private {
+  margin-top: 17px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #f1f0fa;
+}
+.private b {
+  font-size: 15px;
+  line-height: 1.35;
+  display: block;
+  margin: 10px 0 5px;
+}
+.private p {
+  font-size: 14px;
+  line-height: 1.41;
+  color: #49475a;
+}
+.private .link {
+  margin: 9px 0 -3px;
+  color: #574791;
+}
+.private .meta {
+  color: #615389;
+  font-weight: 600;
+}
+.cardbody > .link {
+  margin: 15px 0 -4px;
+}
+.followup {
+  padding: 20px;
+}
+.followup .who {
+  margin: 17px 0 10px;
+}
+.followup blockquote {
+  font:
+    20px/1.35 Georgia,
+    serif;
+  letter-spacing: -0.022em;
+}
+.followup > .link {
+  margin: 14px 0 -5px;
+}
+.footer {
+  padding: 0 8px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.footer button {
+  font-size: 12px;
+  color: var(--muted);
+}
+.sep {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 15px;
+}
+.profilehead .cardbody {
+  padding: 0 26px 23px;
+}
+.profilehead h2 {
+  font-size: 27px;
+}
+.profilehead .threads {
+  height: 114px;
+}
+.profilehead p {
+  margin-top: 10px;
+}
+.profilehead .idline {
+  margin-top: -41px;
+}
+.profilehead .actions {
+  margin-top: 18px;
+}
+.sub {
+  margin: 24px 0 13px;
+}
+.sub h2 {
+  font-size: 20px;
+}
+.quote {
+  font:
+    22px/1.35 Georgia,
+    serif;
+  letter-spacing: -0.022em;
+}
+.notice,
+.source,
+.info {
+  border-radius: 13px;
+  padding: 16px 18px;
+  background: var(--mint);
+  font-size: 14px;
+}
+.info {
+  background: #f3f5f2;
+}
+.source {
+  border-left: 3px solid #85af9a;
+  border-radius: 0 12px 12px 0;
+  background: #f4f6f3;
+}
+.subtle {
+  background: var(--lilac);
+  color: #4b406c;
+}
+.proof {
+  margin: 0 23px 20px;
+}
+.notice > .ic {
+  display: inline-block;
+  margin-right: 4px;
+  width: 17px;
+  height: 17px;
+}
+.meta .ic {
+  flex-shrink: 0;
+}
+.private {
+  overflow-wrap: anywhere;
+}
+.proof .link {
+  margin-top: 5px;
+}
+.reply {
+  padding: 17px 23px;
+  border-top: 1px solid var(--line);
+}
+.reply p {
+  font-size: 15px;
+  margin-top: 9px;
+}
+.reply .who small {
+  font-size: 12px;
+}
+.reply + .reply {
+  border-top: 0;
+  padding-top: 0;
+}
+.newstory {
+  margin: 0 23px 17px;
+}
+.tile {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-weight: 400;
+}
+.tile:hover {
+  border-color: #92ab9e;
+}
+.tile h3,
+.tile p {
+  margin-top: 9px;
+}
+.tile .who {
+  display: flex;
+}
+.tile .who b {
+  text-decoration: none;
+}
+.empty {
+  text-align: center;
+  padding: 35px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.empty p {
+  max-width: 40ch;
+}
+dialog {
+  background: white;
+  border: none;
+  color: var(--ink);
+  border-radius: 23px;
+  max-height: 89dvh;
+  max-width: min(94%, 560px);
+  width: 100%;
+  padding: 0;
+  overscroll-behavior: contain;
+  box-shadow: 0 15px 80px #153d3029;
+}
+dialog::backdrop {
+  background: #0b241e70;
+  backdrop-filter: blur(4px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.dhead {
+  padding: 21px 24px 10px;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.dhead h2 {
+  font-size: 22px;
+}
+.dhead .bare {
+  background: var(--bg);
+}
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 10px 25px 26px;
+}
+.inner .copy {
+  font-size: 15px;
+}
+.inner .art {
+  border-radius: 15px;
+}
+.inner .sep {
+  margin: 0;
+}
+.inner h3 {
+  margin: 0;
+}
+label {
+  font-weight: 600;
+  font-size: 14px;
+  display: block;
+}
+textarea,
+input:not([type="checkbox"], [type="radio"]),
+select {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.43;
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  display: block;
+  margin: 6px 0 0;
+  border: 1px solid #c9d6ce;
+  background: white;
+  resize: vertical;
+  min-height: 43px;
+}
+textarea {
+  min-height: 110px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 470;
+  font-size: 15px;
+  cursor: pointer;
+}
+.check input {
+  accent-color: var(--pine);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin: 3px 0 0;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px;
+  font-weight: 550;
+  font-size: 15px;
+}
+.option[aria-pressed="true"],
+.option:has(:checked) {
+  background: var(--mint);
+  border-color: #7bb79d;
+}
+.option input {
+  accent-color: var(--pine);
+}
+.option small {
+  display: block;
+  margin-top: 3px;
+}
+.field .link {
+  width: fit-content;
+}
+.hint {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.gap {
+  gap: 6px;
+}
+.stack > * + * {
+  margin-top: 11px;
+}
+.example {
+  margin-top: 13px;
+  border-top: 1px solid #d0e3d8;
+  padding-top: 12px;
+}
+#toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(94vw, 560px);
+  background: #143f35;
+  color: white;
+  border-radius: 16px;
+  padding: 13px 15px 13px 20px;
+  z-index: 7;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 14px;
+  box-shadow: 0 6px 35px #192f2438;
+}
+#toast:empty {
+  display: none;
+}
+#toast button {
+  color: white;
+  flex-shrink: 0;
+}
+#toast .link {
+  text-decoration: underline;
+}
+#toast .bare {
+  width: 24px;
+  height: 24px;
+}
+#toast .bare:hover {
+  background: #426256;
+}
+.mobile {
+  display: none;
+}
+.hide {
+  display: none !important;
+}
+.artbox {
+  border-radius: 14px;
+  overflow: hidden;
+}
+.saved {
+  color: var(--pine);
+  background: var(--soft);
+}
+.ping {
+  animation: pulse 1s ease-out;
+}
+@keyframes pulse {
+  from {
+    box-shadow: inset 0 0 0 2px #8c75c1;
+  }
+  to {
+    box-shadow: inset 0 0 0 2px transparent;
+  }
+}
+@media (max-width: 1180px) {
+  .shell {
+    grid-template-columns: 185px minmax(0, 1fr) 274px;
+    gap: 20px;
+    width: 98%;
+  }
+  .post .body {
+    padding: 20px 20px 0;
+  }
+  .postfoot {
+    margin: 16px 19px 0;
+  }
+  .action {
+    font-size: 13px;
+    padding: 9px 5px;
+  }
+  .action.first {
+    padding: 9px 13px;
+  }
+  .cardbody {
+    padding: 0 17px 18px;
+  }
+  .navbtn {
+    gap: 11px;
+    padding: 13px;
+  }
+  .brand {
+    font-size: 33px;
+  }
+  .heading h1 {
+    font-size: 28px;
+  }
+  .topic {
+    font-size: 13px;
+  }
+}
+@media (max-width: 1030px) and (min-width: 781px) {
+  .shell {
+    grid-template-columns: 62px minmax(0, 1fr) 254px;
+    gap: 16px;
+  }
+  .navbtn > span:not(.count),
+  .leftshare span,
+  .topics,
+  .brand span,
+  .demo span,
+  .leftshare .msg {
+    display: none;
+  }
+  .navbtn {
+    justify-content: center;
+    padding: 15px 0;
+  }
+  .count {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    font-size: 10px;
+    min-width: 16px;
+    height: 16px;
+  }
+  .brand {
+    margin: 3px auto 28px;
+  }
+  .brand svg {
+    width: 41px;
+  }
+  .leftshare {
+    padding: 0;
+    width: 48px !important;
+    margin: 22px auto;
+  }
+  .demo {
+    justify-content: center;
+    margin-left: 0;
+  }
+  .cardbody {
+    padding: 0 13px 17px;
+  }
+  .private {
+    padding: 13px;
+  }
+  .followup {
+    padding: 16px;
+  }
+  .postfoot .action {
+    gap: 5px;
+  }
+  .postfoot .action.first {
+    padding: 9px 10px;
+  }
+  .postfoot {
+    margin: 15px 13px 0;
+  }
+  .cardbody .link {
+    font-size: 13px;
+  }
+  .tabs {
+    gap: 18px;
+  }
+  .tabs button {
+    font-size: 13px;
+  }
+  .action .ic {
+    width: 16px;
+  }
+  .proof {
+    margin: 0 15px 15px;
+  }
+}
+@media (max-width: 880px) and (min-width: 781px) {
+  .action.last span {
+    display: none;
+  }
+  .postfoot .action {
+    padding: 10px 7px;
+  }
+  .heading h1 {
+    font-size: 26px;
+  }
+  .post h2 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 780px) {
+  .shell {
+    display: block;
+    padding: 0;
+    margin: auto;
+    width: min(100%, 650px);
+  }
+  #side,
+  #left > .brand,
+  #left > .topics,
+  .demo,
+  .leftshare,
+  .desktop {
+    display: none;
+  }
+  #left {
+    position: fixed;
+    z-index: 6;
+    left: 0;
+    bottom: 0;
+    top: auto;
+    width: 100%;
+    background: #fffffff7;
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    min-height: 0;
+    padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+  }
+  nav {
+    flex-direction: row;
+    gap: 1px;
+    justify-content: space-around;
+    max-width: 590px;
+    margin: auto;
+    width: 100%;
+  }
+  .navbtn {
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 3px;
+    font-size: 11px;
+    flex: 1;
+    width: auto;
+    color: var(--muted);
+  }
+  .navbtn .ic {
+    width: 21px;
+    height: 21px;
+  }
+  .navbtn.active {
+    background: none;
+    color: var(--pine);
+    font-weight: 700;
+  }
+  .navbtn.active .ic {
+    stroke-width: 2.5;
+  }
+  .count {
+    position: absolute;
+    top: 0;
+    left: calc(50% + 6px);
+    min-width: 16px;
+    height: 16px;
+    font-size: 10px;
+  }
+  .mobile {
+    display: flex;
+  }
+  .mobhead {
+    padding: 15px 17px 12px;
+  }
+  .brand {
+    font-size: 30px;
+    gap: 5px;
+    margin: 0;
+  }
+  .brand svg {
+    width: 36px;
+    height: 31px;
+  }
+  main {
+    padding: 0 12px 115px;
+  }
+  .heading {
+    margin: 8px 2px 15px;
+  }
+  .heading h1 {
+    font-size: 25px;
+  }
+  .homeheading {
+    display: none;
+  }
+  .post .body {
+    padding: 17px 17px 0;
+  }
+  .post h2 {
+    font-size: 21px;
+    margin: 15px 0 9px;
+  }
+  .copy {
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+  .feed {
+    gap: 13px;
+  }
+  .write {
+    padding: 10px 13px;
+    font-size: 15px;
+  }
+  .write .ava {
+    width: 35px;
+    height: 35px;
+  }
+  .tabs {
+    gap: 21px;
+    min-height: 54px;
+  }
+  .tabs button {
+    font-size: 13px;
+  }
+  .box {
+    border-radius: 17px;
+  }
+  .postfoot {
+    margin: 13px 14px 0;
+    padding: 9px 0;
+    gap: 4px;
+  }
+  .action {
+    font-size: 13px;
+    gap: 6px;
+    padding: 8px 5px;
+  }
+  .action.first {
+    padding: 9px 12px;
+  }
+  .postfoot .ic {
+    height: 17px;
+    width: 17px;
+  }
+  .action.last span {
+    display: none;
+  }
+  .action.last {
+    padding: 9px;
+  }
+  .proof,
+  .newstory {
+    margin: 0 16px 16px;
+  }
+  .ask {
+    font-size: 14px;
+  }
+  .who {
+    gap: 10px;
+  }
+  .who small {
+    font-size: 12px;
+  }
+  .who .ava {
+    width: 38px;
+    height: 38px;
+  }
+  .pad {
+    padding: 18px;
+  }
+  .openquote {
+    font-size: 20px;
+    padding: 17px;
+  }
+  .private-mobile {
+    display: flex;
+    width: 100%;
+    text-align: left;
+    padding: 13px 15px;
+    gap: 9px;
+    font-size: 13px;
+    align-items: center;
+    border-radius: 13px;
+    margin: 0 0 12px;
+    color: #56468a;
+    background: #ede9f9;
+  }
+  .profilehead .cardbody {
+    padding: 0 18px 19px;
+  }
+  .profilehead .idline .ava {
+    width: 75px;
+    height: 75px;
+  }
+  .profilehead .threads {
+    height: 95px;
+  }
+  .profilehead h2 {
+    font-size: 24px;
+  }
+  .profilehead .idline .btn {
+    font-size: 12px;
+    padding: 9px 11px;
+  }
+  .inner {
+    padding: 10px 19px 24px;
+    gap: 14px;
+  }
+  .dhead {
+    padding: 15px 17px 7px;
+  }
+  .dhead h2 {
+    font-size: 21px;
+  }
+  .btn {
+    padding: 10px 15px;
+  }
+  .reply {
+    padding: 16px;
+  }
+  #toast {
+    bottom: calc(86px + env(safe-area-inset-bottom));
+    gap: 7px;
+    font-size: 13px;
+    padding: 12px;
+  }
+  .tabs {
+    scrollbar-width: none;
+  }
+  .heading .bare {
+    height: 35px;
+    width: 35px;
+  }
+}
+@media (max-width: 370px) {
+  .tabs {
+    gap: 13px;
+  }
+  .tabs button {
+    font-size: 12px;
+  }
+  .action {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .action.first {
+    padding: 9px;
+  }
+  .postfoot {
+    margin: 12px 10px 0;
+  }
+  .navbtn {
+    font-size: 10px;
+  }
+  .write {
+    font-size: 14px;
+  }
+  .action.last {
+    padding: 6px;
+  }
+  .mobhead {
+    padding: 14px;
+  }
+  .profilehead .idline .btn .ic {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style></head>
+<body><div id="mobile" class="mobile mobhead split"></div><div class="shell"><div id="left"></div><main id="main"></main><aside id="side"></aside></div><dialog id="dialog" aria-labelledby="modalHeading"></dialog><div id="toast" role="status"></div>
+<script>
+const icons = {
+  layers:
+    '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+  house:
+    '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  newspaper:
+    '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
+  "messages-square":
+    '<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
+  "message-circle": '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  bookmark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+  "bookmark-check":
+    '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/><path d="m9 10 2 2 4-4"/>',
+  "user-round":
+    '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  "circle-user-round":
+    '<path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="12" r="10"/>',
+  "book-open":
+    '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  "pen-line":
+    '<path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>',
+  pen: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
+  feather:
+    '<path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>',
+  earth:
+    '<path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"/><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"/><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/>',
+  lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  "lock-keyhole":
+    '<circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/>',
+  eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+  "eye-off":
+    '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
+  binoculars:
+    '<path d="M10 10h4"/><path d="M19 7V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3"/><path d="M20 21a2 2 0 0 0 2-2v-3.851c0-1.39-2-2.962-2-4.829V8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2z"/><path d="M 22 16 L 2 16"/><path d="M4 21a2 2 0 0 1-2-2v-3.851c0-1.39 2-2.962 2-4.829V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2z"/><path d="M9 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3"/>',
+  heart:
+    '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  handshake:
+    '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
+  sparkles:
+    '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>',
+  "circle-help":
+    '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  "chevron-right": '<path d="m9 18 6-6-6-6"/>',
+  "chevron-down": '<path d="m6 9 6 6 6-6"/>',
+  "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  "arrow-up-right": '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+  "arrow-left": '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  "rotate-ccw":
+    '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  ellipsis:
+    '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  pencil:
+    '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+  "trash-2":
+    '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+  send: '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
+  "clock-3":
+    '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16.5 12"/>',
+  users:
+    '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  lamp: '<path d="M8 2h8l4 10H4L8 2Z"/><path d="M12 12v6"/><path d="M8 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H8Z"/>',
+  "lamp-desk":
+    '<path d="m14 5-3 3 2 7 8-8-7-2Z"/><path d="m14 5-3 3-3-3 3-3 3 3Z"/><path d="M9.5 6.5 4 12l3 6"/><path d="M3 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H3Z"/>',
+  lightbulb:
+    '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  "scroll-text":
+    '<path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>',
+  radio:
+    '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>',
+  activity:
+    '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+  "shield-check":
+    '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  "at-sign":
+    '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
+  compass:
+    '<path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/>',
+  inbox:
+    '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  "circle-plus":
+    '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/>',
+  "list-filter": '<path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/>',
+  "file-text":
+    '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  goal: '<path d="M12 13V2l8 4-8 4"/><path d="M20.561 10.222a9 9 0 1 1-12.55-5.29"/><path d="M8.002 9.997a5 5 0 1 0 8.9 2.02"/>',
+  "panels-top-left":
+    '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>',
+  "briefcase-business":
+    '<path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+  "building-2":
+    '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+  "book-open-text":
+    '<path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/>',
+  radar:
+    '<path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/>',
+  "message-square-text":
+    '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/>',
+  "heart-handshake":
+    '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/>',
+  "user-round-plus":
+    '<path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/>',
+  "settings-2":
+    '<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
+  "circle-check": '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  "circle-dashed":
+    '<path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/>',
+  "hand-heart":
+    '<path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/>',
+  "share-2":
+    '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
+  "badge-check":
+    '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
+  network:
+    '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
+  "audio-lines":
+    '<path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/>',
+  "scan-eye":
+    '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/>',
+  fingerprint:
+    '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>',
+  "audio-waveform":
+    '<path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2"/>',
+  filter: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+  coffee:
+    '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
+  sprout:
+    '<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+  "circle-dot":
+    '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/>',
+  quote:
+    '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>',
+  "wand-sparkles":
+    '<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+};
+/*
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+*/
+function face(ix) {
+  let i = ix % 6;
+  const [, , , bg, skin, hair, shirt] = people[ix],
+    glasses = [1, 4, 5].includes(i),
+    long = [0, 2, 4].includes(i);
+  const cut = [
+    "M23 38Q22 10 43 15Q61 17 58 38Q47 31 44 24Q39 34 23 38",
+    "M23 36Q19 27 23 21L19 18Q27 18 33 12L33 16Q49 8 56 21Q61 25 57 38L51 27Q35 33 29 28Z",
+    "M22 38Q16 16 40 14Q65 15 57 38L54 28Q46 32 41 25Q36 33 26 31Z",
+    "M23 39Q14 19 35 15Q55 9 58 30L55 37L52 26L26 30Z",
+    "M23 40Q16 27 21 21Q29 8 48 13Q63 16 57 37L48 25Q36 35 26 32Z",
+    "M23 39Q15 11 42 13Q66 15 57 40L53 28Q32 26 25 30Z",
+  ][i];
+  return (
+    '<svg viewBox="0 0 80 80" aria-hidden="true" style="border-radius:50%;background:' +
+    bg +
+    '">' +
+    (long
+      ? '<path fill="' +
+        hair +
+        '" d="M15 61Q14 39 19 25Q28 4 50 14Q64 17 64 42L68 62Z"/>'
+      : "") +
+    (i === 0 ? '<circle cx="50" cy="14" r="11" fill="' + hair + '"/>' : "") +
+    (i === 2
+      ? '<path fill="' +
+        hair +
+        '" d="M16 52Q1 40 15 29Q9 13 27 14Q36 -1 49 12Q66 7 65 24Q80 37 64 48V58H16Z"/>'
+      : "") +
+    '<path d="M7 84Q10 59 39 59Q69 59 73 84" fill="' +
+    shirt +
+    '"/><path fill="' +
+    skin +
+    '" d="M34 50H46V63Q40 72 34 63Z"/><g fill="' +
+    skin +
+    '"><circle cx="24" cy="41" r="5"/><circle cx="56" cy="41" r="5"/><rect x="23" y="19" width="34" height="40" rx="17"/></g><path fill="' +
+    hair +
+    '" d="' +
+    cut +
+    '"/>' +
+    (i === 5
+      ? '<path d="M24 42Q28 50 41 49Q52 49 56 42Q54 61 40 61Q25 59 24 42" fill="' +
+        hair +
+        '"/>'
+      : "") +
+    '<g stroke="#3b2927" fill="none" stroke-linecap="round" stroke-width="1.4"><path d="M30 35q2-1 5 0M45 35q2-1 5 0M39 40l-1 5h2"/><path stroke-width="2.6" d="M33 40v1M47 40v1"/><path stroke="' +
+    (i === 5 ? "white" : "#613128") +
+    '" d="M36 50q4 4 8-1"/>' +
+    (glasses
+      ? '<circle cx="32.5" cy="40" r="6"/><circle cx="47.5" cy="40" r="6"/><path d="M38.5 39h3"/>'
+      : "") +
+    "</g></svg>"
+  );
+}
+function threads(id) {
+  let parts = "";
+  for (let j = 0; j < 35; j++) {
+    const t = j / 34;
+    parts +=
+      '<path d="M-20 ' +
+      (36 + 75 * t) +
+      "C68 " +
+      (73 - 96 * t) +
+      " 90 " +
+      (-86 + 208 * t) +
+      " 172 " +
+      (29 + 70 * t) +
+      " S270 " +
+      (153 - 194 * t) +
+      " 371 " +
+      (14 + 32 * t) +
+      '" stroke="' +
+      (j % 3 ? "#3a8b71" : "#88ae51") +
+      '" stroke-opacity=".67" fill="none" stroke-width=".92"/>';
+  }
+  return (
+    '<svg class="threads" viewBox="0 0 340 96" preserveAspectRatio="none" aria-hidden="true"><rect width="340" height="96" fill="#d6eddb"/>' +
+    parts +
+    "</svg>"
+  );
+}
+function art(i) {
+  const grain =
+    '<filter id="grain' +
+    i +
+    '"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>';
+  const tint =
+    '<rect width="900" height="350" opacity=".23" filter="url(#grain' +
+    i +
+    ')" style="mix-blend-mode:multiply"/>';
+  let art = "";
+  if (i === 0) {
+    let holes = "",
+      speaker = "",
+      leaves = "",
+      rays = "";
+    for (let y = -7; y <= 7; y++)
+      for (let x = -7; x <= 7; x++) {
+        let u = x * 9 + (y % 2) * 4.5,
+          v = y * 8;
+        if (u * u + v * v < 3440)
+          holes += '<circle cx="' + u + '" cy="' + v + '" r="2.65"/>';
+      }
+    for (let j = 0; j < 8; j++)
+      speaker +=
+        '<path d="M100 ' +
+        (145 + j * 5) +
+        "q60 " +
+        (-68 + j * 7) +
+        " 133 " +
+        (-45 + j * 6) +
+        '" fill="none" stroke="#fcf5c5" stroke-width="1.5"/>';
+    for (let j = 0; j < 3; j++)
+      rays +=
+        '<path d="M' +
+        (606 + j * 19) +
+        " " +
+        (115 - j * 13) +
+        " q" +
+        (24 + 13 * j) +
+        " " +
+        (20 + 14 * j) +
+        " 0 " +
+        (43 + j * 29) +
+        '" fill="none" stroke="#15493b" stroke-width="5" stroke-linecap="round"/>';
+    art = `<defs><pattern id="wood" height="16" width="370" patternUnits="userSpaceOnUse"><path d="M0 5q47-5 96 0t78 0t74 0t122 0M0 13q80 6 174 0t196 0" fill="none" stroke="#c06022" stroke-width="1.25" opacity=".38"/></pattern><linearGradient id="box" x2="0.76" y2="1"><stop stop-color="#ffd46c"/><stop offset="1" stop-color="#f39a3c"/></linearGradient><linearGradient id="sky" x2=".95" y2=".6"><stop stop-color="#9abdb7"/><stop offset=".6" stop-color="#c5dbca"/><stop offset="1" stop-color="#f6e1ab"/></linearGradient></defs>
+<rect width="900" height="350" fill="url(#sky)"/>
+<circle cx="727" cy="68" r="118" fill="#fee498"/>
+<path fill="#749e94" d="M0 118Q99 43 198 95T376 118Q476 15 552 64Q645 143 758 108T900 69V274H0Z"/>
+<path fill="#427e73" d="M0 140Q105 80 268 165T578 160T900 134V250H0Z"/>
+<path fill="#1d5e54" d="M0 198Q136 138 311 211Q499 257 686 189T900 189V260H0Z"/>
+<path fill="#ffe0a2" d="M0 232L900 222V350H0Z"/>
+<path fill="#eab177" d="M0 277L531 263L762 318L252 350H0Z"/>
+<path fill="#113e37" opacity=".35" d="M79 317L321 267L619 276L536 313Z"/>
+<g fill="#155344"><path d="M50 239Q-10 115 56 48Q103 127 50 239M50 200Q81 106 174 113Q155 184 50 200M66 123Q41 44 131 15Q136 88 66 123M50 168Q-13 117 -50 125V201Q-16 205 50 168M52 231Q110 178 198 196Q135 247 52 231"/></g>
+<g stroke="#c9dd92" fill="none" stroke-width="2.2"><path d="M48 248Q55 98 116 36M48 201Q96 156 152 125M48 234Q100 206 173 201M45 235Q26 120 54 68"/></g>
+<path fill="#cd6342" d="M-34 229H108L85 339H-14Z"/><path fill="#944031" d="M-34 229H38L63 339H-14Z"/><path d="M-23 222h141v18H-23Z" fill="#eb8352"/>
+<g transform="rotate(-3 427 188)"><path d="M336 89V62Q336 37 364 37H497Q522 37 522 63V90" fill="none" stroke="#163830" stroke-width="15"/>
+<path d="M306 272v30h38v-30M530 270v31h38v-31" fill="#17382e"/>
+<rect x="258" y="77" width="337" height="213" rx="26" fill="#ac4a20" stroke="#612f21" stroke-width="3"/><rect x="256" y="72" width="328" height="213" rx="24" fill="url(#box)" stroke="#794219" stroke-width="3"/>
+<rect x="259" y="74" width="321" height="207" rx="21" fill="url(#wood)"/>
+<rect x="268" y="84" width="302" height="188" rx="18" fill="none" stroke="#fbe296" stroke-width="3"/>
+<g transform="translate(363 177)"><circle r="77" fill="#ad541c"/><circle cy="-3" r="75" fill="#173731"/><circle cy="-3" r="69" fill="#e5b870" stroke="#fbdf9c" stroke-width="4"/><g transform="translate(0 -3)" fill="#523b20">${holes}</g></g>
+<circle cx="506" cy="190" r="48" fill="#aa592e"/><circle cx="506" cy="185" r="49" fill="#ffdd8f"/><circle cx="506" cy="185" r="44" fill="#0c382f"/><circle cx="506" cy="178" r="41" fill="#1d705b"/><path d="M496 161L522 178L496 195Z" fill="#fff7d8"/><circle cx="505" cy="113" r="7" fill="#a94517"/><circle cx="505" cy="111" r="4" fill="#fffdc0"/></g>
+${rays}
+<path d="M687 256l159-24 82 66-188 20Z" fill="#975232"/><path d="M685 246l155-20 83 63-185 20Z" fill="#f3f0ce" stroke="#15372f" stroke-width="2"/><path d="M683 245l155-22 81 58-178 19Z" fill="#326657"/><path d="M761 270v-84h85v84q-49 14-85 0" fill="#f7e8c9"/><path d="M761 270v-84h27l12 90q-19 0-39-6" fill="#dbb79a"/><path d="M843 201q48-7 32 27q-10 16-31 16" stroke="#f7e8c9" stroke-width="11" fill="none"/><ellipse cx="803.5" cy="186" rx="43" ry="9" fill="#fff6d8"/><ellipse cx="804" cy="187" rx="37" ry="6" fill="#72361e"/>
+<path d="M786 161c-22-20 19-28 0-54M810 147c-23-20 20-26 0-56" fill="none" stroke="#fffae6" stroke-width="4" stroke-linecap="round"/>
+<path d="M679 311l150 30" stroke="#d56d33" stroke-width="9"/><path d="M679 306l-18 1 17 8Z" fill="#414b36"/>`;
+  } else {
+    art =
+      '<rect width="900" height="350" fill="#d9d3ec"/><circle cx="681" cy="158" r="115" fill="#f2bc74"/><path d="M0 265L900 211V350H0" fill="#8780bb"/>';
+    for (let k = 0; k < 8; k++) {
+      let x = 160 + k * 76,
+        y = 80 + ((k * 37) % 86);
+      art +=
+        '<g transform="translate(' +
+        x +
+        " " +
+        y +
+        ") rotate(" +
+        (k % 2 ? 7 : -6) +
+        ')"><rect width="63" height="253" rx="5" fill="' +
+        ["#284d46", "#fbdfac", "#b45542", "#534699"][k % 4] +
+        '"/><path d="M8 16h47M8 24h47M13 44h36M10 166h43" fill="none" stroke="#f3c679" stroke-width="3"/><circle cx="31" cy="85" r="15" stroke="#e8976b" fill="none" stroke-width="4"/></g>';
+    }
+  }
+  return (
+    '<svg viewBox="0 0 900 350" class="art" role="img" aria-label="' +
+    (i === 0
+      ? "Gezeichnetes Holzradio mit einem großen grünen Knopf auf der Fensterbank"
+      : "Bunte gebundene Bücher am Fenster") +
+    '"><defs>' +
+    grain +
+    "</defs>" +
+    art +
+    tint +
+    "</svg>"
+  );
+}
+const $ = (id) => document.getElementById(id),
+  modal = $("dialog");
+const esc = (t) =>
+  String(t ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+const ic = (k) =>
+  '<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">' +
+  (icons[k] || icons.leaf) +
+  "</svg>";
+const btn = (label, fn, cls = "btn", icon = "") =>
+  "<button " +
+  (cls.includes("action last")
+    ? 'aria-label="' +
+      (cls.includes("on") ? "Nicht mehr folgen" : "Folgen") +
+      '" '
+    : "") +
+  'class="' +
+  cls +
+  '" type="button" onclick="' +
+  esc(fn) +
+  '">' +
+  (icon ? ic(icon) : "") +
+  label +
+  "</button>";
+const ib = (name, fn, label, cls = "") =>
+  '<button type="button" class="bare ' +
+  cls +
+  '" aria-label="' +
+  esc(label) +
+  '" title="' +
+  esc(label) +
+  '" onclick="' +
+  esc(fn) +
+  '">' +
+  ic(name) +
+  "</button>";
+const link = (t, f) => btn(t + ic("arrow-right"), f, "link");
+const tag = (t, i = "lock", c = "") =>
+  '<span class="tag ' + c + '">' + ic(i) + t + "</span>";
+const people = [
+  [
+    "Lena Vogt",
+    "Produktdesignerin in Hamburg",
+    "Ich bastle an Dingen, die im Alltag meiner Eltern funktionieren sollen. Mein Vater ist ein geduldiger Tester. Meine Mutter sagt sofort, was fehlt.",
+    "#f8c99e",
+    "#f2b188",
+    "#78372b",
+    "#328672",
+  ],
+  [
+    "Simon Weber",
+    "Dein Profil",
+    "Ich übersetze Ideen in Prototypen. Gerade interessiert mich, wie aus Daten, zugänglicher Gestaltung und KI hilfreiche Produkte werden.",
+    "#d5d4fb",
+    "#f4bd97",
+    "#452e26",
+    "#1f6c55",
+  ],
+  [
+    "Mira Hahn",
+    "Leitet eine offene Werkstatt",
+    "Mich beschäftigt, warum so viele Menschen zwar bei uns vorbeigehen, aber nicht hereinkommen.",
+    "#f2caec",
+    "#af6446",
+    "#312128",
+    "#fa8b56",
+  ],
+  [
+    "Jonas Lenz",
+    "Berufsschullehrer",
+    "Ich möchte, dass Ideen aus dem Unterricht tatsächlich in unserer Nachbarschaft ankommen.",
+    "#bae6f2",
+    "#e1a47d",
+    "#342923",
+    "#474aa6",
+  ],
+  [
+    "Ruth Ebert",
+    "Übersetzerin",
+    "Ich arbeite seit 19 Jahren zwischen zwei Sprachen. Gerade suche ich nach einer neuen Form für diese Arbeit.",
+    "#ffe7a9",
+    "#f6bd92",
+    "#e9e9ee",
+    "#155e57",
+  ],
+  [
+    "Samir Adler",
+    "Stadtteilküche",
+    "Bei mir treffen sich Menschen, die sonst aneinander vorbeilaufen. Ich sammle ihre Rezepte.",
+    "#b6e2d3",
+    "#bd7752",
+    "#2e2527",
+    "#ea7742",
+  ],
+  [
+    "Nora Brandt",
+    "Statistikerin",
+    "Ich begleite Teams dabei, Versuche zu planen und Vorhersagen kritisch zu prüfen. Am liebsten arbeite ich an einer klar abgegrenzten Frage.",
+    "#d1dff6",
+    "#d88661",
+    "#312838",
+    "#7663b9",
+  ],
+  [
+    "Finn Wilhelm",
+    "Musikpädagoge",
+    "Ich sammle Geräusche aus meinem Viertel. Am liebsten mit anderen.",
+    "#fce0a7",
+    "#b56b42",
+    "#382729",
+    "#424686",
+  ],
+];
+const topics = [
+    "Prototypen",
+    "Arbeitswelt",
+    "Barrierefreiheit",
+    "Nachbarschaft",
+    "Daten & KI",
+    "Kreativität",
+  ],
+  colors = ["#569b78", "#9784cb", "#d59556", "#5e91b1", "#bf797d", "#a48b43"];
+const posts = [
+  {
+    a: 0,
+    topic: 0,
+    age: "vor 12 Min.",
+    title: "Ein Radio, auf dem nur die Enkel senden",
+    body: "Mein Vater hört jeden Morgen Radio. Die Sprachnachrichten seiner Enkel bleiben aber wochenlang ungeöffnet. Also habe ich ihm einen Empfänger mit genau einem Knopf gebaut.",
+    img: true,
+    ask: "Wie finde ich heraus, ob er ohne meine Erklärung damit klarkommt?",
+    example:
+      "Ich würde das Radio neben seinen Lieblingssessel stellen und ihn bitten, dir die letzte Nachricht vorzuspielen. Beobachte, wo er zögert, ohne ihm den Knopf zu zeigen.",
+    out: "Er hat sofort gedrückt. Danach hat er gewartet, bis die nächste Nachricht kommt. Jetzt probieren wir ein kleines Licht aus, das nur bei neuen Nachrichten angeht.",
+    result:
+      "Wir haben das Radio neben den Sessel gestellt. Ohne eine Erklärung hat Papa zwar auf den Knopf gedrückt, aber danach auf die nächste Nachricht gewartet. Dein Vorschlag hat uns auf die Idee mit dem kleinen Licht gebracht.",
+    skill: "Nutzertests für Prototypen",
+    summary:
+      "Für ein Familienradio habe ich einen Alltagstest entworfen. Er macht sichtbar, an welcher Stelle die Bedienung ohne Einweisung unklar bleibt.",
+  },
+  {
+    a: 4,
+    topic: 1,
+    age: "vor 38 Min.",
+    quote:
+      "„Ich dachte, ich würde das Übersetzen vermissen. Eigentlich fehlt mir das Ringen um einen einzigen Satz.“",
+    body: "Seit 19 Jahren übersetze ich Bücher. Jetzt korrigiere ich oft nur noch vorübersetzte Texte. Ich hätte Lust, mich mit zwei Menschen einen Abend lang einer einzigen Seite zu widmen.",
+    ask: "Wer würde eine Seite mitbringen?",
+    example:
+      "Ich bringe eine Seite aus einer Bedienungsanleitung in einfacher Sprache mit. Mich interessiert, wie viel Persönlichkeit beim Vereinfachen verloren geht.",
+    out: "Wir waren zu viert. An einem einzigen Absatz haben wir fast eine Stunde lang gearbeitet. Im Februar treffen wir uns wieder.",
+    skill: "Verständliche Sprache",
+    summary:
+      "Ich habe einen Vergleich zwischen einer Anleitung und ihrer Fassung in einfacher Sprache angeregt.",
+  },
+  {
+    a: 2,
+    topic: 3,
+    age: "gestern",
+    title: "Diesmal stand sie selbst an der Tür.",
+    body: "Ihr habt uns geraten, neue Leute am Eingang unserer Werkstatt persönlich zu begrüßen. Gestern ist eine Besucherin zum zweiten Mal gekommen. Sie hat ihre Jacke aufgehängt und gleich gefragt, ob sie den Empfang übernehmen darf.",
+    ask: "Was hat dir geholfen, irgendwo zum ersten Mal reinzugehen?",
+    example:
+      "Bei mir hilft es, wenn ich vorher eine konkrete Aufgabe übernehmen kann. Eine Kanne Kaffee kochen ist leichter, als in einen Raum voller Fremder zu gehen.",
+    out: "Am nächsten Donnerstag können Neulinge schon vor Beginn mit uns die Tische aufbauen.",
+    skill: "Gemeinschaft gestalten",
+    summary:
+      "Ich habe einen praktischen Einstieg für neue Gäste in einer offenen Werkstatt vorgeschlagen.",
+  },
+  {
+    a: 3,
+    topic: 2,
+    age: "gestern",
+    title: "Ein Bücherregal, das vorliest",
+    body: "Meine Klasse hat ein Regal gebaut, das beim Herausziehen eines Buches eine kurze Hörprobe abspielt. Ich wechsle im Sommer die Schule. Der Prototyp, die Baupläne und die Fehlerliste suchen ein neues Zuhause.",
+    img: true,
+    ask: "Kennt jemand einen Ort, an dem das Regal weiterleben könnte?",
+    example:
+      "Fragt eine Stadtteilbibliothek nach einer gemeinsamen Testwoche. Ich würde vorab eine Seite mit Aufbau, Pflege und offenen Fragen schreiben.",
+    out: "Wir dürfen das Regal in einer kleinen Bibliothek aufstellen. Die Klasse schreibt gerade die Anleitung für die Übergabe.",
+    skill: "Projektübergabe",
+    summary:
+      "Für ein inklusives Bücherregal habe ich eine Testwoche und eine strukturierte Übergabe an eine Bibliothek vorgeschlagen.",
+  },
+  {
+    a: -1,
+    topic: 4,
+    age: "vor 2 Tagen",
+    title: "Kann ein gutes Ergebnis auch Zufall sein?",
+    body: "Ich habe mit frei verfügbaren Daten ein Modell für den Besucherandrang in unserem Museum gebaut. Rückblickend sieht es toll aus. Für die nächste Ausstellung möchte ich ehrlich prüfen, ob es der einfachen Planung von bisher überlegen ist.",
+    ask: "Wie würdet ihr den Vergleich aufsetzen?",
+    out: "Wir haben uns auf drei Wochen und eine feste Vergleichsregel geeinigt. Es gibt noch kein Ergebnis.",
+  },
+  {
+    a: 5,
+    topic: 3,
+    age: "vor 2 Tagen",
+    title: "Ein Platz am Tisch für jemanden, den du noch nicht kennst",
+    body: "Donnerstags kochen wir im Viertel. Seit Monaten sitzen immer dieselben Leute zusammen. Beim nächsten Mal würde ich gern die Platzkarten gegen eine einzige gute Frage tauschen.",
+    ask: "Welches Gespräch würdest du gerne bei einem Essen anfangen?",
+    example:
+      "Welche Mahlzeit würdest du gern noch einmal zum allerersten Mal probieren? Ich würde die Antworten vor dem Essen auf Bierdeckel schreiben lassen.",
+    out: "Die Karten liegen jetzt unter den Tellern. Aus zwei Antworten ist schon ein gemeinsamer Kochabend entstanden.",
+    skill: "Gesprächsmoderation",
+    summary:
+      "Für eine Stadtteilküche habe ich eine Einstiegsfrage und eine einfache Methode zum Kennenlernen entwickelt.",
+  },
+  {
+    a: 7,
+    topic: 5,
+    age: "vor 3 Tagen",
+    title: "Wie klingt dein Heimweg?",
+    body: "Wir sammeln eine Minute Alltagsgeräusche aus jeder Straße. Die Kinder erraten an Quietschgeräuschen, Bäckertüren und Kirchenglocken, wo wir gerade sind.",
+    ask: "Wie könnten wir den Rundgang auch für gehörlose Kinder erlebbar machen?",
+    example:
+      "Ich würde gemeinsam mit gehörlosen Kindern für jeden Ort ein fühlbares Muster ausdenken. Beim nächsten Rundgang darf die Gruppe die Muster ertasten.",
+    out: "Die erste Gruppe hat aus Wellpappe, Filz und Steinen eine Karte zum Anfassen gebaut.",
+    skill: "Inklusive Gestaltung",
+    summary:
+      "Ich habe eine ertastbare Alternative zu einem akustischen Rundgang vorgeschlagen.",
+  },
+];
+const viral =
+  "Ich komme aus der Gestaltung und habe mit Stadtblick ein Modell zur Vorhersage von Besucherzahlen gebaut. Inzwischen fehlt mir die Distanz. Wer würde mit mir 30 Minuten lang kritisch prüfen, ob der Vergleich mit einer einfachen Prognose fair ist?";
+function initial() {
+  return {
+    follow: [2],
+    answers: {},
+    introductions: [],
+    updates: [],
+    opened: [],
+    posts: [],
+    topics: [0, 1, 2],
+    read: false,
+    company: false,
+    match: false,
+    job: "Festanstellung oder Projekt",
+    interest: false,
+    bio: people[1][2],
+    hides: [],
+    proofs: [
+      {
+        id: "door",
+        status: "draft",
+        title: "Zugänge zu Gemeinschaften schaffen",
+        desc: "Für eine offene Werkstatt habe ich vorgeschlagen, neue Gäste am Eingang mit einer festen Ansprechperson zusammenzubringen.",
+        quote:
+          "Stellt eine Person an die Tür, die neue Gäste empfängt und ihnen jemanden vorstellt.",
+        origin: "Miras offene Werkstatt",
+        source: 2,
+        confirm:
+          "Mira hat den Hinweis ausprobiert und berichtet, dass eine neue Besucherin inzwischen selbst den Empfang übernimmt.",
+      },
+      {
+        id: "vox",
+        status: "public",
+        title: "Barrierefreie Dokumente",
+        desc: "Mit Lesewerk arbeite ich daran, dass mehr Menschen Dokumente eigenständig lesen und nutzen können.",
+        quote:
+          "Ich arbeite an digitalen Dokumenten, die für mehr Menschen zugänglich sind.",
+        origin: "Eigenes Projekt · Lesewerk",
+        confirm: "",
+      },
+    ],
+  };
+}
+let s = initial(),
+  page = "stream",
+  tab = "Für dich",
+  topic = -1,
+  view = "private",
+  timer,
+  transient = "",
+  storeOk = true;
+try {
+  const a = sessionStorage.getItem("mesh-stream-v2");
+  if (a) s = JSON.parse(a);
+} catch {
+  storeOk = false;
+}
+function save() {
+  try {
+    sessionStorage.setItem("mesh-stream-v2", JSON.stringify(s));
+  } catch {
+    storeOk = false;
+  }
+}
+let drafts = () => s.proofs.filter((x) => x.status === "draft"),
+  pub = () => s.proofs.filter((x) => x.status === "public"),
+  proof = (id) => s.proofs.find((x) => x.id === id);
+const ava = (i, n = 42) =>
+  '<span class="ava" style="--a:' +
+  n +
+  'px">' +
+  (i < 0 ? ic("shield-check") : face(i)) +
+  "</span>";
+const who = (i, t = "", n = 44) =>
+  '<button class="who" onclick="person(' +
+  i +
+  ')">' +
+  ava(i, n) +
+  "<span><b>" +
+  (i < 0 ? "Geschützt geteilt" : people[i][0]) +
+  "</b><small>" +
+  esc(t || (i < 0 ? "Identität verborgen" : people[i][1])) +
+  "</small></span></button>";
+function logo() {
+  return (
+    '<button class="brand" onclick="go(\'stream\')" aria-label="Mesh Startseite"><svg viewBox="0 0 48 42" fill="none" stroke-linecap="round" stroke-width="3.5">' +
+    [0, 1, 2]
+      .map(
+        (n) =>
+          '<path d="M3 ' +
+          (26 + n * 5) +
+          " C12 " +
+          (-3 + n * 5) +
+          " 18 " +
+          (-3 + n * 5) +
+          " 25 " +
+          (17 + n * 5) +
+          " S39 " +
+          (37 + n * 5) +
+          " 45 " +
+          (7 + n * 5) +
+          '" stroke="' +
+          ["#08735a", "#148971", "#7562b7"][n] +
+          '"/>',
+      )
+      .join("") +
+    "</svg><span>mesh</span></button>"
+  );
+}
+function popup(t, body) {
+  clearToast();
+  modal.innerHTML =
+    '<div class="dhead split"><h2 id="modalHeading">' +
+    t +
+    "</h2>" +
+    ib("x", "modal.close()", "Schließen") +
+    '</div><div class="inner">' +
+    body +
+    "</div>";
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+}
+modal.onclick = (e) => {
+  if (e.target === modal) {
+    let r = modal.getBoundingClientRect();
+    if (
+      e.clientX < r.left ||
+      e.clientX > r.right ||
+      e.clientY < r.top ||
+      e.clientY > r.bottom
+    )
+      modal.close();
+  }
+};
+function clearToast() {
+  clearTimeout(timer);
+  $("toast").innerHTML = "";
+}
+function toast(t, b = "") {
+  clearToast();
+  $("toast").innerHTML =
+    "<span>" + t + "</span>" + b + ib("x", "clearToast()", "Hinweis schließen");
+  timer = setTimeout(clearToast, 6500);
+}
+function go(p, t = "Für dich", k = -1) {
+  modal.close();
+  clearToast();
+  page = p;
+  tab = t;
+  topic = k;
+  view = "private";
+  render();
+  window.scrollTo(0, 0);
+}
+function jump(i) {
+  go("stream");
+  let el = $("p" + i);
+  if (el) {
+    el.scrollIntoView({ block: "center" });
+    el.classList.add("ping");
+  } else thread(i);
+}
+function heading(title, body = "", cls = "") {
+  return (
+    '<div class="heading split ' +
+    cls +
+    '"><div><h1>' +
+    title +
+    "</h1>" +
+    (body ? '<p class="mini muted">' + body + "</p>" : "") +
+    "</div>" +
+    ib("search", "searchBox()", "Stream durchsuchen") +
+    "</div>"
+  );
+}
+function left() {
+  const unread = (s.read ? 0 : 1) + s.posts.filter((x) => x.waiting).length;
+  const nav = [
+    ["stream", "layers", "Stream", 0],
+    [
+      "stories",
+      "bookmark",
+      "Geschichten",
+      s.follow.filter((i) => s.updates.includes(i) && !s.opened.includes(i))
+        .length,
+    ],
+    ["inbox", "mail", "Postfach", unread],
+    ["profile", "circle-user-round", "Mein Profil", drafts().length],
+  ];
+  $("left").innerHTML =
+    logo() +
+    '<nav aria-label="Navigation">' +
+    nav
+      .map(
+        ([k, i, l, n]) =>
+          '<button aria-label="' +
+          l +
+          '" class="navbtn ' +
+          (page === k ? "active" : "") +
+          '" ' +
+          (page === k ? 'aria-current="page"' : "") +
+          " onclick=\"go('" +
+          k +
+          "')\">" +
+          ic(i) +
+          "<span>" +
+          l +
+          "</span>" +
+          (n ? '<span class="count">' + n + "</span>" : "") +
+          "</button>",
+      )
+      .join("") +
+    "</nav>" +
+    btn(
+      "<span>Etwas teilen</span>",
+      "compose()",
+      "btn big leftshare",
+      "pen-line",
+    ) +
+    '<div class="topics"><div class="split"><b class="small">Meine Themen</b>' +
+    ib("settings-2", "chooseTopics()", "Themen wählen") +
+    "</div>" +
+    s.topics
+      .map(
+        (k) =>
+          '<button class="topic ' +
+          (k === topic ? "soft" : "") +
+          "\" onclick=\"go('stream','Für dich'," +
+          k +
+          ')"><span class="dot" style="background:' +
+          colors[k] +
+          '"></span>' +
+          topics[k] +
+          "</button>",
+      )
+      .join("") +
+    '</div><button class="demo" aria-label="Über die Demo" onclick="help()">' +
+    ic("circle-help") +
+    "<span>Lokale Demo · Hilfe</span></button>";
+  $("mobile").innerHTML =
+    logo() +
+    '<div class="row gap">' +
+    ib("search", "searchBox()", "Suche öffnen") +
+    ib("settings-2", "chooseTopics()", "Themen & Einstellungen") +
+    '<button class="row" aria-label="Profil öffnen" onclick="go(\'profile\')">' +
+    ava(1, 34) +
+    "</button>" +
+    "</div>";
+}
+function side() {
+  if (page === "profile" && view === "company") {
+    $("side").innerHTML =
+      '<div class="box pad stack"><h3>Freigaben prüfen</h3><p class="mini">Die mittlere Spalte zeigt dein Profil nach einer Vorstellung. Die übrige Navigation gehört zur Demo.</p>' +
+      link("Zurück zu meinem Profil", "go('profile')") +
+      "</div>";
+    return;
+  }
+  if (page === "profile") {
+    $("side").innerHTML =
+      '<div class="box pad column"><h3>Passende Aufgaben</h3><p class="mini">Mesh kann deine freigegebenen Arbeitsproben mit beruflichen Anfragen vergleichen.</p>' +
+      (s.match && eligible().length
+        ? link("Beispielanfrage öffnen", "opportunity()")
+        : link("Jobwünsche wählen", "prefs()")) +
+      '</div><div class="box pad stack"><h3>Deine Entscheidung</h3><p class="mini">Eine Rückmeldung ist eine Quelle für dich. Du bestimmst selbst, wie du deine Arbeit beschreibst.</p>' +
+      link("Privatsphäre", "privacy()") +
+      "</div>";
+    return;
+  }
+
+  let d = drafts()[0];
+  $("side").innerHTML =
+    '<section class="box">' +
+    threads() +
+    '<div class="cardbody"><div class="split idline">' +
+    ava(1, 66) +
+    '<span class="meta">' +
+    ic("lock") +
+    ' Nur für dich</span></div><h2>Simon Weber</h2><p class="small">' +
+    pub().length +
+    " freigegeben · " +
+    drafts().length +
+    " zur Prüfung</p>" +
+    (d
+      ? '<div class="private"><div class="meta">' +
+        ic("sparkles") +
+        " Profilvorschlag</div><b>" +
+        esc(d.title) +
+        "</b><p>Aus „" +
+        esc(d.origin) +
+        "“</p>" +
+        link("Vorschlag prüfen", "review('" + d.id + "')") +
+        "</div>"
+      : '<div class="private"><div class="meta">' +
+        ic("check") +
+        ' Alles geprüft</div><p style="margin-top:7px">Neue Vorschläge aus offenen Beiträgen erscheinen hier.</p></div>') +
+    (pattern() && pattern().key !== s.skippedPattern
+      ? '<div class="sep"><b class="mini">' +
+        pattern().theme +
+        "</b>" +
+        link("Zwei Beiträge verbinden", "patternDialog()") +
+        "</div>"
+      : "") +
+    link("Berufsprofil ansehen", "go('profile')") +
+    '</div></section><section class="box followup"><div class="split"><h3>Was daraus wurde</h3>' +
+    (s.read ? "" : '<span class="dot"></span>') +
+    "</div>" +
+    who(2, "Deine Idee vor vier Wochen", 37) +
+    "<blockquote>„Die Besucherin vom letzten Mal hat gestern selbst die Neuen an der Tür empfangen.“</blockquote>" +
+    link("Geschichte lesen", "thread(2)") +
+    '</section><div class="footer">' +
+    btn("Privatsphäre", "privacy()", "underline") +
+    btn("Demo zurücksetzen", "resetAsk()", "underline") +
+    "</div>";
+}
+function render() {
+  save();
+  left();
+  $("main").innerHTML =
+    page === "stream"
+      ? feed()
+      : page === "profile"
+        ? profilePage()
+        : page === "stories"
+          ? stories()
+          : inbox();
+  side();
+}
+function feed() {
+  let ids = posts
+    .map((a, i) => i)
+    .filter(
+      (i) =>
+        (topic < 0 || posts[i].topic === topic) &&
+        (tab === "Für dich" ||
+          (tab === "Folge ich" && s.follow.includes(i)) ||
+          (tab === "Was daraus wurde" && (i === 2 || s.updates.includes(i)))),
+    );
+  let notice = drafts()[0];
+  return (
+    heading("Dein Stream", "", "homeheading") +
+    '<button class="box write" onclick="compose()">' +
+    ava(1, 40) +
+    '<span class="grow">Was beschäftigt dich gerade?</span><span class="bare">' +
+    ic("pen-line") +
+    '</span></button><div class="tabs">' +
+    ["Für dich", "Folge ich", "Was daraus wurde"]
+      .map((a) =>
+        btn(a, "go('stream','" + a + "'," + topic + ")", tab === a ? "on" : ""),
+      )
+      .join("") +
+    "</div>" +
+    (topic >= 0
+      ? '<div class="split notice" style="margin-bottom:14px"><b>' +
+        topics[topic] +
+        "</b>" +
+        ib("x", "go('stream')", "Filter entfernen") +
+        "</div>"
+      : "") +
+    (notice && tab === "Für dich" && topic < 0
+      ? '<div class="mobile"><button class="private-mobile" onclick="review(\'' +
+        notice.id +
+        "')\">" +
+        ic("sparkles") +
+        '<span class="grow">' +
+        drafts().length +
+        " " +
+        (drafts().length === 1
+          ? "privater Profilvorschlag"
+          : "private Profilvorschläge") +
+        "</span>Prüfen " +
+        ic("chevron-right") +
+        "</button></div>"
+      : "") +
+    '<div class="feed">' +
+    (topic < 0 && tab === "Für dich"
+      ? s.posts.map((x, i) => myPost(x, i)).join("")
+      : "") +
+    (ids.map((i) => post(i, tab === "Was daraus wurde")).join("") ||
+      empty(
+        "Hier ist es noch still.",
+        "Folge einer Geschichte oder entdecke weitere Themen.",
+        btn("Alle Beiträge", "go('stream')", "btn light"),
+      )) +
+    '<div class="small" style="text-align:center;padding:15px">Du bist auf dem neuesten Stand.</div></div>'
+  );
+}
+const empty = (a, b, c) =>
+  '<section class="box empty"><h3>' +
+  a +
+  '</h3><p class="mini muted">' +
+  b +
+  "</p>" +
+  c +
+  "</section>";
+function post(i, out = false) {
+  const a = posts[i],
+    follow = s.follow.includes(i),
+    msg = s.answers[i],
+    d = proof("r" + i),
+    u = s.updates.includes(i);
+  return (
+    '<article class="box post" id="p' +
+    i +
+    '"><div class="body"><div class="split">' +
+    who(a.a, topics[a.topic] + " · " + a.age) +
+    ib("ellipsis", "more(" + i + ")", "Optionen für diesen Beitrag") +
+    "</div>" +
+    (out && u
+      ? '<div class="openquote">„' +
+        a.out +
+        "“</div>" +
+        link("Ganze Geschichte", "thread(" + i + ")")
+      : (a.title
+          ? "<h2>" + a.title + "</h2>"
+          : '<blockquote class="openquote">' + a.quote + "</blockquote>") +
+        '<p class="copy">' +
+        a.body +
+        "</p>" +
+        (a.img
+          ? '<button class="image" aria-label="Illustration ansehen" onclick="enlarge(' +
+            i +
+            ')">' +
+            art(i) +
+            "</button>"
+          : "") +
+        '<p class="ask">' +
+        ic("message-circle") +
+        "<span>" +
+        a.ask +
+        "</span></p>") +
+    "</div>" +
+    '<div class="postfoot">' +
+    btn(
+      msg ? "Dein Beitrag" : a.a < 0 ? "Privat antworten" : "Mitdenken",
+      msg ? "thread(" + i + ")" : "respond(" + i + ")",
+      "action first",
+      msg ? "check" : "message-circle",
+    ) +
+    (a.a < 0
+      ? ""
+      : btn(
+          "<span>" +
+            (s.introductions.includes(i)
+              ? "Vorgemerkt"
+              : "Ich kenne jemanden") +
+            "</span>",
+          "intro(" + i + ")",
+          "action",
+          "user-round-plus",
+        )) +
+    btn(
+      "<span>" + (follow ? "Folge ich" : "Folgen") + "</span>",
+      "follow(" + i + ")",
+      "action last " + (follow ? "on" : ""),
+      follow ? "bookmark-check" : "bookmark",
+    ) +
+    "</div>" +
+    (msg
+      ? '<div class="reply">' +
+        who(1, a.a < 0 ? "Private Antwort" : "Dein Beitrag") +
+        "<p>" +
+        esc(msg) +
+        "</p></div>"
+      : "") +
+    (d && d.status !== "gone"
+      ? '<div class="proof notice subtle">' +
+        ic("sparkles") +
+        " " +
+        (d.status === "draft" ? "Privater Vorschlag" : "Im Berufsprofil") +
+        " · <b>" +
+        esc(d.title) +
+        "</b>" +
+        link(
+          d.status === "draft" ? "Prüfen und bearbeiten" : "Freigabe verwalten",
+          "review('r" + i + "')",
+        ) +
+        "</div>"
+      : "") +
+    (i !== 2 && (follow || msg)
+      ? '<div class="newstory">' +
+        link(
+          u ? "Fortsetzung lesen" : "Eine Woche vorspulen",
+          "later(" + i + ")",
+        ) +
+        "</div>"
+      : "") +
+    "</article>"
+  );
+}
+function more(i) {
+  popup(
+    "Beitrag",
+    btn("Geschichte öffnen", "thread(" + i + ")", "option", "book-open") +
+      btn("Warum sehe ich das?", "why(" + i + ")", "option", "circle-help") +
+      btn(
+        "Mehr zu „" + topics[posts[i].topic] + "“",
+        "go('stream','Für dich'," + posts[i].topic + ")",
+        "option",
+        "layers",
+      ) +
+      (s.answers[i]
+        ? btn(
+            "Eigene Antwort entfernen",
+            "removeReply(" + i + ")",
+            "option",
+            "trash-2",
+          )
+        : ""),
+  );
+}
+function why(i) {
+  popup(
+    "Warum dieser Beitrag?",
+    "<p>" +
+      (s.topics.includes(posts[i].topic)
+        ? "„" + topics[posts[i].topic] + "“ steht auf deiner Themenliste."
+        : "Eine Perspektive jenseits deiner Themen aus dem Mesh-Kreis.") +
+      '</p><p class="small">Die Reihenfolge ist in dieser Demo vorgegeben. Deine geschützten Fragen werden nicht ausgewertet.</p>' +
+      link("Themen ändern", "chooseTopics()"),
+  );
+}
+function enlarge(i) {
+  popup(
+    posts[i].title,
+    '<div class="artbox">' +
+      art(i) +
+      '</div><p class="mini muted">Illustration zu ' +
+      people[posts[i].a][0] +
+      "s Beitrag</p>" +
+      btn("Zur Geschichte", "thread(" + i + ")"),
+  );
+}
+function follow(i) {
+  let on = !s.follow.includes(i);
+  s.follow = on ? [i, ...s.follow] : s.follow.filter((k) => k !== i);
+  modal.close();
+  render();
+  toast(
+    on ? "Du folgst dieser Geschichte." : "Du folgst nicht mehr.",
+    on ? link("Öffnen", "thread(" + i + ")") : "",
+  );
+}
+function intro(i) {
+  popup(
+    "Jemanden ins Gespräch bringen",
+    who(posts[i].a) +
+      '<p>Frag zuerst die Person, die du im Kopf hast. Erst wenn beide zustimmen, teilt ihr eure Kontaktdaten.</p><div class="source">„' +
+      posts[i].ask +
+      '“</div><p class="small">Mesh speichert nur deine Erinnerung. Es entsteht kein Profileintrag.</p>' +
+      btn(
+        s.introductions.includes(i)
+          ? "Erinnerung entfernen"
+          : "Für später vormerken",
+        "remember(" + i + ")",
+        "btn",
+        "bookmark",
+      ),
+  );
+}
+function remember(i) {
+  let added = !s.introductions.includes(i);
+  s.introductions = added
+    ? [i, ...s.introductions]
+    : s.introductions.filter((x) => x !== i);
+  modal.close();
+  render();
+  toast(added ? "Im Postfach vorgemerkt." : "Erinnerung entfernt.");
+}
+function respond(i) {
+  const a = posts[i];
+  popup(
+    a.a < 0 ? "Privat antworten" : "Mitdenken",
+    who(a.a) +
+      '<p class="quote">' +
+      a.ask +
+      '</p><form class="field" onsubmit="reply(event,' +
+      i +
+      ')"><div><label>Dein Gedanke<textarea name="text" id="replyText" required maxlength="700" rows="4" placeholder="Ich würde …"></textarea></label>' +
+      (a.example
+        ? btn(
+            "Beispiel einsetzen",
+            "fillExample(" + i + ")",
+            "link",
+            "pen-line",
+          )
+        : "") +
+      "</div>" +
+      (a.a >= 0
+        ? '<label class="check"><input name="use" type="checkbox" checked><span>Privaten Profilvorschlag erstellen<small style="display:block;margin-top:3px">Deine Antwort ist im Kreis sichtbar. Eine berufliche Beschreibung prüfst nur du.</small></span></label>'
+        : '<div class="notice">' +
+          ic("lock") +
+          " Nur für die fragende Person. Keine Auswertung für dein Profil.</div>") +
+      '<button class="btn">' +
+      ic("send") +
+      (a.a < 0 ? "Privat antworten" : "Antwort teilen") +
+      "</button></form>",
+  );
+}
+function fillExample(i) {
+  $("replyText").value = posts[i].example;
+  $("replyText").focus();
+}
+function reply(e, i) {
+  e.preventDefault();
+  const f = e.target,
+    t = f.elements.text.value.trim(),
+    a = posts[i];
+  if (!t) {
+    f.elements.text.focus();
+    return;
+  }
+  s.answers[i] = t;
+  if (!s.follow.includes(i)) s.follow.unshift(i);
+  const eligible = a.a >= 0 && f.elements.use.checked;
+  if (eligible) {
+    let exact = t === a.example;
+    let inferred = detect(t);
+    s.proofs.unshift({
+      id: "r" + i,
+      status: "draft",
+      title: exact
+        ? a.skill
+        : inferred || "Beitrag zu „" + topics[a.topic] + "“",
+      desc: exact
+        ? a.summary
+        : "Mein Beitrag zur Frage „" + a.ask + "“\n\n" + t,
+      quote: t,
+      origin: a.title || "Ein Abend für einen Satz",
+      source: i,
+      confirm: "",
+    });
+  }
+  modal.close();
+  render();
+  $("p" + i)
+    ?.querySelector(".postfoot")
+    .scrollIntoView({ block: "center" });
+  toast(
+    eligible
+      ? "Neuer Vorschlag · nur für dich"
+      : "Antwort gespeichert. Profil unverändert.",
+    eligible ? link("Prüfen", "review('r" + i + "')") : "",
+  );
+}
+function detect(t) {
+  return /interview|test|beobacht|versuch/i.test(t)
+    ? "Nutzertests & Feedback"
+    : /vorhersag|forecast|prognose|datenanalyse/i.test(t)
+      ? "Daten und Prognosen"
+      : /barriere|screenreader|leichte sprache/i.test(t)
+        ? "Barrierefreiheit"
+        : /prototyp|entwurf/i.test(t)
+          ? "Prototypen entwickeln"
+          : "";
+}
+function removeReply(i) {
+  popup(
+    "Antwort zurücknehmen?",
+    "<p>Deine Antwort und ein daraus entstandener Profilvorschlag verschwinden auch aus der Unternehmensansicht.</p>" +
+      btn("Antwort entfernen", "dropReply(" + i + ")", "btn danger"),
+  );
+}
+function dropReply(i) {
+  delete s.answers[i];
+  s.proofs = s.proofs.filter((x) => x.id !== "r" + i);
+  modal.close();
+  render();
+  toast("Antwort entfernt.");
+}
+function later(i) {
+  if (!s.updates.includes(i)) s.updates.unshift(i);
+  let d = proof("r" + i);
+  if (d && i === 0 && d.quote === posts[i].example)
+    d.confirm =
+      "Lena hat den Test mit ihrem Vater gemacht und daraufhin eine Anzeige für neue Nachrichten ergänzt.";
+  thread(i);
+}
+function thread(i) {
+  const a = posts[i],
+    u = s.updates.includes(i),
+    f = s.follow.includes(i),
+    d = proof("r" + i);
+  if (i === 2) s.read = true;
+  if (u && !s.opened.includes(i)) s.opened.push(i);
+  render();
+  popup(
+    "Die Geschichte",
+    who(a.a) +
+      '<div class="stack"><h3>' +
+      (a.title || "Ein Abend für einen Satz") +
+      "</h3><p>" +
+      a.body +
+      '</p><p class="mini"><b>' +
+      a.ask +
+      "</b></p></div>" +
+      (i === 2
+        ? '<div class="source"><b>Dein Vorschlag vor vier Wochen</b>\n' +
+          esc(proof("door").quote) +
+          "</div>"
+        : "") +
+      (s.answers[i]
+        ? '<div class="source"><b>Deine Antwort</b>\n' +
+          esc(s.answers[i]) +
+          "</div>"
+        : "") +
+      (u
+        ? '<div class="notice stack"><b>Eine Woche später · Beispielszenario</b><p>' +
+          (i === 0 && s.answers[i] === a.example ? a.result : a.out) +
+          "</p></div>"
+        : i === 2
+          ? ""
+          : btn(
+              "Eine Woche vorspulen",
+              "later(" + i + ")",
+              "btn soft",
+              "clock-3",
+            )) +
+      (d && d.status !== "gone"
+        ? link("Zum Profilvorschlag", "review('r" + i + "')")
+        : "") +
+      '<div class="actions">' +
+      (!s.answers[i]
+        ? btn("Antworten", "respond(" + i + ")", "btn", "message-circle")
+        : "") +
+      btn(
+        f ? "Nicht mehr folgen" : "Folgen",
+        "follow(" + i + ")",
+        "btn light",
+        "bookmark",
+      ) +
+      "</div>" +
+      (s.answers[i]
+        ? btn("Antwort entfernen", "removeReply(" + i + ")", "link danger")
+        : ""),
+  );
+}
+function stories() {
+  return (
+    heading("Geschichten", "Was du weiterverfolgen möchtest.") +
+    '<div class="feed">' +
+    (s.follow
+      .map((i) => {
+        let a = posts[i],
+          u = s.updates.includes(i);
+        return (
+          '<button class="box pad tile" onclick="thread(' +
+          i +
+          ')"><span class="row">' +
+          ava(a.a, 35) +
+          '<span class="mini strong">' +
+          (a.a < 0 ? "Geschützt" : people[a.a][0]) +
+          "</span></span><h3>" +
+          esc(a.title || "Ein Abend für einen Satz") +
+          '</h3><p class="mini">' +
+          (u ? a.out : i === 2 ? a.body : a.ask) +
+          '</p><div class="link" style="margin-top:8px">' +
+          (u || i === 2 ? "Geschichte lesen" : "Fortsetzung entdecken") +
+          ic("arrow-right") +
+          "</div></button>"
+        );
+      })
+      .join("") ||
+      empty(
+        "Du folgst noch keiner Geschichte.",
+        "Mit dem Lesezeichen bleibst du an einer Frage dran.",
+        btn("Zum Stream", "go('stream')"),
+      )) +
+    "</div>"
+  );
+}
+function pattern() {
+  const active = s.proofs.filter((x) => x.status !== "gone");
+  const examples = active.filter(
+    (d) => d.id.startsWith("r") && d.quote === posts[d.source]?.example,
+  );
+  if (!examples.length) return null;
+  let a = examples[0],
+    b =
+      examples[1] ||
+      active.find((d) => d.id === "door") ||
+      active.find((d) => d.id === "vox");
+  if (!b) return null;
+  let line, theme, lead;
+  if (a.source === 0 && b.id === "door") {
+    theme = "Die erste Hürde erkennen";
+    lead =
+      "In der Werkstatt war es der erste Schritt durch die Tür. Beim Radio war es der erste Griff zum Gerät. Beide Male hast du beim Einstieg angesetzt.";
+    line =
+      "Ich beobachte, wo Menschen beim ersten Versuch zögern. Mit kleinen Alltagstests finde ich heraus, wie sich Produkte und Orte leichter zugänglich machen lassen.";
+  } else if (a.source === 0 && b.id === "vox") {
+    theme = "Selbstständige Nutzung";
+    lead =
+      "Beim Radio und bei deinen Dokumenten geht es darum, dass Menschen ohne fremde Hilfe zurechtkommen.";
+    line =
+      "Ich arbeite an barrierefreien Dokumenten und erprobe, wie Menschen neue Produkte ohne Einweisung bedienen können.";
+  } else {
+    const phrases = {
+      r0: "die Bedienung eines Prototyps im Alltag testen",
+      r1: "Texte mit ihren vereinfachten Fassungen vergleichen",
+      r2: "neue Gäste in eine Gemeinschaft einbinden",
+      r3: "die Übergabe von Projekten vorbereiten",
+      r5: "Menschen mit einer guten Frage ins Gespräch bringen",
+      r6: "inklusive Formate für Kinder entwerfen",
+      door: "neuen Gästen den Einstieg erleichtern",
+      vox: "Dokumente zugänglicher machen",
+    };
+    theme = "Zwischen zwei Projekten";
+    lead =
+      "Diese beiden Beiträge zeigen unterschiedliche Seiten deiner Arbeit. Möchtest du sie zusammen vorstellen?";
+    line =
+      "Ich möchte " +
+      phrases[a.id] +
+      " und " +
+      phrases[b.id] +
+      ". Dafür arbeite ich gerne mit Menschen aus anderen Fachbereichen zusammen.";
+  }
+  return { theme, lead, line, a, b, key: a.id + "-" + b.id };
+}
+function patternBlock() {
+  let p = pattern();
+  return !p || s.skippedPattern === p.key
+    ? ""
+    : '<section class="notice subtle stack" style="margin-top:16px"><div class="meta">' +
+        ic("sparkles") +
+        " Privater Vorschlag aus zwei Beiträgen</div><h3>" +
+        p.theme +
+        "</h3><p>" +
+        p.lead +
+        "</p>" +
+        link("Kurzvorstellung prüfen", "patternDialog()") +
+        "</section>";
+}
+function patternDialog() {
+  let p = pattern();
+  if (!p) return;
+  popup(
+    "Wie du arbeitest",
+    tag("Privat · mögliche Gemeinsamkeit", "sparkles", "lilac") +
+      "<p>" +
+      p.lead +
+      "</p>" +
+      [p.a, p.b]
+        .map(
+          (d) =>
+            '<div class="source"><b>' +
+            esc(d.origin) +
+            "</b>\n„" +
+            esc(d.quote) +
+            "“</div>",
+        )
+        .join("") +
+      '<form class="field" onsubmit="keepBio(event)"><label>Vorschlag für deine Kurzvorstellung<textarea name="intro" required maxlength="500" rows="4">' +
+      esc(p.line) +
+      '</textarea></label><p class="small">Wenn du den Text übernimmst, ersetzt er deine bisherige Kurzvorstellung. Nur dieser Text ist in der Unternehmensansicht sichtbar. Die Freigaben der einzelnen Arbeitsproben bleiben unverändert.</p><div class="actions"><button class="btn">Kurzvorstellung übernehmen</button>' +
+      btn("Verwerfen", "skipPattern()", "btn light") +
+      "</div></form>",
+  );
+}
+function skipPattern() {
+  s.skippedPattern = pattern().key;
+  modal.close();
+  render();
+}
+function keepBio(e) {
+  e.preventDefault();
+  let t = e.target.elements.intro.value.trim();
+  if (!t) return;
+  s.savedBio = s.bio;
+  s.bio = t;
+  s.skippedPattern = pattern().key;
+  showEmployer();
+  toast("Kurzvorstellung geändert.", link("Rückgängig", "undoBio()"));
+}
+function undoBio() {
+  s.bio = s.savedBio;
+  delete s.savedBio;
+  delete s.skippedPattern;
+  go("profile");
+}
+
+function profilePage() {
+  if (view === "company") return employer();
+  const d = drafts(),
+    p = pub();
+  return (
+    heading("Mein Profil") +
+    '<section class="box profilehead">' +
+    threads() +
+    '<div class="cardbody"><div class="split idline">' +
+    ava(1, 88) +
+    btn("Profil bearbeiten", "editBio()", "btn light smallbtn", "pencil") +
+    '</div><h2>Simon Weber</h2><p class="copy">' +
+    esc(s.bio) +
+    '</p><div class="actions">' +
+    btn("Unternehmensansicht", "showEmployer()", "btn", "eye") +
+    btn(
+      s.match ? "Jobwünsche ändern" : "Offen für Angebote?",
+      "prefs()",
+      "btn light",
+      "briefcase-business",
+    ) +
+    "</div></div></section>" +
+    patternBlock() +
+    '<div class="split sub"><h2>Nur für dich</h2>' +
+    tag(d.length + " offen", "lock", "lilac") +
+    '</div><div class="column">' +
+    (d.map((x) => proofCard(x)).join("") ||
+      '<div class="info">Alles durchgesehen. Bei offenen Antworten kannst du weitere Vorschläge erstellen lassen.</div>') +
+    "</div>" +
+    '<div class="sub split"><h2>Freigegebene Arbeitsproben</h2>' +
+    tag("" + p.length, "eye") +
+    '</div><div class="column">' +
+    (p.map((x) => proofCard(x)).join("") ||
+      '<div class="info">Noch keine Arbeitsprobe freigegeben.</div>') +
+    "</div>" +
+    '<div class="sub stack">' +
+    link("Was wertet Mesh aus?", "privacy()") +
+    btn("Demo zurücksetzen", "resetAsk()", "link", "rotate-ccw") +
+    "</div>"
+  );
+}
+function proofCard(d) {
+  const draft = d.status === "draft";
+  return (
+    '<section class="box pad column"><div class="meta">' +
+    ic(draft ? "sparkles" : "circle-check") +
+    '<span class="break">' +
+    esc(d.origin) +
+    '</span></div><h3 class="break">' +
+    esc(d.title) +
+    '</h3><p class="copy">' +
+    esc(d.desc) +
+    "</p>" +
+    (d.confirm
+      ? '<div class="notice">' +
+        ic("badge-check") +
+        " " +
+        esc(d.confirm) +
+        "</div>"
+      : "") +
+    '<div class="actions">' +
+    btn(
+      draft ? "Quelle & Freigabe" : "Bearbeiten",
+      "review('" + d.id + "')",
+      draft ? "btn" : "btn light",
+      draft ? "lock" : "pencil",
+    ) +
+    (draft
+      ? btn("Verwerfen", "discard('" + d.id + "')", "btn light")
+      : btn(
+          "Freigabe zurücknehmen",
+          "revoke('" + d.id + "')",
+          "link",
+          "eye-off",
+        )) +
+    "</div></section>"
+  );
+}
+function review(id) {
+  let d = proof(id);
+  if (!d || d.status === "gone") return;
+  popup(
+    d.status === "public"
+      ? "Arbeitsprobe bearbeiten"
+      : "Privater Profilvorschlag",
+    '<div class="meta">' +
+      ic(d.status === "public" ? "eye" : "lock") +
+      (d.status === "public"
+        ? "Diese Fassung ist freigegeben."
+        : "Bis zur Freigabe nur für dich sichtbar.") +
+      '</div><div class="source"><b>Quelle · ' +
+      esc(d.origin) +
+      "</b>\n„" +
+      esc(d.quote) +
+      "“</div>" +
+      (d.confirm
+        ? '<div class="notice"><b>Rückmeldung in der Demo</b><p style="margin-top:5px">' +
+          esc(d.confirm) +
+          "</p></div>"
+        : '<p class="small">Deine eigene Beschreibung. Hier liegt noch keine Rückmeldung vor.</p>') +
+      '<form class="field" onsubmit="event.preventDefault();publish(\'' +
+      id +
+      '\',true)"><label>Titel der Arbeitsprobe<input type="text" required id="sk" maxlength="140" value="' +
+      esc(d.title) +
+      '"></label><label>So sieht es ein Unternehmen<textarea id="ds" rows="4" required maxlength="1300">' +
+      esc(d.desc) +
+      '</textarea></label><p class="small">Nur Titel und Beschreibung werden übernommen. Prüfe, ob du fremde Aussagen oder Namen entfernen möchtest. Der Originalverlauf bleibt privat.</p><div class="actions"><button class="btn">' +
+      ic("check") +
+      (d.status === "public" ? "Änderung freigeben" : "Für Profil freigeben") +
+      "</button>" +
+      btn(
+        d.status === "public" ? "Zurückziehen" : "Privat speichern",
+        "publish('" + id + "',false)",
+        "btn light",
+      ) +
+      "</div></form>" +
+      (d.status === "draft"
+        ? btn(
+            "Vorschlag verwerfen",
+            "discard('" + id + "')",
+            "link danger",
+            "trash-2",
+          )
+        : ""),
+  );
+}
+function publish(id, publicly) {
+  const d = proof(id);
+  if (!$("sk").value.trim() || !$("ds").value.trim()) {
+    $(!$("sk").value.trim() ? "sk" : "ds").focus();
+    return;
+  }
+  d.title = $("sk").value.trim();
+  d.desc = $("ds").value.trim();
+  d.status = publicly ? "public" : "draft";
+  modal.close();
+  render();
+  if (publicly)
+    popup(
+      "Freigegeben",
+      tag("Unternehmensansicht", "eye") +
+        '<h3 class="break">' +
+        esc(d.title) +
+        "</h3><p>" +
+        esc(d.desc) +
+        '</p><p class="mini muted">Diese Arbeitsprobe ist nun im Beispielprofil. Deine Quellen bleiben bei dir. Du kannst die Freigabe jederzeit zurücknehmen.</p>' +
+        patternBlock() +
+        '<div class="actions">' +
+        btn("Unternehmensansicht", "showEmployer()", "btn", "eye") +
+        btn("Zurück zum Stream", "go('stream')", "btn light") +
+        "</div>",
+    );
+  else toast("Nur noch privat sichtbar.");
+}
+function revoke(id) {
+  proof(id).status = "draft";
+  render();
+  toast("Arbeitsprobe zurückgezogen.", link("Prüfen", "showEmployer()"));
+}
+function discard(id) {
+  proof(id).status = "gone";
+  modal.close();
+  render();
+  toast("Vorschlag verworfen.", link("Rückgängig", "restore('" + id + "')"));
+}
+function restore(id) {
+  proof(id).status = "draft";
+  clearToast();
+  render();
+}
+function editBio() {
+  popup(
+    "Berufliche Kurzvorstellung",
+    (s.savedBio
+      ? link("Vorige Kurzvorstellung wiederherstellen", "undoBio()")
+      : "") +
+      '<form class="field" onsubmit="event.preventDefault();s.bio=this.bio.value.trim();delete s.savedBio;go(\'profile\')"><label>Im Beispielprofil sichtbar<textarea name="bio" required rows="5" maxlength="500">' +
+      esc(s.bio) +
+      '</textarea></label><p class="small">Deine Kurzvorstellung ist unabhängig von den privaten Vorschlägen.</p><button class="btn">Übernehmen</button></form>',
+  );
+}
+function prefs() {
+  popup(
+    "Berufliche Anfragen",
+    '<form class="field" onsubmit="setPrefs(event)"><label class="check"><input type="checkbox" name="open" ' +
+      (s.match ? "checked" : "") +
+      '><span>Ich möchte im Hintergrund passende Anfragen erhalten.</span></label><label>Interessant für mich<select name="job">' +
+      ["Festanstellung oder Projekt", "Festanstellung", "Projekt"]
+        .map(
+          (k) =>
+            "<option " +
+            (s.job === k ? "selected" : "") +
+            ">" +
+            k +
+            "</option>",
+        )
+        .join("") +
+      '</select></label><p class="mini">Die Demo vergleicht ausschließlich freigegebene Arbeitsproben mit einer Beispielanfrage. Erst wenn du zustimmst, entsteht ein Kontakt.</p><button class="btn">Einstellung speichern</button></form>',
+  );
+}
+function setPrefs(e) {
+  e.preventDefault();
+  s.job = e.target.elements.job.value;
+  s.match = e.target.elements.open.checked;
+  if (!s.match) s.interest = false;
+  go("profile");
+  if (s.match) opportunity();
+  else toast("Berufliche Anfragen pausiert.");
+}
+function eligible() {
+  return pub().filter((d) =>
+    /zugäng|barrierefrei|nutzertest|alltagstest|familienradio|inklusi|dokument|prototyp|verständliche sprache/i.test(
+      d.title + " " + d.desc,
+    ),
+  );
+}
+function opportunity() {
+  let list = eligible();
+  if (!list.length) {
+    popup(
+      "Keine passende Anfrage",
+      "<p>Aktuell passt keine freigegebene Arbeitsprobe zu der hinterlegten Stelle. Die privaten Vorschläge werden nicht durchsucht.</p>" +
+        link("Zum Profil", "go('profile')"),
+    );
+    return;
+  }
+  const kind =
+    s.job === "Projekt"
+      ? "Projekt · drei Monate"
+      : "Festanstellung · 30–40 Stunden";
+  popup(
+    "Berufliche Anfrage",
+    tag("Fiktives Unternehmen", "building-2") +
+      '<h3>Studio Ufer · Produktentwicklung</h3><div class="meta">' +
+      kind +
+      ' · Hamburg / remote</div><p>Wir suchen jemanden, der digitale Angebote für ältere Menschen entwickelt und mit ihnen gemeinsam im Alltag testet. Hättest du Zeit für ein Kennenlernen?</p><div class="notice stack"><b>Warum diese Anfrage?</b>' +
+      list
+        .map(
+          (d) =>
+            "<p>" +
+            esc(d.title) +
+            '<br><span class="mini">' +
+            esc(d.desc) +
+            "</span></p>",
+        )
+        .join("") +
+      '</div><p class="small">Der Abgleich nutzt Schlagwörter aus den freigegebenen Texten. Studio Ufer kennt keine vertraulichen Beiträge. Es wird nichts versendet.</p>' +
+      btn(
+        s.interest ? "Interesse zurückziehen" : "Kennenlernen vormerken",
+        "toggleJob()",
+        "btn",
+        "handshake",
+      ) +
+      link("Jobwünsche bearbeiten", "prefs()"),
+  );
+}
+function toggleJob() {
+  s.interest = !s.interest;
+  go("inbox");
+  toast(s.interest ? "In der Demo vorgemerkt." : "Vormerkung entfernt.");
+}
+function showEmployer() {
+  page = "profile";
+  view = "company";
+  modal.close();
+  clearToast();
+  render();
+  window.scrollTo(0, 0);
+}
+function employer() {
+  let p = pub();
+  return (
+    '<div class="heading split"><h1 style="font-size:24px">Unternehmensansicht</h1>' +
+    ib("x", "go('profile')", "Vorschau schließen") +
+    '</div><div class="notice row" style="margin-bottom:16px">' +
+    ic("eye") +
+    'Vorschau nach einer freigegebenen Vorstellung</div><section class="box profilehead">' +
+    threads() +
+    '<div class="cardbody"><div class="idline">' +
+    ava(1, 86) +
+    '</div><h2>Simon Weber</h2><p class="copy">' +
+    esc(s.bio) +
+    "</p>" +
+    (s.match
+      ? "<p>" + tag("Offen für " + s.job, "briefcase-business") + "</p>"
+      : "") +
+    '</div></section><div class="sub"><h2>Arbeitsproben</h2></div><div class="column">' +
+    (p
+      .map(
+        (d) =>
+          '<article class="box pad stack"><h3 class="break">' +
+          esc(d.title) +
+          "</h3><p>" +
+          esc(d.desc) +
+          "</p></article>",
+      )
+      .join("") || "<p>Keine Arbeitsproben freigegeben.</p>") +
+    btn("Zurück zu meinem Profil", "go('profile')", "btn light", "arrow-left") +
+    "</div>"
+  );
+}
+function person(i) {
+  if (i === 1) {
+    go("profile");
+    return;
+  }
+  if (i < 0) {
+    popup(
+      "Geschützter Beitrag",
+      "<p>Die Person hat ihre Frage ohne Namen geteilt. Nur sie entscheidet, ob sie sich in einem Gespräch vorstellt.</p>" +
+        btn("Privat antworten", s.answers[4] ? "thread(4)" : "respond(4)"),
+    );
+    return;
+  }
+  let k = posts.findIndex((x) => x.a === i);
+  popup(
+    people[i][0],
+    '<div class="row">' +
+      ava(i, 74) +
+      "<b>" +
+      people[i][1] +
+      '</b></div><p class="quote">„' +
+      people[i][2] +
+      "“</p>" +
+      (k >= 0 ? link("Geschichte lesen", "thread(" + k + ")") : "") +
+      '<p class="small">Fiktives Profil für die lokale Demo.</p>',
+  );
+}
+function compose() {
+  popup(
+    "Was beschäftigt dich?",
+    '<form class="field" onsubmit="writePost(event)"><div><label>Deine Frage oder Idee<textarea id="ownText" name="own" required rows="4" maxlength="800" placeholder="Ich komme allein nicht weiter mit …"></textarea></label>' +
+      btn("Stadtblick-Beispiel ausprobieren", "preset()", "link", "activity") +
+      '</div><div class="column gap">' +
+      [
+        [
+          "open",
+          "Mit Namen im Kreis",
+          "Alle im Kreis lesen mit. Ein Profilvorschlag ist optional.",
+        ],
+        [
+          "hidden",
+          "Geschützt im Kreis",
+          "Ohne Namen. Dein Text kann dich trotzdem erkennbar machen.",
+        ],
+        [
+          "private",
+          "Nur vermitteln",
+          "Kein Beitrag im Stream. Mesh sucht einen Gesprächspartner.",
+        ],
+      ]
+        .map(
+          ([v, t, h]) =>
+            '<label class="option"><input type="radio" name="scope" value="' +
+            v +
+            '" onchange="scopeChange()" ' +
+            (v === "private" ? "checked" : "") +
+            "><span>" +
+            t +
+            "<small>" +
+            h +
+            "</small></span></label>",
+        )
+        .join("") +
+      '</div><label class="check hide" id="useLabel"><input name="use" type="checkbox">Einen privaten Profilvorschlag vorbereiten</label><p class="small" id="scopeHint">Nur für die Vermittlung. Die Frage bleibt außerhalb des Berufsprofils.</p><button class="btn" id="sendOwn">Passende Person suchen</button></form>',
+  );
+}
+function preset() {
+  $("ownText").value = viral;
+  modal.querySelector("[value=private]").checked = true;
+  scopeChange();
+  $("ownText").focus();
+}
+function scopeChange() {
+  let sc = modal.querySelector("input[name=scope]:checked").value;
+  $("useLabel").classList.toggle("hide", sc !== "open");
+  $("scopeHint").textContent =
+    sc === "open"
+      ? "Dein Name erscheint am Beitrag."
+      : sc === "private"
+        ? "Nur für die Vermittlung. Die Frage bleibt außerhalb des Berufsprofils."
+        : "Kein Profilvorschlag. Bitte entferne Namen oder andere eindeutige Merkmale.";
+  $("sendOwn").textContent =
+    sc === "private" ? "Passende Person suchen" : "Im Kreis teilen";
+}
+function writePost(e) {
+  e.preventDefault();
+  let f = e.target,
+    t = f.own.value.trim(),
+    v = f.scope.value;
+  if (!t) {
+    f.own.focus();
+    return;
+  }
+  let id = "x" + Date.now(),
+    a = {
+      text: t,
+      id,
+      scope: v,
+      person:
+        /statistik|daten|prognose|virus|modell|stadtblick|forecast|messung/i.test(
+          t,
+        )
+          ? 6
+          : /text|schreiben|lesen|buch/i.test(t)
+            ? 4
+            : /technik|gerät|prototyp|app/i.test(t)
+              ? 0
+              : null,
+      step: 0,
+    };
+  s.posts.unshift(a);
+  if (v === "private") {
+    render();
+    matchDialog(0);
+    return;
+  }
+  let use = v === "open" && f.use.checked;
+  if (use)
+    s.proofs.unshift({
+      id,
+      status: "draft",
+      title: detect(t) || "Ein Thema, das mich beschäftigt",
+      desc: "Meine offene Frage im Kreis war:\n„" + t + "“",
+      origin: "Meine Frage im Kreis",
+      quote: t,
+      confirm: "",
+    });
+  go("stream");
+  toast(
+    use
+      ? "Privater Entwurf erstellt."
+      : v === "hidden"
+        ? "Ohne Namen geteilt. Profil unverändert."
+        : "Im Kreis geteilt.",
+    use ? link("Prüfen", "review('" + id + "')") : "",
+  );
+}
+function myPost(x, i) {
+  if (x.scope === "private") return "";
+  let d = proof(x.id);
+  return (
+    '<article class="box pad column"><div class="split"><div class="row">' +
+    ava(x.scope === "hidden" ? -1 : 1, 39) +
+    "<div><b>" +
+    (x.scope === "hidden" ? "Geschützt geteilt" : "Simon Weber") +
+    '</b><div class="small">' +
+    (x.scope === "hidden"
+      ? "Nur du siehst, dass es dein Beitrag ist"
+      : "Mit Namen im Kreis") +
+    "</div></div></div>" +
+    ib("trash-2", "forget(" + i + ")", "Beitrag löschen") +
+    "</div><p>" +
+    esc(x.text) +
+    "</p>" +
+    (d && d.status !== "gone"
+      ? link("Zum Profilentwurf", "review('" + x.id + "')")
+      : "") +
+    "</article>"
+  );
+}
+function forget(i) {
+  popup(
+    "Beitrag löschen?",
+    "<p>Auch der zugehörige Verlauf und ein möglicher Profileintrag werden in der Demo entfernt.</p>" +
+      btn("Endgültig entfernen", "deletePost(" + i + ")", "btn danger"),
+  );
+}
+function deletePost(i) {
+  s.proofs = s.proofs.filter((d) => d.id !== s.posts[i].id);
+  s.posts.splice(i, 1);
+  go(page);
+}
+function matchDialog(i) {
+  let x = s.posts[i],
+    a = x.person,
+    step = x.step,
+    n = a === null ? "" : people[a][0].split(" ")[0];
+  let why =
+    a === 6
+      ? "Nora prüft statistische Vergleiche. Sie bietet eine halbe Stunde für kritische Rückfragen an."
+      : a === 4
+        ? "Ruth kennt Textarbeit und sprachliche Feinheiten. Sie sucht Menschen zum gemeinsamen Lesen."
+        : "Lena erprobt Geräte und Prototypen im Alltag. Sie tauscht gern Erfahrungen aus.";
+  let message =
+    a === 6
+      ? "Ich würde mir zuerst mit dir ansehen, welche Daten zum Zeitpunkt der Prognose wirklich verfügbar waren. Reichen dir am Freitag 30 Minuten?"
+      : a === 4
+        ? "Ich würde gern eine Seite mit dir lesen. Wie wäre es Donnerstagabend?"
+        : "Zeigst du mir einmal, wo du beim Ausprobieren hängst? Ich habe am Freitag eine Viertelstunde frei.";
+  popup(
+    "Vertrauliche Vermittlung",
+    tag("Keine Profilspur", "lock", "lilac") +
+      '<div class="source"><b>Deine Frage</b>\n' +
+      esc(x.text) +
+      "</div>" +
+      (a === null
+        ? "<p>Zu dieser Frage gibt es in der Demo noch keine passende Person. Die Frage bleibt für dich im Postfach.</p>" +
+          btn("Ins Postfach", "go('inbox')")
+        : who(a) +
+          '<p class="mini">' +
+          why +
+          "</p>" +
+          (step === 0
+            ? '<p class="small">Wenn du zustimmst, liest ' +
+              n +
+              " den vollständigen Text samt deines Namens. In der Demo wird nichts verschickt.</p>" +
+              btn(
+                "Nur mit " + n + " teilen",
+                "matchNext(" + i + ")",
+                "btn",
+                "lock",
+              )
+            : step === 1
+              ? '<div class="notice stack"><b>' +
+                n +
+                " hat zugestimmt · Beispielantwort</b><p>" +
+                message +
+                "</p></div>" +
+                btn(
+                  "Gespräch vormerken",
+                  "matchNext(" + i + ")",
+                  "btn",
+                  "check",
+                )
+              : '<div class="notice stack"><b>Gespräch vorgemerkt</b><p>' +
+                message +
+                "</p></div>" +
+                link("Zum Postfach", "go('inbox')"))) +
+      btn("Anfrage löschen", "forget(" + i + ")", "link danger"),
+  );
+}
+function matchNext(i) {
+  s.posts[i].step++;
+  render();
+  matchDialog(i);
+}
+function inbox() {
+  return (
+    heading(
+      "Postfach",
+      "Persönliche Rückmeldungen und vertrauliche Anfragen.",
+    ) +
+    '<div class="feed">' +
+    (s.match && eligible().length
+      ? '<div class="box pad stack">' +
+        tag("Berufliche Anfrage", "briefcase-business") +
+        '<h3>Studio Ufer · Produktentwicklung</h3><p class="mini">' +
+        (s.interest
+          ? "Kennenlernen vorgemerkt."
+          : "Eine passende Aufgabe für dich?") +
+        "</p>" +
+        link("Anfrage ansehen", "opportunity()") +
+        "</div>"
+      : "") +
+    s.posts
+      .map((x, i) =>
+        x.scope === "private"
+          ? '<button class="box pad tile" onclick="matchDialog(' +
+            i +
+            ')">' +
+            tag("Nur vermitteln", "lock", "lilac") +
+            "<h3>" +
+            (x.person === null ? "Suche offen" : people[x.person][0]) +
+            "</h3><p>" +
+            esc(x.text) +
+            '</p><span class="link">' +
+            ["Anfrage ansehen", "Beispielantwort lesen", "Gespräch vorgemerkt"][
+              x.step
+            ] +
+            ic("arrow-right") +
+            "</span></button>"
+          : "",
+      )
+      .join("") +
+    '<div class="box pad stack">' +
+    who(2, s.read ? "Rückmeldung gelesen" : "Neue Rückmeldung") +
+    "<p>Weißt du noch, was du uns für den Eingang der Werkstatt vorgeschlagen hast?</p>" +
+    link("Geschichte lesen", "thread(2)") +
+    "</div>" +
+    s.introductions
+      .map(
+        (i) =>
+          '<div class="box pad stack">' +
+          tag("Erinnerung", "user-round-plus") +
+          "<h3>" +
+          esc(posts[i].ask) +
+          "</h3>" +
+          link("Vorstellung vorbereiten", "intro(" + i + ")") +
+          "</div>",
+      )
+      .join("") +
+    '<div class="box pad stack"><h3>Etwas unter vier Augen klären?</h3><p class="mini">Frage nach einer passenden Person, ohne im Stream zu erscheinen.</p>' +
+    btn("Stadtblick-Beispiel", "compose();preset()", "btn soft", "lock") +
+    "</div></div>"
+  );
+}
+function chooseTopics() {
+  popup(
+    "Meine Themen",
+    '<p>Speichere Themen für den Schnellzugriff im Stream.</p><form class="field" onsubmit="changeTopics(event)">' +
+      topics
+        .map(
+          (t, i) =>
+            '<div class="split"><label class="check"><input type="checkbox" name="k" value="' +
+            i +
+            '" ' +
+            (s.topics.includes(i) ? "checked" : "") +
+            ">" +
+            t +
+            "</label>" +
+            btn("Ansehen", "go('stream','Für dich'," + i + ")", "link") +
+            "</div>",
+        )
+        .join("") +
+      '<button class="btn">Speichern</button></form>' +
+      link("Über diese Demo", "help()"),
+  );
+}
+function changeTopics(e) {
+  e.preventDefault();
+  s.topics = new FormData(e.target).getAll("k").map(Number);
+  go("stream");
+}
+function searchBox() {
+  popup(
+    "Im Stream suchen",
+    '<label>Person, Thema oder Stichwort<input id="query" type="search" placeholder="z. B. Radio" oninput="results()"></label><div class="column" id="results"></div>',
+  );
+  $("query").focus();
+  results();
+}
+function results() {
+  let t = $("query").value.toLowerCase();
+  $("results").innerHTML =
+    posts
+      .map((a, i) =>
+        [a.body, a.ask, a.title, a.quote, topics[a.topic], people[a.a]?.[0]]
+          .join(" ")
+          .toLowerCase()
+          .includes(t)
+          ? btn(
+              ava(a.a, 36) + "<span>" + esc(a.title || a.ask) + "</span>",
+              "jump(" + i + ")",
+              "option",
+            )
+          : "",
+      )
+      .join("") ||
+    '<p class="muted">Kein Treffer in den Beispielgeschichten.</p>';
+}
+function help() {
+  popup(
+    "Mesh ausprobieren",
+    '<p>Du liest als Simon im Mesh-Kreis. Die anderen Personen, Gespräche und beruflichen Anfragen sind erfunden. Zwei passende Beispielbeiträge können zusammen einen Entwurf für deine Kurzvorstellung ergeben.</p><div class="notice stack"><b>Vom Stream zum Berufsprofil</b><p>Wähle bei Lenas Radio „Mitdenken“ und setze das Beispiel ein. Prüfe deinen Vorschlag, bearbeite ihn und vergleiche die Unternehmensansicht.</p></div><p>Über „Etwas teilen“ kannst du die vertrauliche Stadtblick-Frage ausprobieren. Im Postfach findest du sie wieder.</p><p class="small">Die Demo nutzt feste Szenen und einfache Textregeln. Keine externe KI, keine echten Kontakte, kein Versand. ' +
+      (storeOk
+        ? "Dein Stand bleibt lokal in diesem Browser-Tab."
+        : "Dieser Browser speichert den Stand nur bis zum Neuladen.") +
+      "</p>" +
+      link("Was bleibt privat?", "privacy()") +
+      btn("Demo zurücksetzen", "resetAsk()", "link", "rotate-ccw"),
+  );
+}
+function privacy() {
+  popup(
+    "Wer sieht was?",
+    '<div class="column"><h3>Im Kreis</h3><p>Offene Beiträge tragen deinen Namen. Bei geschützten Beiträgen wird er ausgeblendet. In beiden Fällen bestimmst du den Wortlaut.</p><h3>Nur für dich</h3><p>Vermittlungsfragen, stille Interessen und geschützte Antworten erscheinen nicht im Berufsprofil. Nur bei offenen Antworten kannst du einen Profilentwurf anlegen lassen.</p><h3>Für Unternehmen</h3><p>Eine übernommene Kurzvorstellung ist eigenständig. Wenn du eine Arbeitsprobe zurückziehst, bleibt deine Kurzvorstellung bestehen, bis du sie änderst. Die Vorschau enthält deine Kurzvorstellung, deine freigegebenen Texte und optional deinen Jobwunsch. Quellen und Nachrichten bleiben privat.</p></div><p class="small">Die Sichtbarkeit ist hier simuliert. Bitte keine vertraulichen Echtdaten eingeben.</p>' +
+      link("Unternehmensansicht", "showEmployer()"),
+  );
+}
+function resetAsk() {
+  popup(
+    "Demo zurücksetzen?",
+    '<p>Du löschst alle eigenen Eingaben und kehrst zu den Beispielgeschichten zurück.</p><div class="actions">' +
+      btn("Zurücksetzen", "s=initial();go('stream')", "btn danger") +
+      btn("Abbrechen", "modal.close()", "btn light") +
+      "</div>",
+  );
+}
+render();
+</script>
+</body></html>

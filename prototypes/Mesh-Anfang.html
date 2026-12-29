@@ -1,0 +1,3454 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mesh · Dein Anfang</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #123b32;
+  --muted: #536d63;
+  --pine: #096449;
+  --mint: #e1f1e6;
+  --pale: #f1f6ef;
+  --line: #dbe4db;
+  --lilac: #efebfa;
+  --violet: #5b478b;
+  --paper: #f9faf5;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.53 -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+textarea,
+select {
+  color: inherit;
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  line-height: 1.32;
+  text-align: left;
+  font-weight: 580;
+}
+button:hover {
+  color: var(--pine);
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 3px solid #bc7412;
+  outline-offset: 3px;
+}
+button:active {
+  transform: translateY(1px);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+.ic {
+  width: 19px;
+  height: 19px;
+  vertical-align: middle;
+}
+.ava {
+  display: inline-flex;
+  width: var(--a);
+  height: var(--a);
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.ava svg {
+  width: 100%;
+  height: 100%;
+}
+p,
+h1,
+h2,
+h3,
+blockquote {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.036em;
+  line-height: 1.17;
+}
+h1 {
+  font-size: 38px;
+}
+h2 {
+  font-size: 25px;
+}
+h3 {
+  font-size: 18px;
+}
+b,
+strong {
+  font-weight: 640;
+}
+small,
+.small {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.46;
+  font-weight: 430;
+}
+.muted {
+  color: var(--muted);
+}
+.mini {
+  font-size: 14px;
+}
+.serif,
+.quote,
+.ask,
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.038em;
+  line-height: 1.15;
+  text-wrap: pretty;
+}
+.quote {
+  font-size: 23px;
+  line-height: 1.37;
+  letter-spacing: -0.025em;
+}
+.copy {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.row,
+.split,
+.brand,
+.link,
+.bare,
+.btn,
+.label,
+.actions,
+.step,
+.me,
+.tabs,
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.split {
+  justify-content: space-between;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.wrap,
+.actions {
+  flex-wrap: wrap;
+}
+.stack > * + * {
+  margin-top: 14px;
+}
+.wide {
+  width: 100%;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.btn,
+.link,
+.bare {
+  justify-content: center;
+  flex-shrink: 0;
+}
+.btn {
+  background: var(--pine);
+  color: white;
+  min-height: 47px;
+  font-size: 15px;
+  padding: 12px 21px;
+  gap: 9px;
+  border-radius: 26px;
+  text-align: center;
+}
+.btn:hover {
+  background: #054c38;
+  color: white;
+}
+.light {
+  background: white;
+  border: 1px solid #cddbd1;
+  color: var(--ink);
+}
+.light:hover,
+.soft:hover,
+.bare:hover {
+  background: #e5eee4;
+  color: var(--pine);
+}
+.soft {
+  background: var(--mint);
+  color: var(--pine);
+}
+.link {
+  color: var(--pine);
+  font-size: 14px;
+  min-height: 32px;
+  gap: 7px;
+}
+.link:hover,
+.txt:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.link .ic,
+.label .ic,
+.small .ic,
+.mini .ic {
+  width: 16px;
+  height: 16px;
+}
+.smallbtn {
+  font-size: 14px;
+  min-height: 39px;
+  padding: 9px 16px;
+}
+.bare {
+  color: var(--muted);
+  height: 38px;
+  width: 38px;
+  border-radius: 50%;
+}
+.label {
+  font-size: 14px;
+  color: var(--muted);
+  gap: 7px;
+  font-weight: 530;
+}
+.brand {
+  font-size: 35px;
+  font-weight: 780;
+  line-height: 1;
+  letter-spacing: -2px;
+  gap: 7px;
+}
+.brand svg {
+  width: 44px;
+  height: 40px;
+}
+.nav {
+  justify-content: space-between;
+  max-width: 1220px;
+  margin: auto;
+  padding: 23px 34px;
+}
+.nav .actions {
+  gap: 20px;
+}
+.nav .link {
+  color: var(--muted);
+}
+.nav .link:hover {
+  color: var(--pine);
+}
+.tabs {
+  gap: 28px;
+}
+.tabs button {
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 570;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.tabs .on {
+  color: var(--pine);
+  border-color: var(--pine);
+}
+main {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 10px 34px 46px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 0.96fr;
+  gap: 5.2%;
+  align-items: center;
+  min-height: min(76vh, 760px);
+}
+.hero .lead {
+  padding-left: 3%;
+  padding-top: 10px;
+}
+.hero h1 {
+  font-size: clamp(46px, 4.6vw, 65px);
+  line-height: 1.08;
+  max-width: 15ch;
+  margin: 22px 0 24px;
+}
+.hero .sub {
+  font-size: 18px;
+  line-height: 1.56;
+  color: #425e54;
+  max-width: 43ch;
+}
+.hero .label {
+  font-size: 15px;
+  color: var(--pine);
+}
+.hero .land {
+  width: 100%;
+  border-radius: 230px 230px 26px 26px;
+  aspect-ratio: 0.89;
+  height: auto;
+  max-height: 70vh;
+  min-height: 480px;
+}
+.hero .actions {
+  margin: 31px 0 17px;
+  gap: 14px;
+}
+.hero .btn {
+  min-height: 52px;
+  padding: 14px 23px;
+  font-size: 16px;
+}
+.hero .small {
+  max-width: 48ch;
+}
+.hero .link {
+  padding: 9px 6px;
+  font-size: 15px;
+}
+.hero svg.mark {
+  width: 33px;
+  height: 33px;
+}
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid var(--line);
+  margin-top: 29px;
+  padding-top: 17px;
+}
+.panel,
+.box {
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  padding: 24px;
+  background: white;
+  min-width: 0;
+}
+.panel {
+  padding: 31px;
+}
+.notes {
+  position: sticky;
+  top: 24px;
+}
+.wave {
+  height: 56px;
+  width: 100%;
+  margin: 12px 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(283px, 1fr);
+  gap: 40px;
+  margin: auto;
+  max-width: 1060px;
+  align-items: start;
+}
+.center {
+  max-width: 705px;
+  margin: 34px auto;
+}
+.center.smallpage {
+  max-width: 572px;
+}
+.intro {
+  margin: 18px 0 25px;
+}
+.intro .serif {
+  font-size: clamp(33px, 3.8vw, 48px);
+  margin: 12px 0 15px;
+}
+.intro > p {
+  max-width: 65ch;
+  color: var(--muted);
+}
+.leadline {
+  font-size: 18px;
+  line-height: 1.53;
+}
+.sep {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 18px;
+}
+.note,
+.tint,
+.voice,
+.softcard {
+  padding: 19px;
+  border-radius: 15px;
+  background: var(--pale);
+}
+.tint {
+  background: var(--lilac);
+  color: #40365f;
+}
+.tint .label,
+.tint .small,
+.tint .link {
+  color: var(--violet);
+}
+.softcard {
+  background: var(--mint);
+}
+.voice {
+  background: #fff0d9;
+  color: #653c20;
+}
+.item {
+  margin-top: 14px;
+}
+.edit {
+  color: var(--pine);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+}
+.edit:hover {
+  text-decoration: underline;
+}
+.edit .ic {
+  width: 15px;
+  height: 15px;
+}
+.danger {
+  color: #972c38;
+}
+.pill {
+  border-radius: 30px;
+  background: var(--mint);
+  font-size: 12px;
+  min-height: 27px;
+  font-weight: 610;
+  color: var(--pine);
+  padding: 4px 11px;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.pill .ic {
+  width: 14px;
+  height: 14px;
+}
+.chatgrid {
+  padding-top: 28px;
+  max-width: 1030px;
+}
+.chat {
+  min-width: 0;
+}
+.progress {
+  display: flex;
+  gap: 6px;
+  margin: 14px 0 26px;
+}
+.progress span {
+  height: 4px;
+  flex: 1;
+  border-radius: 6px;
+  background: #dfe8de;
+}
+.progress .done {
+  background: #177157;
+}
+.progress .now {
+  background: #88bba1;
+}
+.dialogue {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-height: 35vh;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 0 6px 6px 0;
+  scroll-margin-top: 12px;
+}
+.dialogue:empty {
+  display: none;
+}
+.past {
+  padding: 0 0 10px;
+}
+.mymsg {
+  background: #dfefe6;
+  padding: 13px 18px;
+  font-size: 15px;
+  max-width: 90%;
+  border-radius: 17px 17px 3px 17px;
+  white-space: pre-line;
+  align-self: flex-end;
+}
+.past .mini {
+  margin: 0 0 10px;
+}
+.past .mymsg {
+  margin-left: auto;
+  width: fit-content;
+}
+.bot {
+  padding: 18px 0 20px;
+  scroll-margin-top: 16px;
+}
+.bot .label {
+  margin-bottom: 13px;
+}
+.bot p {
+  margin: 0 0 12px;
+}
+.ask {
+  font-size: clamp(27px, 2.7vw, 35px);
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+}
+.symbol {
+  width: 33px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  background: var(--mint);
+  border-radius: 50%;
+}
+.symbol svg {
+  width: 23px;
+  height: 22px;
+}
+.compose {
+  border-radius: 19px;
+  padding: 14px 16px 13px;
+  background: white;
+  box-shadow: 0 3px 18px #13392807;
+  border: 1px solid #c6d6c9;
+}
+.compose:focus-within {
+  border-color: var(--pine);
+}
+.compose textarea {
+  padding: 3px 4px;
+  min-height: 106px;
+  outline: 0;
+  border: none;
+  margin: 0;
+  resize: vertical;
+  font-size: 17px;
+}
+.compose .split {
+  gap: 8px;
+}
+.compose .btn {
+  min-height: 41px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+.compose .edit {
+  padding-left: 4px;
+}
+.compose .small {
+  padding: 5px;
+}
+.after {
+  padding: 14px 3px 0;
+}
+.chips {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.chips button,
+.choice {
+  padding: 10px 14px;
+  border: 1px solid #cbd9ce;
+  border-radius: 22px;
+  background: white;
+  font-size: 14px;
+  font-weight: 520;
+}
+.chips button:hover,
+.choice:hover,
+.choice.selected {
+  border-color: #559178;
+  background: var(--mint);
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 15px 16px;
+  border-radius: 15px;
+  text-align: left;
+  font-size: 15px;
+}
+.choice small {
+  display: block;
+  margin-top: 3px;
+}
+.choice .ic {
+  color: var(--pine);
+}
+.compact {
+  gap: 10px;
+}
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.key:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #8ebca0;
+  border-radius: 50%;
+}
+.notes p {
+  overflow-wrap: anywhere;
+}
+.notes .item p {
+  font-size: 15px;
+  margin-top: 4px;
+}
+.notes .item {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+.notes .item:first-child {
+  border-top: 0;
+}
+.notes .summary {
+  font-size: 19px;
+  line-height: 1.38;
+}
+.flow {
+  border-left: 2px solid #b0ceb8;
+  padding: 0 0 0 17px;
+  margin-left: 4px;
+}
+.flow b {
+  display: block;
+}
+.flow p {
+  font-size: 15px;
+  margin-top: 3px;
+}
+.flow > div + div {
+  margin-top: 19px;
+}
+.flow > div {
+  position: relative;
+}
+.flow > div:before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -23px;
+  width: 10px;
+  height: 10px;
+  background: #44846b;
+  box-shadow: 0 0 0 3px var(--paper);
+  border-radius: 50%;
+}
+label {
+  font-weight: 580;
+  font-size: 15px;
+  display: block;
+}
+input,
+textarea,
+select {
+  display: block;
+  background: white;
+  width: 100%;
+  padding: 12px 14px;
+  line-height: 1.48;
+  border-radius: 12px;
+  border: 1px solid #bcccbe;
+  margin: 6px 0;
+  font-weight: 420;
+  font-size: 16px;
+  resize: vertical;
+}
+textarea {
+  min-height: 96px;
+}
+textarea::placeholder,
+input::placeholder {
+  color: #718077;
+}
+.compact textarea {
+  min-height: 76px;
+}
+.smalltxt {
+  min-height: 65px;
+  font-size: 15px;
+}
+.formlabel {
+  font-size: 14px;
+  display: block;
+  font-weight: 550;
+}
+.nudge {
+  color: #8e4035;
+}
+.portrait h1 {
+  font-size: clamp(32px, 3vw, 44px);
+}
+.portrait .primary {
+  padding: 26px;
+  background: #e1efe4;
+  border-radius: 18px;
+}
+.primary .quote {
+  font-size: 26px;
+}
+.portrait summary,
+summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--pine);
+  font-weight: 590;
+}
+.tabs,
+.dialogue,
+.inner {
+  scrollbar-width: thin;
+}
+.person {
+  display: inline-grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: #dfd7f0;
+  color: #523d82;
+  font-weight: 640;
+  flex-shrink: 0;
+}
+.person.p1 {
+  background: #ffdfb4;
+  color: #754625;
+}
+.person.p2 {
+  background: #d6e8ed;
+  color: #2d5a63;
+}
+.guest h1 {
+  font-size: 36px;
+}
+.guest .quote {
+  font-size: 21px;
+}
+.guest .btn {
+  margin-top: 4px;
+}
+.guest form label {
+  font-size: 16px;
+}
+.avatarline {
+  display: flex;
+  align-items: center;
+}
+.avatarline > * + * {
+  margin-left: -7px;
+  box-shadow: 0 0 0 3px white;
+}
+.portrait .land {
+  width: 100%;
+  border-radius: 16px;
+  height: 170px;
+}
+.vcenter {
+  align-items: center;
+}
+.muteline {
+  border-left: 3px solid #9dbfa9;
+  padding-left: 13px;
+}
+.grid.compare {
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.compare .box:first-child {
+  background: var(--mint);
+}
+.compare .box + div {
+  background: var(--lilac);
+}
+.narrow {
+  max-width: 950px;
+  margin: auto;
+}
+.summaryrow {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+}
+.initial {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.textblock {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.result .ask {
+  font-size: 29px;
+}
+.result .quote {
+  font-size: 21px;
+}
+.result .primary {
+  background: #f8edd7;
+}
+.result .note {
+  background: #f3f5ef;
+}
+.panel .land {
+  width: 100%;
+  height: 142px;
+  object-fit: cover;
+  border-radius: 13px;
+}
+.tinystack > * + * {
+  margin-top: 7px;
+}
+dialog {
+  background: white;
+  color: var(--ink);
+  border-radius: 21px;
+  padding: 0;
+  width: min(94%, 528px);
+  max-width: 100%;
+  max-height: 90dvh;
+  border: 0;
+  box-shadow: 0 15px 90px #142b2540;
+}
+dialog::backdrop {
+  background: #123b3275;
+  backdrop-filter: blur(4px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.dhead {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 2;
+  padding: 19px 24px 12px;
+}
+.dhead h2 {
+  font-size: 23px;
+}
+.inner {
+  padding: 5px 25px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.inner label {
+  margin-bottom: 8px;
+}
+.bare.close,
+.close {
+  background: var(--paper);
+}
+#toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: white;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  max-width: 94vw;
+  border-radius: 16px;
+  z-index: 5;
+  font-size: 15px;
+}
+#toast:empty {
+  display: none;
+}
+#toast button {
+  color: white;
+}
+#toast button:hover {
+  background: none;
+}
+.sr {
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.mobile {
+  display: none;
+}
+.mark {
+  width: 24px;
+  height: 24px;
+}
+.guestTop {
+  padding: 7px 12px;
+  background: #eeebf7;
+  color: #604c87;
+  border-radius: 20px;
+  font-size: 13px;
+}
+.appear {
+  animation: appear 0.32s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (min-width: 1500px) {
+  .hero .land {
+    max-height: 670px;
+  }
+}
+@media (max-width: 1000px) {
+  .grid {
+    gap: 22px;
+    grid-template-columns: minmax(0, 1.75fr) minmax(258px, 1fr);
+  }
+  .panel,
+  .box {
+    padding: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(42px, 5vw, 54px);
+  }
+  .hero .sub {
+    font-size: 16px;
+  }
+  .hero .actions {
+    gap: 8px;
+  }
+  .hero .btn {
+    font-size: 15px;
+  }
+  .hero .link {
+    font-size: 14px;
+  }
+  .nav {
+    padding: 18px 25px;
+  }
+  .tabs {
+    gap: 16px;
+  }
+  main {
+    padding: 8px 26px 32px;
+  }
+  .hero .land {
+    min-height: 420px;
+    max-height: 570px;
+    aspect-ratio: 0.77;
+  }
+  .hero {
+    gap: 4%;
+  }
+  .hero .lead {
+    padding-left: 0;
+  }
+  .nav .actions {
+    gap: 13px;
+  }
+  .brand {
+    font-size: 32px;
+  }
+  .nav .label {
+    font-size: 13px;
+  }
+  .intro {
+    margin: 15px 0 18px;
+  }
+}
+@media (max-width: 760px) {
+  .desktop {
+    display: none !important;
+  }
+  .mobile {
+    display: flex;
+  }
+  .nav {
+    flex-wrap: wrap;
+    padding: 16px 19px;
+    gap: 12px;
+  }
+  .tabs {
+    width: 100%;
+    order: 3;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .tabs button {
+    font-size: 13px;
+  }
+  .brand {
+    font-size: 29px;
+    gap: 5px;
+  }
+  .brand svg {
+    width: 36px;
+    height: 31px;
+  }
+  .nav .actions {
+    gap: 8px;
+  }
+  .nav .link {
+    font-size: 13px;
+  }
+  .nav .actions .ic {
+    width: 16px;
+  }
+  .nav .actions .smallbtn {
+    padding: 7px 12px;
+    font-size: 12px;
+    min-height: 34px;
+  }
+  .grid,
+  .grid.compare {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  main {
+    max-width: 610px;
+    padding: 2px 18px 40px;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 20px;
+    min-height: 0;
+  }
+  .hero .land {
+    border-radius: 125px 125px 18px 18px;
+    width: 100%;
+    height: clamp(192px, 32vh, 320px);
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 8.2vw, 47px);
+    margin: 13px 0 16px;
+  }
+  .hero .label {
+    font-size: 14px;
+  }
+  .hero .lead {
+    padding: 0;
+    width: 100%;
+  }
+  .hero .sub {
+    font-size: 16px;
+    line-height: 1.47;
+  }
+  .hero .actions {
+    margin: 23px 0 12px;
+    gap: 10px;
+  }
+  .hero .btn {
+    min-height: 48px;
+    font-size: 15px;
+    padding: 12px 17px;
+  }
+  .hero .link {
+    font-size: 14px;
+  }
+  .hero .small {
+    font-size: 13px;
+  }
+  .foot {
+    margin-top: 23px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .center {
+    margin: 18px auto;
+  }
+  .panel,
+  .box {
+    padding: 19px;
+    border-radius: 17px;
+  }
+  .intro .serif {
+    font-size: 34px;
+  }
+  .guest h1 {
+    font-size: 30px;
+  }
+  .col {
+    gap: 15px;
+  }
+  .notes {
+    position: static;
+  }
+  .notes .wave {
+    height: 36px;
+  }
+  .notes .item p {
+    font-size: 14px;
+  }
+  .chatgrid {
+    padding-top: 14px;
+  }
+  .chat .progress {
+    margin: 10px 0 15px;
+  }
+  .chat .dialogue {
+    max-height: 25vh;
+  }
+  .chat .mymsg {
+    font-size: 14px;
+    padding: 11px 14px;
+  }
+  .ask {
+    font-size: 26px;
+  }
+  .bot {
+    padding: 14px 0 16px;
+  }
+  .bot .label {
+    margin-bottom: 9px;
+  }
+  .bot p {
+    font-size: 15px;
+  }
+  .compose textarea {
+    font-size: 16px;
+    min-height: 99px;
+  }
+  .compose {
+    padding: 11px;
+  }
+  .compose .btn {
+    padding: 10px 13px;
+  }
+  .compose .edit {
+    font-size: 13px;
+  }
+  .chips {
+    gap: 7px;
+  }
+  .chips button {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+  .btn {
+    font-size: 14px;
+    padding: 11px 17px;
+  }
+  .primary .quote {
+    font-size: 23px;
+  }
+  .portrait .primary {
+    padding: 20px;
+  }
+  .split {
+    gap: 8px;
+  }
+  .guestTop {
+    font-size: 12px;
+  }
+  .inner {
+    padding: 6px 18px 22px;
+  }
+  .dhead {
+    padding: 15px 18px 10px;
+  }
+  .dhead h2 {
+    font-size: 21px;
+  }
+  .label {
+    font-size: 13px;
+  }
+  .intro .leadline {
+    font-size: 16px;
+  }
+  .result .ask {
+    font-size: 25px;
+  }
+  .result .quote {
+    font-size: 20px;
+  }
+  .quote {
+    font-size: 21px;
+  }
+  .grid.compare {
+    gap: 13px;
+  }
+  .guest .quote {
+    font-size: 19px;
+  }
+}
+@media (max-width: 390px) {
+  .hero .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1px;
+  }
+  .hero .actions button {
+    width: 100%;
+  }
+  .hero .land {
+    height: 26vh;
+    min-height: 165px;
+  }
+  .brand {
+    font-size: 27px;
+  }
+  .nav {
+    padding: 14px 16px;
+  }
+  .nav .actions .label {
+    font-size: 12px;
+  }
+  .compose .edit {
+    font-size: 12px;
+  }
+  .hero h1 {
+    font-size: 36px;
+  }
+  .tabs {
+    gap: 5px;
+  }
+  .tabs button {
+    font-size: 12px;
+  }
+  .nav .actions {
+    gap: 5px;
+  }
+  .guestTop {
+    font-size: 11px;
+  }
+  .btn {
+    padding: 11px 14px;
+  }
+  .chat .ask {
+    font-size: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.chips .active {
+  border-color: var(--pine);
+  color: var(--pine);
+  background: var(--mint);
+}
+.nav .actions > .desktop {
+  display: flex;
+}
+.hero .land {
+  display: block;
+}
+.row b,
+.hero .lead,
+.btn,
+.panel {
+  overflow-wrap: anywhere;
+}
+.btn {
+  max-width: 100%;
+}
+.person {
+  overflow: hidden;
+}
+.inner label {
+  overflow-wrap: anywhere;
+}
+.panel,
+.note,
+.choice,
+.primary {
+  overflow-wrap: anywhere;
+}
+.center .quote {
+  white-space: pre-line;
+}
+.actions .btn {
+  flex-shrink: 1;
+}
+.stack,
+.grid > *,
+.col > * {
+  min-width: 0;
+}
+a.btn {
+  text-decoration: none;
+}
+.compare {
+  align-items: stretch;
+}
+.compose textarea {
+  scroll-margin: 20px;
+}
+.chatgrid .bot {
+  animation: none;
+}
+.chatgrid .dialogue {
+  mask-image: linear-gradient(to bottom, transparent 0, black 10px);
+  padding-top: 10px;
+}
+.hero h1 {
+  max-width: 14ch;
+}
+.hero .land {
+  max-height: 690px;
+}
+@media (max-width: 760px) {
+  .hero .land {
+    max-height: 320px;
+  }
+  .hero h1 {
+    max-width: 100%;
+  }
+}
+@media (max-width: 355px) {
+  .nav .actions > .label {
+    display: none;
+  }
+  .guestTop {
+    padding: 5px;
+    font-size: 10px;
+  }
+  .nav {
+    padding: 12px;
+  }
+  .nav .actions {
+    gap: 4px;
+  }
+}
+</style></head>
+<body><header class="nav" id="nav"></header><main id="app"></main><dialog id="dialog" aria-labelledby="modalHeading"></dialog><div id="toast" role="status"></div>
+<script>
+const icons = {
+  layers:
+    '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+  house:
+    '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  newspaper:
+    '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
+  "messages-square":
+    '<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
+  "message-circle": '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  bookmark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+  "bookmark-check":
+    '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/><path d="m9 10 2 2 4-4"/>',
+  "user-round":
+    '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  "circle-user-round":
+    '<path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="12" r="10"/>',
+  "book-open":
+    '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  "pen-line":
+    '<path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>',
+  pen: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
+  feather:
+    '<path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>',
+  earth:
+    '<path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"/><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"/><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/>',
+  lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  "lock-keyhole":
+    '<circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/>',
+  eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+  "eye-off":
+    '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
+  binoculars:
+    '<path d="M10 10h4"/><path d="M19 7V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3"/><path d="M20 21a2 2 0 0 0 2-2v-3.851c0-1.39-2-2.962-2-4.829V8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2z"/><path d="M 22 16 L 2 16"/><path d="M4 21a2 2 0 0 1-2-2v-3.851c0-1.39 2-2.962 2-4.829V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2z"/><path d="M9 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3"/>',
+  heart:
+    '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  handshake:
+    '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
+  sparkles:
+    '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>',
+  "circle-help":
+    '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  "chevron-right": '<path d="m9 18 6-6-6-6"/>',
+  "chevron-down": '<path d="m6 9 6 6 6-6"/>',
+  "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  "arrow-up-right": '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+  "arrow-left": '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  "rotate-ccw":
+    '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  ellipsis:
+    '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  pencil:
+    '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+  "trash-2":
+    '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+  send: '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
+  "clock-3":
+    '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16.5 12"/>',
+  users:
+    '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  lamp: '<path d="M8 2h8l4 10H4L8 2Z"/><path d="M12 12v6"/><path d="M8 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H8Z"/>',
+  "lamp-desk":
+    '<path d="m14 5-3 3 2 7 8-8-7-2Z"/><path d="m14 5-3 3-3-3 3-3 3 3Z"/><path d="M9.5 6.5 4 12l3 6"/><path d="M3 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H3Z"/>',
+  lightbulb:
+    '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  "scroll-text":
+    '<path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>',
+  radio:
+    '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>',
+  activity:
+    '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+  "shield-check":
+    '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  "at-sign":
+    '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
+  compass:
+    '<path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/>',
+  inbox:
+    '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  "circle-plus":
+    '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/>',
+  "list-filter": '<path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/>',
+  "file-text":
+    '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  goal: '<path d="M12 13V2l8 4-8 4"/><path d="M20.561 10.222a9 9 0 1 1-12.55-5.29"/><path d="M8.002 9.997a5 5 0 1 0 8.9 2.02"/>',
+  "panels-top-left":
+    '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>',
+  "briefcase-business":
+    '<path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+  "building-2":
+    '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+  "book-open-text":
+    '<path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/>',
+  radar:
+    '<path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/>',
+  "message-square-text":
+    '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/>',
+  "heart-handshake":
+    '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/>',
+  "user-round-plus":
+    '<path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/>',
+  "settings-2":
+    '<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
+  "circle-check": '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  "circle-dashed":
+    '<path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/>',
+  "hand-heart":
+    '<path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/>',
+  "share-2":
+    '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
+  "badge-check":
+    '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
+  network:
+    '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
+  "audio-lines":
+    '<path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/>',
+  "scan-eye":
+    '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/>',
+  fingerprint:
+    '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>',
+  "audio-waveform":
+    '<path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2"/>',
+  filter: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+  coffee:
+    '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
+  sprout:
+    '<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+  "circle-dot":
+    '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/>',
+  quote:
+    '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>',
+  "wand-sparkles":
+    '<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+};
+/*
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+*/
+function face(ix) {
+  let i = ix % 6;
+  const [, , , bg, skin, hair, shirt] = people[ix],
+    glasses = [1, 4, 5].includes(i),
+    long = [0, 2, 4].includes(i);
+  const cut = [
+    "M23 38Q22 10 43 15Q61 17 58 38Q47 31 44 24Q39 34 23 38",
+    "M23 36Q19 27 23 21L19 18Q27 18 33 12L33 16Q49 8 56 21Q61 25 57 38L51 27Q35 33 29 28Z",
+    "M22 38Q16 16 40 14Q65 15 57 38L54 28Q46 32 41 25Q36 33 26 31Z",
+    "M23 39Q14 19 35 15Q55 9 58 30L55 37L52 26L26 30Z",
+    "M23 40Q16 27 21 21Q29 8 48 13Q63 16 57 37L48 25Q36 35 26 32Z",
+    "M23 39Q15 11 42 13Q66 15 57 40L53 28Q32 26 25 30Z",
+  ][i];
+  return (
+    '<svg viewBox="0 0 80 80" aria-hidden="true" style="border-radius:50%;background:' +
+    bg +
+    '">' +
+    (long
+      ? '<path fill="' +
+        hair +
+        '" d="M15 61Q14 39 19 25Q28 4 50 14Q64 17 64 42L68 62Z"/>'
+      : "") +
+    (i === 0 ? '<circle cx="50" cy="14" r="11" fill="' + hair + '"/>' : "") +
+    (i === 2
+      ? '<path fill="' +
+        hair +
+        '" d="M16 52Q1 40 15 29Q9 13 27 14Q36 -1 49 12Q66 7 65 24Q80 37 64 48V58H16Z"/>'
+      : "") +
+    '<path d="M7 84Q10 59 39 59Q69 59 73 84" fill="' +
+    shirt +
+    '"/><path fill="' +
+    skin +
+    '" d="M34 50H46V63Q40 72 34 63Z"/><g fill="' +
+    skin +
+    '"><circle cx="24" cy="41" r="5"/><circle cx="56" cy="41" r="5"/><rect x="23" y="19" width="34" height="40" rx="17"/></g><path fill="' +
+    hair +
+    '" d="' +
+    cut +
+    '"/>' +
+    (i === 5
+      ? '<path d="M24 42Q28 50 41 49Q52 49 56 42Q54 61 40 61Q25 59 24 42" fill="' +
+        hair +
+        '"/>'
+      : "") +
+    '<g stroke="#3b2927" fill="none" stroke-linecap="round" stroke-width="1.4"><path d="M30 35q2-1 5 0M45 35q2-1 5 0M39 40l-1 5h2"/><path stroke-width="2.6" d="M33 40v1M47 40v1"/><path stroke="' +
+    (i === 5 ? "white" : "#613128") +
+    '" d="M36 50q4 4 8-1"/>' +
+    (glasses
+      ? '<circle cx="32.5" cy="40" r="6"/><circle cx="47.5" cy="40" r="6"/><path d="M38.5 39h3"/>'
+      : "") +
+    "</g></svg>"
+  );
+}
+const $ = (id) => document.getElementById(id),
+  modal = $("dialog");
+const esc = (t) =>
+  String(t ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+const ic = (k) =>
+  '<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">' +
+  (icons[k] || icons.leaf) +
+  "</svg>";
+const btn = (label, fn, cls = "btn", icon = "") =>
+  "<button " +
+  (cls.includes("action last")
+    ? 'aria-label="' +
+      (cls.includes("on") ? "Nicht mehr folgen" : "Folgen") +
+      '" '
+    : "") +
+  'class="' +
+  cls +
+  '" type="button" onclick="' +
+  esc(fn) +
+  '">' +
+  (icon ? ic(icon) : "") +
+  label +
+  "</button>";
+const ib = (name, fn, label, cls = "") =>
+  '<button type="button" class="bare ' +
+  cls +
+  '" aria-label="' +
+  esc(label) +
+  '" title="' +
+  esc(label) +
+  '" onclick="' +
+  esc(fn) +
+  '">' +
+  ic(name) +
+  "</button>";
+const link = (t, f) => btn(t + ic("arrow-right"), f, "link");
+const tag = (t, i = "lock", c = "") =>
+  '<span class="tag ' + c + '">' + ic(i) + t + "</span>";
+const people = [
+  [
+    "Lena Vogt",
+    "Produktdesignerin in Hamburg",
+    "Ich bastle an Dingen, die im Alltag meiner Eltern funktionieren sollen. Mein Vater ist ein geduldiger Tester. Meine Mutter sagt sofort, was fehlt.",
+    "#f8c99e",
+    "#f2b188",
+    "#78372b",
+    "#328672",
+  ],
+  [
+    "Simon Weber",
+    "Dein Profil",
+    "Ich übersetze Ideen in Prototypen. Gerade interessiert mich, wie aus Daten, zugänglicher Gestaltung und KI hilfreiche Produkte werden.",
+    "#d5d4fb",
+    "#f4bd97",
+    "#452e26",
+    "#1f6c55",
+  ],
+  [
+    "Mira Hahn",
+    "Leitet eine offene Werkstatt",
+    "Mich beschäftigt, warum so viele Menschen zwar bei uns vorbeigehen, aber nicht hereinkommen.",
+    "#f2caec",
+    "#af6446",
+    "#312128",
+    "#fa8b56",
+  ],
+  [
+    "Jonas Lenz",
+    "Berufsschullehrer",
+    "Ich möchte, dass Ideen aus dem Unterricht tatsächlich in unserer Nachbarschaft ankommen.",
+    "#bae6f2",
+    "#e1a47d",
+    "#342923",
+    "#474aa6",
+  ],
+  [
+    "Ruth Ebert",
+    "Übersetzerin",
+    "Ich arbeite seit 19 Jahren zwischen zwei Sprachen. Gerade suche ich nach einer neuen Form für diese Arbeit.",
+    "#ffe7a9",
+    "#f6bd92",
+    "#e9e9ee",
+    "#155e57",
+  ],
+  [
+    "Samir Adler",
+    "Stadtteilküche",
+    "Bei mir treffen sich Menschen, die sonst aneinander vorbeilaufen. Ich sammle ihre Rezepte.",
+    "#b6e2d3",
+    "#bd7752",
+    "#2e2527",
+    "#ea7742",
+  ],
+  [
+    "Nora Brandt",
+    "Statistikerin",
+    "Ich begleite Teams dabei, Versuche zu planen und Vorhersagen kritisch zu prüfen. Am liebsten arbeite ich an einer klar abgegrenzten Frage.",
+    "#d1dff6",
+    "#d88661",
+    "#312838",
+    "#7663b9",
+  ],
+  [
+    "Finn Wilhelm",
+    "Musikpädagoge",
+    "Ich sammle Geräusche aus meinem Viertel. Am liebsten mit anderen.",
+    "#fce0a7",
+    "#b56b42",
+    "#382729",
+    "#424686",
+  ],
+];
+const ava = (i, n = 42) =>
+  '<span class="ava" style="--a:' +
+  n +
+  'px">' +
+  (i < 0 ? ic("shield-check") : face(i)) +
+  "</span>";
+function logo() {
+  return (
+    '<button class="brand" onclick="home()" aria-label="Mesh Startseite"><svg viewBox="0 0 48 42" fill="none" stroke-linecap="round" stroke-width="3.5">' +
+    [0, 1, 2]
+      .map(
+        (n) =>
+          '<path d="M3 ' +
+          (26 + n * 5) +
+          " C12 " +
+          (-3 + n * 5) +
+          " 18 " +
+          (-3 + n * 5) +
+          " 25 " +
+          (17 + n * 5) +
+          " S39 " +
+          (37 + n * 5) +
+          " 45 " +
+          (7 + n * 5) +
+          '" stroke="' +
+          ["#08735a", "#148971", "#7562b7"][n] +
+          '"/>',
+      )
+      .join("") +
+    "</svg><span>mesh</span></button>"
+  );
+}
+function popup(t, body) {
+  clearToast();
+  modal.innerHTML =
+    '<div class="dhead split"><h2 id="modalHeading">' +
+    t +
+    "</h2>" +
+    ib("x", "modal.close()", "Schließen") +
+    '</div><div class="inner">' +
+    body +
+    "</div>";
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+}
+modal.onclick = (e) => {
+  if (e.target === modal) {
+    let r = modal.getBoundingClientRect();
+    if (
+      e.clientX < r.left ||
+      e.clientX > r.right ||
+      e.clientY < r.top ||
+      e.clientY > r.bottom
+    )
+      modal.close();
+  }
+};
+function clearToast() {
+  clearTimeout(timer);
+  $("toast").innerHTML = "";
+}
+function toast(t, b = "") {
+  clearToast();
+  $("toast").innerHTML =
+    "<span>" + t + "</span>" + b + ib("x", "clearToast()", "Hinweis schließen");
+  timer = setTimeout(clearToast, 6500);
+}
+function meadow(level = 0) {
+  let seed = 732,
+    rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const line = (d, c, w = 1, o = 1) =>
+    '<path d="' +
+    d +
+    '" stroke="' +
+    c +
+    '" stroke-width="' +
+    w +
+    '" opacity="' +
+    o +
+    '" fill="none" stroke-linecap="round"/>';
+  function tree(x, y, h, c) {
+    let res = '<path d="M-1 0L0 -100L1 0Z" fill="' + c + '"/>';
+    for (let i = 0; i < 32; i++) {
+      let n = rand() * 6,
+        l = 5 + i * 2.35,
+        w = (2 + i * 0.45) * (0.55 + rand() * 0.65);
+      res +=
+        '<path d="M0 ' +
+        (-100 + l - 4) +
+        "l" +
+        w +
+        " " +
+        (5 + n) +
+        " -" +
+        w * 0.68 +
+        " -2 1 4 -" +
+        w * 0.4 +
+        " -3 -" +
+        w * 0.97 +
+        ' 1 3 -3 -5 1Z" fill="' +
+        c +
+        '"/>';
+    }
+    return (
+      '<g transform="translate(' +
+      x +
+      " " +
+      y +
+      ") scale(" +
+      h / 100 +
+      ')">' +
+      res +
+      "</g>"
+    );
+  }
+  let forest = "",
+    stalks = "",
+    sky = "",
+    paths = "",
+    birds = "";
+  for (let i = 0; i < 78; i++) {
+    const x = rand() * 640,
+      y = 425 + 36 * Math.sin((x - 180) / 89);
+    forest += tree(x, y, 18 + rand() * 53, "#426e66");
+  }
+  for (let i = 0; i < 19; i++) {
+    const x = i < 10 ? rand() * 145 : 493 + rand() * 154;
+    forest += tree(x, 501 + rand() * 32, 48 + rand() * 140, "#26594e");
+  }
+  for (let i = 0; i < 290; i++) {
+    let x = rand() * 650,
+      y = 612 + rand() * 136 - 60 * Math.pow((x - 310) / 310, 2),
+      h = 10 + rand() * 39,
+      xx = x + rand() * 28 - 14;
+    stalks += line(
+      "M" +
+        x +
+        " " +
+        y +
+        "Q" +
+        x +
+        " " +
+        (y - h / 2) +
+        " " +
+        xx +
+        " " +
+        (y - h),
+      ["#386c53", "#082e2a", "#608453"][i % 3],
+      1 + rand() * 2,
+    );
+    if (i % 4 === 0)
+      stalks +=
+        '<ellipse cx="' +
+        xx +
+        '" cy="' +
+        (y - h) +
+        '" rx="3" ry="' +
+        (2 + rand() * 3) +
+        '" fill="' +
+        ["#f5da99", "#f7a359", "#b0c48a"][i % 3] +
+        '"/>';
+  }
+  for (let j = 0; j < 20; j++) {
+    let y = 175 + j * 3;
+    sky += line(
+      "M-25 " +
+        y +
+        " Q98 " +
+        (146 + 2 * j) +
+        " 229 " +
+        (192 - j * 0.3) +
+        "T550 " +
+        (188 + 1.6 * j) +
+        "T740 145",
+      "#fffcec",
+      1.25,
+      0.25,
+    );
+  }
+  for (let i = 0; i < 4; i++) {
+    let x = [293, 344, 321, 242][i],
+      y = [142, 106, 119, 164][i],
+      d = [10, 7, 5, 4][i];
+    birds += line(
+      "M" +
+        (x - d) +
+        " " +
+        (y - d * 0.48) +
+        "Q" +
+        x +
+        " " +
+        (y - 2) +
+        " " +
+        x +
+        " " +
+        (y + 2) +
+        " Q" +
+        (x + d * 0.4) +
+        " " +
+        (y - d * 0.55) +
+        " " +
+        (x + d) +
+        " " +
+        (y - d * 0.3),
+      "#27463c",
+      2,
+    );
+  }
+  for (let i = 0; i < 31; i++) {
+    let j = i / 30;
+    paths += line(
+      "M-30 " +
+        (181 + 98 * j) +
+        " C119 " +
+        (87 + 151 * j) +
+        " 229 " +
+        (378 - 172 * j) +
+        " 336 " +
+        (271 - 30 * j) +
+        " S565 " +
+        (178 + 162 * j) +
+        " 684 " +
+        (219 - 103 * j),
+      i % 4 === 0 ? "#fcfae4" : i % 3 === 0 ? "#ae7149" : "#567e73",
+      1.15,
+      0.72,
+    );
+  }
+  const extra = Array.from({ length: Math.min(level, 3) }, (_, n) =>
+    Array.from({ length: 8 }, (_, j) =>
+      line(
+        "M-12 " +
+          (210 + 10 * j + n * 18) +
+          " Q100 " +
+          (138 + j * 6) +
+          " 315 " +
+          (263 - j * 4) +
+          " T668 " +
+          (201 + n * 46 + j * 4),
+        ["#725ca4", "#f39b45", "#125e5a"][n],
+        1.6,
+        0.68,
+      ),
+    ).join(""),
+  ).join("");
+  return `<svg class="land" viewBox="0 0 640 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ein Mensch blickt über ein weites Tal. Feine Linien verweben sich über den Bergen."><defs>
+<linearGradient id="sky" x2="0.12" y2="1"><stop stop-color="#b6d8cd"/><stop offset=".47" stop-color="#fcf0cf"/><stop offset=".85" stop-color="#eec079"/></linearGradient>
+<linearGradient id="sun" x2=".2" y2=".88"><stop stop-color="#fba344"/><stop offset="1" stop-color="#ffce76"/></linearGradient>
+<filter id="paper"><feTurbulence baseFrequency=".6" numOctaves="3" stitchTiles="stitch" type="fractalNoise"/></filter></defs>
+<path fill="url(#sky)" d="M0 0h640v720H0z"/><circle cx="445" cy="170" r="95" fill="url(#sun)"/>${sky + birds}
+<path fill="#f3e7c7" d="M0 115Q116 101 201 131Q80 125 0 133M277 192Q440 173 510 192Q419 186 277 199M488 107Q582 99 640 56V95Z" opacity=".66"/>
+<path fill="#b3c5a6" d="M0 355L90 279L121 293L172 268L240 321L326 282L377 318L434 270L465 278L578 227L647 264V440H0Z"/>
+${paths + extra}
+<path fill="#779e89" d="M0 265L97 315L134 305L222 368L286 340L383 376L493 301L525 308L576 293L640 319V501H0Z"/>
+<path fill="#56867b" d="M640 271Q531 322 494 350T375 393Q290 400 170 370L0 313V536H640Z"/>
+<path fill="#ffd994" d="M534 367Q397 380 367 396T480 420Q613 445 292 495L292 535L565 484Q625 432 485 413T534 367"/>
+<path d="M0 370Q88 358 172 404T408 423L640 377V571H0Z" fill="#426e66"/>${forest}
+<path fill="#204f42" d="M0 419Q79 481 171 466T367 491T640 413V720H0Z"/>
+<path fill="#96ac6d" d="M0 531Q131 488 310 524T640 474V720H0Z"/>
+<path fill="#507f52" d="M0 584Q135 535 276 552T640 502V720H0Z"/>
+<path fill="#eac88a" d="M284 537Q149 543 219 586T255 720H447Q472 636 288 589T284 537Z"/>
+<path fill="#123d34" d="M0 506Q136 590 212 608T271 720H0M640 517Q501 562 397 622L333 720H640Z"/>
+${tree(29, 560, 328, "#123e34") + tree(592, 550, 180, "#123e34") + tree(643, 545, 280, "#0e382d") + tree(112, 565, 125, "#153f36")}
+<g transform="translate(296 539)"><ellipse cx="-7" cy="5" rx="44" ry="5" fill="#30503c" opacity=".4"/>
+<path fill="#1a3534" d="M-16 -57L-19 -5L-24 2H-9L1 -39L10 -2L23 2L22 -3L17 -8L14 -56Z"/>
+<path fill="#ca5830" d="M-13 -94Q-26 -91 -27 -74L-30 -42L-24 -40L-18 -62L-18 -43Q-3 -38 19 -43L18 -64L25 -40L30 -42L26 -73Q25 -89 11 -95Z"/>
+<path fill="#f89947" d="M-16 -90Q-13 -103 5 -96L13 -92L18 -49L4 -48L-7 -74Z"/>
+<path fill="#172f2b" d="M-9 -92Q-19 -112 -4 -115Q12 -119 11 -103L6 -92Z"/>
+<path fill="#dd6b37" d="M-14 -108Q-12 -123 0 -122Q12 -122 13 -109L-14 -106Z"/><path fill="#ffd17a" d="M-15 -109L13 -111V-105L-15 -103Z"/>
+<rect x="-20" y="-89" width="31" height="43" rx="10" fill="#213f3a"/><rect x="-18" y="-73" width="26" height="22" rx="4" fill="#376356"/><path stroke="#fff1ba" d="M-15 -69H3M-16 -84H7"/></g>${stalks}
+<path filter="url(#paper)" opacity=".29" style="mix-blend-mode:multiply" d="M0 0h640v720H0Z"/></svg>`;
+}
+function wave() {
+  let p = "";
+  for (let i = 0; i < 21; i++) p += lineW(i);
+  return (
+    '<svg class="wave" viewBox="0 0 270 58" preserveAspectRatio="none" aria-hidden="true">' +
+    p +
+    "</svg>"
+  );
+}
+function lineW(i) {
+  return (
+    '<path d="M-10 ' +
+    (32 + i) +
+    "C68 " +
+    (9 - i) +
+    " 74 " +
+    (90 - i * 3) +
+    " 135 30S221 " +
+    (24 + i * 3) +
+    " 281 " +
+    (11 + i) +
+    '" fill="none" stroke="' +
+    (i % 4 === 0 ? "#725aaf" : "#358267") +
+    '" opacity=".65" stroke-width=".89"/>'
+  );
+}
+const app = $("app"),
+  key = "mesh-first-v1";
+const initial = () => ({
+  page: "hello",
+  name: "",
+  demo: false,
+  answers: [],
+  draft: "",
+  correction: "",
+  portrait: false,
+  gifts: [],
+  visitor: -1,
+  version: "",
+  goal: "",
+  chosen: 0,
+  revised: "",
+  final: "",
+  prior: "",
+  editing: false,
+});
+let s = initial(),
+  timer,
+  ram = false;
+try {
+  let json = sessionStorage.getItem(key);
+  if (json) s = JSON.parse(json);
+} catch {
+  ram = true;
+}
+function save() {
+  try {
+    sessionStorage.setItem(key, JSON.stringify(s));
+  } catch {
+    ram = true;
+  }
+}
+const personName = () => esc(s.name),
+  clip = (x, n = 120) => (x.length > n ? x.slice(0, n).trim() + "…" : x);
+const edit = (t, f, i = "pencil") => btn(t, f, "edit", i);
+const next = (t, f) => btn(t + ic("arrow-right"), f);
+const primary = (t) =>
+  '<button class="btn">' + t + ic("arrow-right") + "</button>";
+const message = (t, i = "lock") =>
+  '<span class="label">' + ic(i) + t + "</span>";
+const step = (n, total) =>
+  '<div class="progress" aria-label="Schritt ' +
+  n +
+  " von " +
+  total +
+  '">' +
+  Array.from(
+    { length: total },
+    (_, i) =>
+      '<span class="' +
+      (i < n - 1 ? "done" : i === n - 1 ? "now" : "") +
+      '"></span>',
+  ).join("") +
+  "</div>";
+const mark = () =>
+  '<span class="symbol"><svg viewBox="0 0 48 42" stroke-linecap="round" fill="none" stroke-width="3.5">' +
+  [0, 1, 2]
+    .map(
+      (n) =>
+        '<path stroke="' +
+        ["#08735a", "#148971", "#7562b7"][n] +
+        '" d="M3 ' +
+        (26 + n * 5) +
+        " C12 " +
+        (-3 + n * 5) +
+        " 18 " +
+        (-3 + n * 5) +
+        " 25 " +
+        (17 + n * 5) +
+        " S39 " +
+        (37 + n * 5) +
+        " 45 " +
+        (7 + n * 5) +
+        '"/>',
+    )
+    .join("") +
+  "</svg></span>";
+const replies = () => s.gifts.filter((g) => g.sent);
+const active = () => s.gifts[s.visitor];
+const answers = () => s.answers.map((a) => a.text);
+const foot = () =>
+  '<div class="foot">' +
+  message("Nur in diesem Tab · KI simuliert") +
+  btn("Von vorn beginnen", "resetAsk()", "link", "rotate-ccw") +
+  "</div>";
+function navigate(p) {
+  s.page = p;
+  modal.close();
+  clearToast();
+  render();
+  window.scrollTo(0, 0);
+}
+function home() {
+  if (s.page === "guest") return leaveGuest();
+  if (s.page === "interview" && s.answers.length < 4) return help();
+  navigate(s.portrait ? "self" : s.name ? "interview" : "hello");
+}
+function render() {
+  save();
+  const g = s.page === "guest";
+  let tab = s.portrait && !g && s.page !== "interview";
+  $("nav").innerHTML =
+    logo() +
+    (tab
+      ? '<div class="tabs">' +
+        [
+          ["self", "Mein Bild"],
+          [
+            "others",
+            "Fremdbild" +
+              (replies().length ? " (" + replies().length + ")" : ""),
+          ],
+          ["combine", "Zusammenführen"],
+        ]
+          .map(([p, l]) =>
+            btn(l, "navigate('" + p + "')", s.page === p ? "on" : ""),
+          )
+          .join("") +
+        "</div>"
+      : "") +
+    (g
+      ? '<div class="actions"><span class="guestTop">Gastansicht</span>' +
+        btn("Zurück zur Demo", "leaveGuest()", "link") +
+        "</div>"
+      : '<div class="actions">' +
+        (s.page === "hello"
+          ? message("Private Demo")
+          : '<span class="desktop">' + message("Nur für dich") + "</span>") +
+        btn("So geht’s", "help()", "link", "circle-help") +
+        "</div>");
+  app.innerHTML =
+    { hello, interview, self: selfPage, others, guest, combine }[s.page]() +
+    (s.page === "hello" || g ? "" : foot());
+  if ($("talk")) $("talk").scrollTop = $("talk").scrollHeight;
+}
+function help() {
+  popup(
+    "Dein erster Besuch",
+    '<p>Du bist die erste Person bei Mesh. Für das Gespräch und deine erste persönliche Einschätzung brauchst du niemanden einzuladen.</p><div class="note stack"><b>Zwei Wege durch die Demo</b><p>Schreibe selbst oder nutze Simons Beispiel. Im Fremdbild kannst du die Rolle einer vertrauten Person übernehmen oder selbst eingeholte Antworten eintragen.</p></div><p class="mini">Die lokale Simulation passt Fragen und Texte über Schlüsselwörter und vorbereitete Beispiele an. Es ist kein KI-Dienst verbunden. Prüfe jede Deutung selbst.</p><p class="small">Es wird nichts verschickt. ' +
+      (ram
+        ? "Dein Browser speichert nur bis zum Neuladen."
+        : "Deine Eingaben bleiben im Sitzungsspeicher dieses Tabs.") +
+      ' Ein Text-Download bleibt als eigene Datei erhalten.</p><div class="actions">' +
+      btn("Verstanden", "modal.close()") +
+      btn("Demo zurücksetzen", "resetAsk()", "link", "rotate-ccw") +
+      "</div>",
+  );
+}
+function resetAsk() {
+  popup(
+    "Neu beginnen?",
+    '<p>Das Gespräch, deine Entwürfe und alle Rückmeldungen in diesem Tab werden gelöscht.</p><div class="actions">' +
+      btn("Demo zurücksetzen", "s=initial();navigate('hello')", "btn") +
+      btn("Abbrechen", "modal.close()", "link") +
+      "</div>",
+  );
+}
+function hello() {
+  return (
+    '<section class="hero"><div class="lead">' +
+    message("Du bist die erste Person bei Mesh.", "sprout") +
+    '<h1 class="serif">Wann würde jemand sofort an dich denken?</h1><p class="sub">Erzähl mir von etwas, das du gern tust. Wir finden heraus, welche Möglichkeiten darin stecken. Danach kannst du Menschen fragen, die dich gut kennen.</p><div class="actions">' +
+    next("Gespräch beginnen", "begin()") +
+    btn("Mit Simons Beispiel", "exampleStart()", "link", "book-open") +
+    '</div><p class="small">Vier Fragen für dich. Kein Konto nötig.<br>Das KI-Gespräch ist in dieser Demo simuliert.</p></div>' +
+    meadow() +
+    "</section>"
+  );
+}
+function begin() {
+  popup(
+    "Wie darf ich dich nennen?",
+    '<form class="col" onsubmit="start(event)"><label>Vorname oder Spitzname<input required autocomplete="off" name="fn" maxlength="28" placeholder="Dein Vorname" autofocus></label><p class="mini">Du kannst ganz für dich anfangen. Wenn du später jemanden fragst, erscheint nur dieser Name in der Einladung.</p><div class="actions">' +
+      primary("Los geht’s") +
+      btn("Mit Simons Beispiel", "exampleStart()", "btn light") +
+      "</div></form>",
+  );
+}
+function start(e) {
+  e.preventDefault();
+  let n = e.target.elements.fn.value.trim();
+  if (!n) return;
+  e.target.reset();
+  s.name = n;
+  navigate("interview");
+}
+function exampleStart() {
+  s.demo = true;
+  s.name = "Simon";
+  navigate("interview");
+}
+const kinds = {
+  data: [
+    "Daten kritisch prüfen",
+    "Was hast du selbst entschieden, bevor du den Zahlen getraut hast?",
+    "Du gehst einer Vermutung so weit nach, dass man sie an Daten prüfen kann.",
+    "Ich mache aus einer Vermutung eine überprüfbare Frage.",
+    "es vielversprechende Zahlen gibt und jemand den entscheidenden Vergleich hinterfragen soll.",
+    "Eine zweite Meinung zu einem Modell",
+    "Bitte eine fachkundige Person, genau eine Annahme zu prüfen, die dein Ergebnis kippen könnte.",
+    "Wer hat schon einmal eine Prognose im laufenden Betrieb geprüft und würde mir 20 Minuten lang widersprechen?",
+    "Daten und Entscheidungen",
+  ],
+  build: [
+    "Ideen erproben",
+    "Welcher kleine Versuch hat dir mehr verraten als ein langer Plan?",
+    "Du bringst eine Idee so früh in eine greifbare Form, dass andere darauf reagieren können.",
+    "Ich mache aus einer vagen Idee einen ersten Versuch.",
+    "eine Idee seit Monaten im Raum steht und jemand den ersten Prototyp braucht.",
+    "Ein Nachmittag als Produktentwickler",
+    "Setze dich neben jemanden, der den ersten Entwurf ausprobieren soll. Beobachte, wo du am liebsten eingreifen würdest.",
+    "Wer möchte mit mir eine festgefahrene Idee an einem Nachmittag ausprobieren?",
+    "Prototypen und Produkte",
+  ],
+  connect: [
+    "Menschen zusammenbringen",
+    "Was wusstest du über die beiden Seiten, das sie selbst noch nicht voneinander wussten?",
+    "Du merkst, wenn zwei Menschen einander weiterhelfen könnten, bevor einer von ihnen danach fragt.",
+    "Ich erkenne, wer bei einer offenen Frage miteinander ins Gespräch kommen sollte.",
+    "zwei Menschen aus unterschiedlichen Bereichen zusammenkommen sollten.",
+    "Eine überraschende Begegnung",
+    "Schreibe zwei Menschen getrennt, warum du an sie gedacht hast. Stelle sie erst vor, wenn beide zustimmen.",
+    "Woran arbeitest du gerade, und welche Erfahrung fehlt dir in deinem Umfeld?",
+    "Vermittlung und Gemeinschaft",
+  ],
+  words: [
+    "Etwas verständlich machen",
+    "Wann hast du gemerkt, dass dein Gegenüber es wirklich verstanden hat?",
+    "Du findest Worte für etwas, das anderen bisher schwer zugänglich war.",
+    "Ich übersetze komplizierte Gedanken in Sprache, mit der andere weiterarbeiten können.",
+    "ein guter Gedanke noch nicht bei den Menschen ankommt, für die er gedacht ist.",
+    "Eine Werkstatt für klare Sprache",
+    "Bitte eine Person, dir einen schwierigen Brief mit eigenen Worten zu erklären. Schreibt anschließend die erste Zeile zusammen neu.",
+    "Welchen Text musst du immer wieder erklären, obwohl eigentlich alles drinsteht?",
+    "Sprache und Vermittlung",
+  ],
+  care: [
+    "Zuhören und begleiten",
+    "Woran hast du gemerkt, was die andere Person in diesem Moment brauchte?",
+    "Du kannst bei einer offenen Frage bleiben und merkst, was die andere Person gerade braucht.",
+    "Ich helfe Menschen, ihre eigenen nächsten Schritte zu finden.",
+    "jemand vor einer Entscheidung steht und erst einmal laut nachdenken möchte.",
+    "Eine offene Sprechstunde",
+    "Biete einer vertrauten Person einen Spaziergang an. Frage am Ende, welcher Moment ihr Klarheit gegeben hat.",
+    "Wer möchte eine offene Entscheidung einmal mit mir durchdenken?",
+    "Begleitung und Orientierung",
+  ],
+  create: [
+    "Etwas gestalten",
+    "Welche Stelle hast du noch einmal verändert, obwohl andere schon zufrieden waren?",
+    "Du bemerkst Details, die den Charakter einer ganzen Arbeit verändern.",
+    "Ich gebe einer Idee eine Form und arbeite so lange daran, bis sie sich stimmig anfühlt.",
+    "etwas eine eigene Form braucht, ob als Bild, Objekt oder Geschichte.",
+    "Ein gemeinsamer Entwurf",
+    "Zeige zwei unterschiedliche Entwürfe und frage, was jeweils im Gedächtnis bleibt.",
+    "Wer hat Lust, mit mir an einem unfertigen Entwurf weiterzudenken?",
+    "Gestaltung und Ausdruck",
+  ],
+  plan: [
+    "Ordnung schaffen",
+    "Welche Entscheidung hat aus den vielen einzelnen Teilen einen gangbaren Weg gemacht?",
+    "Du erkennst, was zuerst geklärt werden muss, damit andere weiterarbeiten können.",
+    "Ich sortiere offene Fragen und mache den nächsten Schritt greifbar.",
+    "ein Vorhaben an zu vielen offenen Enden hängt.",
+    "Eine Entscheidung vorbereiten",
+    "Hilf einem kleinen Team bei einer liegen gebliebenen Frage. Haltet fest, welche Entscheidung danach möglich war.",
+    "Welches Projekt liegt gerade still, obwohl alle daran weiterarbeiten wollen?",
+    "Organisation und Umsetzung",
+  ],
+  explore: [
+    "Eine offene Frage erkunden",
+    "An welcher Stelle kam es auf dich an? Erzähl mir einen kleinen Moment, an den du dich noch gut erinnerst.",
+    "Vielleicht liegt deine Stärke in einem Schritt, den du selbst ganz selbstverständlich tust. Was würde jemand sehen, der dir über die Schulter schaut?",
+    "Ich erkunde gerade, welcher Teil meiner Arbeit für andere besonders hilfreich ist.",
+    "jemand eine offene Frage gemeinsam mit mir erkunden möchte.",
+    "Den eigenen Beitrag genauer sehen",
+    "Erzähle jemandem von der Situation aus unserem Gespräch. Frag nach einem Detail, das du selbst übersehen hast.",
+    "Wann war es für dich hilfreich, dass ich dabei war?",
+    "Eine eigene Spur",
+  ],
+};
+const signals = {
+  connect:
+    /nicht kennen|noch gar nicht kennen|zusammenbr|zusammengebr|vernetz|verbinde|verbindu|vermittl|kontak[t]|vorgestellt|einander vor|stell.{0,9}vor|kennenlernen|richtigen (leute|menschen)|tisch gebracht|menschen zusammen|beiden seiten|miteinander ins gespräch/gi,
+  care: /zuhör|zugehört|begleit|ermutig|mut mach|pflege|pfleg|tröst|kümmer|sorget|ängste|sicherheit geb|vertrauen|hospital|ratlos/gi,
+  data: /statisti|daten|prognos|forecast|messung|modell|zahlen|vergleichen|stadtblick|vorhersag|forsch|analys/gi,
+  words:
+    /erklär|schreib|geschrieb|schrift|sprache|text|formulier|übersetz|verständ|beibring|beigebracht|wort[e]?\b|unterrich|redaktion|vortrag/gi,
+  build:
+    /prototyp|software|app\b|programmier|gebaut|bauen|erfind|werkzeug|entwickl|bastel|produkt|reparier|gewerkelt/gi,
+  create:
+    /musik|zeichn|fotograf|bildhau|malen|gemalt|gestalt|design|entwurf|handwerk|kompon|gitarre|töpfer|gesung|singen|tanz|nähe[n]|theater|kunst/gi,
+  plan: /organis|strukturi|planen|geplant|koordini|sortier|ordnung|prioris|ablauf|abläufe|chaos|prozess|strategie/gi,
+};
+function score(t) {
+  return Object.entries(signals)
+    .map(([k, re]) => [k, (t.match(re) || []).length])
+    .sort((a, b) => b[1] - a[1]);
+}
+function detect(t) {
+  let [k, v] = score(t)[0];
+  return v ? k : "explore";
+}
+function focusKind() {
+  let [a = "", b = ""] = answers();
+  return detect(b) !== "explore" ? detect(b) : detect(a);
+}
+const sample = [
+  "Ich komme aus der Gestaltung und habe mit KI ein Modell gebaut, das Besucherzahlen vorhersagen soll. Ich weiß noch nicht, ob es wirklich etwas taugt.",
+  "Ich habe mir selbst beigebracht, wie man Prognosen fair vergleicht. Mich reizt der Moment, in dem meine eigene Annahme scheitern könnte.",
+  "Den Code kann ich inzwischen oft abgeben. Ich will aber selbst entscheiden, welche Frage wir an die Daten stellen.",
+  "Ich würde gern jemanden aus der Forschung kennenlernen, der mir ehrlich sagt, wo ich mich verrenne. Vielleicht entsteht daraus eine Zusammenarbeit.",
+];
+const sampleSets = {
+  words: [
+    "Ich habe einen komplizierten Brief für meine Nachbarin übersetzt.",
+    "Sie hat mir den nächsten Schritt mit eigenen Worten erklärt.",
+    "Die erste Fassung darf KI schreiben. Mir ist wichtig, mit der Person zu sprechen, die sie lesen soll.",
+    "Ich würde gern mit einer Beratungsstelle verständlichere Briefe entwickeln.",
+  ],
+  care: [
+    "Eine Freundin wollte ihren Beruf wechseln. Ich habe lange zugehört.",
+    "Es ging darum, ihr Mut zu machen, ohne ihr eine Lösung aufzudrängen.",
+    "KI könnte Möglichkeiten sammeln. Ich möchte selbst zuhören.",
+    "Ich möchte mit jemandem reden, der nach einer beruflichen Pause noch einmal angefangen hat.",
+  ],
+  build: [
+    "Ich habe eine App für unseren Verein gebaut.",
+    "Ich habe einen Prototyp gebaut und den Mitgliedern einfach zugeschaut.",
+    "Die technischen Details würde ich abgeben. Ich möchte selbst dabei sein, wenn jemand die App ausprobiert.",
+    "Ich würde gern mit einem zweiten Verein einen bezahlten Test versuchen.",
+  ],
+};
+function exampleFor(i) {
+  if (!i || (s.demo && answers()[0] === sample[0])) return sample[i];
+  let k = detect(answers()[0] || "");
+  return (sampleSets[k] ||
+    (k === "data"
+      ? sample
+      : [
+          "",
+          "Ich musste entscheiden, was wir zuerst ausprobieren.",
+          "Die Vorbereitung könnte KI übernehmen. Beim Ausprobieren möchte ich selbst dabei sein.",
+          "Ich würde gern mit jemandem aus einem ganz anderen Beruf darüber reden.",
+        ]))[i];
+}
+function turns(i) {
+  let [a = "", b = "", c = ""] = answers(),
+    k = focusKind();
+  if (!i)
+    return [
+      "Schön, dass du da bist, " +
+        s.name +
+        ". Lass den Lebenslauf für einen Moment beiseite.",
+      "Was hast du zuletzt aus eigenem Antrieb gemacht, obwohl dich niemand darum gebeten hat?",
+    ];
+  if (i === 1) {
+    if (
+      /weiß (es )?nicht|weiss (es )?nicht|keine ahnung|fällt mir nichts/i.test(
+        a,
+      )
+    )
+      return [
+        "Das darf ruhig etwas Kleines sein.",
+        "Wobei hat dich zuletzt jemand um Hilfe gebeten?",
+      ];
+    let j = detect(a);
+    return [
+      j === "data" && /taugt|unsicher|zweifel|nicht sicher/.test(a)
+        ? "Du hast etwas gebaut und lässt offen, ob es funktioniert. Mich interessiert, wie du mit diesem Zweifel umgehst."
+        : "Ich bleibe kurz bei deiner Geschichte. „" + clip(a, 104) + "“",
+      kinds[j][1],
+    ];
+  }
+  if (i === 2)
+    return [
+      b === sample[1]
+        ? "Es reizt dich also, einen Fehler in deiner eigenen Idee zu finden. Angenommen, eine KI könnte dir morgen den kompletten Vergleich abnehmen."
+        : {
+            connect:
+              "Du hast Menschen miteinander in Kontakt gebracht. Stell dir vor, die KI wüsste morgen genau, wer zu wem passt.",
+            care: "Bei einer solchen Begegnung spielt oft der richtige Moment eine Rolle. Stell dir vor, eine KI könnte einen Teil der Begleitung übernehmen.",
+            words:
+              "Nehmen wir an, die KI findet für jede Zielgruppe die richtigen Worte.",
+            build:
+              "Stell dir vor, du könntest einen funktionierenden Prototyp morgen allein mit einem Satz in Auftrag geben.",
+            create:
+              "Stell dir vor, eine KI könnte in Sekunden hundert gelungene Varianten davon herstellen.",
+            plan: "Stell dir vor, eine KI könnte morgen die gesamte Organisation übernehmen.",
+            data: "Angenommen, eine KI könnte morgen den ganzen Vergleich für dich rechnen.",
+          }[k] ||
+          "Stell dir vor, eine KI könnte morgen den größten Teil dieser Aufgabe übernehmen.",
+      "Was davon würdest du gern abgeben, und was würdest du trotzdem selbst tun wollen?",
+    ];
+  if (c === sample[2])
+    return [
+      "Die Frage hinter den Zahlen willst du selbst bestimmen. Wen würdest du jetzt gern dazuholen?",
+      "Stell dir vor, morgen empfiehlt dich jemand weiter. Um welche Gelegenheit soll es gehen?",
+    ];
+  return [
+    /kenn(en)?lernen|sprechen|austausch|mit jemand/i.test(c)
+      ? "Du hast das Gespräch mit anderen erwähnt. Lass uns daraus einen konkreten Wunsch machen."
+      : "Du hast beschrieben, was dir wichtig ist. Jetzt schauen wir nach vorn.",
+    "Bei welcher Gelegenheit soll in den nächsten Wochen jemand an dich denken?",
+  ];
+}
+const labels = [
+  "Was du angefangen hast",
+  "Dein Anteil",
+  "Was dir bleiben soll",
+  "Deine nächste Gelegenheit",
+];
+function interview() {
+  let i = s.answers.length,
+    end = i === 4,
+    prior = s.answers
+      .map(
+        (a, j) =>
+          '<div class="past"><div class="row"><p class="mini muted grow">' +
+          esc(a.q) +
+          "</p>" +
+          ib(
+            "pencil",
+            "revise(" + j + ")",
+            "Antwort " + (j + 1) + " bearbeiten",
+          ) +
+          '</div><p class="mymsg">' +
+          esc(a.text) +
+          "</p></div>",
+      )
+      .join("");
+  const [lead, ask] = end ? ["", ""] : turns(i);
+  const bot =
+    '<div class="bot appear"><div class="label">' +
+    mark() +
+    " Mesh · KI-Simulation</div>";
+  let part =
+    bot +
+    "<p>" +
+    esc(lead) +
+    '</p><h1 class="ask">' +
+    esc(ask) +
+    '</h1></div><form class="compose" onsubmit="respond(event)"><textarea id="talkInput" name="answer" aria-label="Deine Antwort" rows="4" maxlength="900" required oninput="s.draft=this.value;save()" placeholder="Erzähl einfach, wie es war …">' +
+    esc(s.draft) +
+    '</textarea><div class="split">' +
+    edit("Beispiel einsetzen", "fillChat()", "pen-line") +
+    primary("Antworten") +
+    '</div></form><div class="after split">' +
+    (i
+      ? btn("Zurück", "previous()", "link", "arrow-left")
+      : '<span class="small">Ein, zwei Sätze reichen.</span>') +
+    '<span class="small">Nur für dich</span></div>';
+  if (end)
+    part =
+      bot +
+      '<p>Wenn ich deine Antworten zusammennehme, höre ich vor allem diesen Gedanken.</p><h1 class="ask">' +
+      esc(s.correction || hypothesis()) +
+      '</h1></div><p class="mini muted">Trifft das den Kern? Du kannst meine Lesart mit eigenen Worten ersetzen.</p><div class="actions" style="margin-top:19px">' +
+      next("Das passt", "accept()") +
+      btn("Anders formulieren", "correct()", "btn light", "pencil") +
+      '</div><div class="after">' +
+      btn("Letzte Antwort ändern", "previous()", "link", "arrow-left") +
+      "</div>";
+  return (
+    '<div class="grid chatgrid"><section class="chat"><div class="split">' +
+    message(
+      end ? "Deine Rückmeldung" : "Frage " + (i + 1) + " von 4",
+      "message-circle",
+    ) +
+    (s.demo ? '<span class="pill">Simons Beispiel</span>' : "") +
+    "</div>" +
+    step(end ? 5 : i + 1, 4) +
+    '<div class="dialogue" id="talk">' +
+    prior +
+    "</div>" +
+    part +
+    '</section><aside class="notes box stack"><div class="split"><h3>Deine Notizen</h3>' +
+    ic("lock") +
+    "</div>" +
+    wave() +
+    (i
+      ? s.answers
+          .map(
+            (a, j) =>
+              '<div class="item"><span class="key">' +
+              labels[j] +
+              "</span><p>" +
+              esc(clip(a.text, 123)) +
+              "</p></div>",
+          )
+          .join("")
+      : '<p class="quote summary">Ich höre erst einmal zu.</p><p class="mini muted">Hier siehst du, was du mir erzählt hast. Du kannst es jederzeit ändern.</p>') +
+    "</aside></div>"
+  );
+}
+function fillChat() {
+  let x = $("talkInput");
+  x.value = exampleFor(s.answers.length);
+  s.draft = x.value;
+  save();
+  x.focus();
+  x.setSelectionRange(x.value.length, x.value.length);
+}
+function respond(e) {
+  e.preventDefault();
+  let text = $("talkInput").value.trim(),
+    i = s.answers.length;
+  if (!text) {
+    $("talkInput").focus();
+    return;
+  }
+  s.answers.push({ q: turns(i)[1], text });
+  s.draft = "";
+  s.correction = "";
+  navigate("interview");
+}
+function previous() {
+  s.portrait = false;
+  let a = s.answers.pop();
+  s.draft = a.text;
+  s.correction = "";
+  navigate("interview");
+}
+function revise(j) {
+  popup(
+    labels[j],
+    '<form class="field stack" onsubmit="doRevise(event,' +
+      j +
+      ')"><label>' +
+      esc(s.answers[j].q) +
+      '<textarea required name="t" rows="5" maxlength="900">' +
+      esc(s.answers[j].text) +
+      '</textarea></label><p class="small">Spätere Antworten bleiben erhalten. Die erste Einschätzung wird neu erstellt.</p>' +
+      primary("Änderung übernehmen") +
+      "</form>",
+  );
+}
+function doRevise(e, j) {
+  e.preventDefault();
+  let t = e.target.elements.t.value.trim();
+  if (!t) return;
+  s.answers[j].text = t;
+  s.portrait = false;
+  s.correction = "";
+  navigate("interview");
+}
+function hypothesis() {
+  let k = focusKind(),
+    [a, b, c] = answers();
+  if (k === "data" && /scheitern|fair|zweifel|prüf|taugt/i.test(a + " " + b))
+    return "Du kannst dich für eine neue Idee begeistern und trotzdem gezielt nach dem Punkt suchen, an dem sie scheitert.";
+  if (k === "explore")
+    return "An diesem Moment würde ich ansetzen. „" + clip(b, 135) + "“";
+  return kinds[k][2];
+}
+function correct() {
+  popup(
+    "Wie würdest du es sagen?",
+    '<form class="stack" onsubmit="event.preventDefault();let t=this.elements.t.value.trim();if(t){s.correction=t;navigate(\'interview\')}"><label>Deine Formulierung<textarea name="t" required rows="5" maxlength="480">' +
+      esc(s.correction || hypothesis()) +
+      '</textarea></label><p class="small">Dieser Satz ersetzt die Deutung der Demo. Er bleibt privat.</p>' +
+      primary("So passt es besser") +
+      "</form>",
+  );
+}
+function accept() {
+  if (s.portrait && s.version === (s.correction || hypothesis()))
+    return navigate("self");
+  s.portrait = true;
+  s.version = s.correction || hypothesis();
+  s.goal = answers()[3];
+  s.chosen = 0;
+  s.revised = "";
+  s.final = "";
+  s.plan = {};
+  navigate("self");
+}
+const examples = [
+  {
+    name: "Mira",
+    role: "Frühere Kollegin",
+    a: [
+      "Wenn zwei Menschen an ähnlichen Problemen arbeiten und sich noch gar nicht kennen.",
+      "Du hast eine Kundin und einen Entwickler an einen Tisch gebracht. Beide waren überzeugt, dass sie völlig verschiedene Probleme hätten. Am Ende haben sie zusammen etwas gebaut.",
+      "Ich würde dich einen Nachmittag lang Leute zusammenbringen lassen, die normalerweise nie miteinander reden.",
+    ],
+  },
+  {
+    name: "Jonas",
+    role: "Früherer Geschäftspartner",
+    a: [
+      "Wenn ein Projekt feststeckt und niemand mehr weiß, welchen Experten man fragen könnte.",
+      "Ich hätte einen Berater gesucht. Du hast mich mit einer Disponentin vernetzt. In zwanzig Minuten war klar, was wir übersehen hatten.",
+      "Probier doch mal eine bezahlte Sprechstunde aus, in der du für ein festgefahrenes Projekt die richtigen Menschen findest.",
+    ],
+  },
+  {
+    name: "Ruth",
+    role: "Freundin",
+    a: [
+      "Wenn ich eine verrückte Idee habe und wissen will, wo sie scheitern könnte.",
+      "Du hast mir bei meiner Idee für eine Werkstatt gleich fünf Gegenfragen gestellt. Erst wollte ich nur, dass du zuhörst. Später haben mir die Fragen geholfen.",
+      "Frag am Anfang, ob jemand gerade Mut oder eine kritische Prüfung braucht.",
+    ],
+  },
+];
+const guestQ = [
+  "Bei welcher Gelegenheit würdest du sofort an mich denken?",
+  "Was fällt mir leicht, das anderen schwerfällt? Erinnerst du dich an einen Moment?",
+  "Was sollte ich deiner Meinung nach einmal ausprobieren?",
+];
+const shortQ = [
+  "Wann du an mich denkst",
+  "Was du beobachtet hast",
+  "Deine Idee für mich",
+];
+function directions() {
+  const k = focusKind(),
+    p = kinds[k];
+  const jobs = {
+    data: [
+      "Eine zweite Meinung vor einer Investition",
+      "Wer ein neues Prognosewerkzeug einkaufen will, könnte jemanden brauchen, der den Vergleich mit dem bisherigen Verfahren hinterfragt.",
+      "Woran würdet ihr vor dem Kauf merken, ob eine Prognose im Alltag wirklich hilfreicher ist als eure heutige Planung?",
+    ],
+    words: [
+      "Teste einen Brief mit echten Lesern",
+      "In einer Beratungsstelle könnte sich ein Auftrag ergeben, wenn dieselben Rückfragen zu einem Formular immer wieder Zeit kosten.",
+      "Welchen Brief erklärt ihr am Telefon am häufigsten? Ich würde mit euch eine zweite Fassung testen.",
+    ],
+    build: [
+      "Ein erster Test vor der Entwicklung",
+      "Ein Team steht vor einer teuren Softwareentscheidung. Biete an, die unsicherste Annahme mit einer einfachen Vorführung zu testen.",
+      "Welche Frage würdet ihr gern beantworten, bevor ihr ein ganzes Projekt in Auftrag gebt?",
+    ],
+    connect: [
+      "Ein Gespräch, das einem Projekt fehlt",
+      "Ein Projektteam sucht einen Ausweg. Prüfe, ob es für die Vorbereitung und Moderation einer gezielten Begegnung zahlen würde.",
+      "Welche Person mit praktischer Erfahrung fehlt euch bisher am Tisch?",
+    ],
+    care: [
+      "Ein neues Angebot begleiten",
+      "Sprich mit einer Organisation, die neue Mitarbeitende einarbeitet. Frage, wo es im ersten Monat an persönlicher Begleitung fehlt.",
+      "An welchem Punkt wünschen sich eure neuen Kollegen am häufigsten ein persönliches Gespräch?",
+    ],
+    plan: [
+      "Eine Entscheidung vorbereiten",
+      "Suche ein kleines Team mit einem stockenden Projekt. Finde heraus, ob ein moderierter Entscheidungsworkshop hilfreich wäre.",
+      "Was schiebt ihr von Woche zu Woche weiter, obwohl ihr eigentlich entscheiden könntet?",
+    ],
+    create: [
+      "Ein Entwurf mit zwei Richtungen",
+      "Frage ein kleines Kulturprojekt, ob es vor der nächsten Veröffentlichung zwei unterschiedliche Entwürfe testen will.",
+      "Was sollen die Menschen fühlen, wenn sie das erste Mal von eurem Projekt hören?",
+    ],
+  };
+  return [
+    [p[5], p[6], p[7]],
+    jobs[k] || [
+      "Eine berufliche Gelegenheit öffnen",
+      "Nimm eine Person in den Blick, die für ein solches Vorhaben Budget hat. Frage sie, für welchen Teil sie externe Hilfe einkaufen würde. Ein Gespräch genügt.",
+      "Ich denke über ein Angebot nach. " +
+        s.goal +
+        " In welcher konkreten Situation würdest du dafür jemanden dazuholen?",
+    ],
+    [
+      "Ein fremdes Fach kennenlernen",
+      "Frag jemanden aus einem ganz anderen Arbeitsfeld, wann dort ein ähnliches Problem auftaucht. Tauscht je ein Beispiel aus.",
+      "Bei mir geht es gerade um diese Frage. " +
+        clip(answers()[0], 140) +
+        " Fällt dir dazu ein Beispiel aus deinem eigenen Alltag ein?",
+    ],
+  ];
+}
+function pathCard() {
+  let opts = directions(),
+    a = opts[s.chosen];
+  return (
+    '<section class="box stack"><h2>Was du jetzt ausprobieren kannst</h2><div class="chips">' +
+    ["Kleiner Versuch", "Berufliche Chance", "Perspektivwechsel"]
+      .map(
+        (l, i) =>
+          '<button class="choicechip ' +
+          (s.chosen === i ? "active" : "") +
+          '" aria-pressed="' +
+          (s.chosen === i) +
+          '" onclick="pick(' +
+          i +
+          ')">' +
+          l +
+          "</button>",
+      )
+      .join("") +
+    "</div><h3>" +
+    esc(a[0]) +
+    "</h3><p>" +
+    esc(a[1]) +
+    '</p><div class="note tinystack"><span class="key">Ein möglicher erster Satz</span><p>' +
+    esc(s.plan?.[s.chosen] || a[2]) +
+    '</p></div><div class="actions">' +
+    edit("Text anpassen und mitnehmen", "takePath()", "pen-line") +
+    "</div></section>"
+  );
+}
+function pick(i) {
+  s.chosen = i;
+  const top = $("path").getBoundingClientRect().top;
+  render();
+  window.scrollBy(0, $("path").getBoundingClientRect().top - top);
+}
+function takePath() {
+  popup(
+    "Dein erster Schritt",
+    '<label>Entwurf nur für dich<textarea id="firstText" rows="5" maxlength="1600">' +
+      esc(s.plan?.[s.chosen] || directions()[s.chosen][2]) +
+      '</textarea></label><p class="small">Du kannst den Text selbst verwenden. Mesh verschickt nichts.</p><div class="actions">' +
+      btn("Als Notiz speichern", "keepStep()", "btn", "check") +
+      btn("Text kopieren", "copyField('firstText')", "btn light") +
+      '</div><p class="small" id="copied"></p>',
+  );
+}
+async function copyField(id) {
+  let f = $(id);
+  try {
+    await navigator.clipboard.writeText(f.value);
+    $("copied").textContent = "Text kopiert.";
+  } catch {
+    f.focus();
+    f.select();
+    $("copied").textContent =
+      "Text markiert. Du kannst ihn jetzt über das Kopiermenü kopieren.";
+  }
+}
+function keepStep() {
+  let v = $("firstText").value.trim();
+  if (!v) return;
+  s.plan = s.plan || {};
+  s.plan[s.chosen] = v;
+  modal.close();
+  render();
+  toast("Als private Notiz gespeichert.");
+}
+function selfPage() {
+  const p = kinds[focusKind()];
+  return (
+    '<section class="narrow portrait"><div class="intro"><span class="label">' +
+    ic("lock") +
+    ' Dein privater Entwurf</span><h1 class="serif">' +
+    personName() +
+    ', das höre ich heraus.</h1><p>Eine erste Lesart deiner Geschichte. Du entscheidest, was davon stimmt.</p></div><div class="grid"><div class="col"><section class="primary stack"><div class="split"><b>Was du einbringst</b>' +
+    edit("Ändern", "editView()") +
+    '</div><p class="quote">' +
+    esc(s.version) +
+    '</p><details><summary>Wie kam das zustande?</summary><div class="stack sep"><p class="mini">' +
+    (s.correction
+      ? "Hier steht deine eigene Korrektur."
+      : "Die Simulation ordnet deine ersten beiden Antworten über Stichwörter einem Thema zu. Der Vorschlag ist keine Bewertung.") +
+    "</p>" +
+    s.answers
+      .map(
+        (a, j) =>
+          '<div class="tinystack"><b class="mini">' +
+          labels[j] +
+          '</b><p class="mini">' +
+          esc(a.text) +
+          "</p></div>",
+      )
+      .join("") +
+    btn("Antworten überarbeiten", "navigate('interview')", "link") +
+    '</div></details></section><div class="mobile" id="smallInvite">' +
+    invitePanel(true) +
+    '</div><section class="box stack"><h3>Was du selbst behalten möchtest</h3><p class="muteline">' +
+    esc(answers()[2]) +
+    "</p><h3>Wofür man an dich denken darf</h3><p>" +
+    esc(s.goal) +
+    '</p></section><div id="path">' +
+    pathCard() +
+    '</div></div><aside class="notes col"><div class="desktop">' +
+    invitePanel() +
+    '</div><section class="box stack">' +
+    message("Dein erster Besuch", "sprout") +
+    '<p class="mini">Auch ohne weitere Mitglieder kannst du diesen Entwurf mitnehmen und deinen nächsten Schritt ausprobieren.</p>' +
+    btn("Meine Notiz herunterladen", "download()", "link", "file-text") +
+    "</section></aside></div></section>"
+  );
+}
+function invitePanel(tiny = false) {
+  return (
+    '<section class="box wide stack">' +
+    (tiny ? "" : meadow(replies().length)) +
+    "<h2>" +
+    (replies().length
+      ? "Eine andere Sicht auf dich"
+      : "Was sehen andere in dir?") +
+    '</h2><p class="mini">' +
+    (replies().length
+      ? replies().length +
+        " Rückmeldung" +
+        (replies().length === 1 ? " liegt" : "en liegen") +
+        " für dich bereit."
+      : "Bitte jemanden, der dich gut kennt, um drei Beobachtungen. Ein Konto braucht die Person dafür nicht.") +
+    "</p>" +
+    btn(
+      (replies().length ? "Fremdbild ansehen" : "Jemanden fragen") +
+        ic("arrow-right"),
+      "navigate('others')",
+      "btn wide",
+    ) +
+    "</section>"
+  );
+}
+function editView() {
+  popup(
+    "Dein Bild von dir",
+    '<form class="stack" onsubmit="changeSelf(event)"><label>Was du einbringst<textarea name="v" required rows="4" maxlength="600">' +
+      esc(s.version) +
+      '</textarea></label><label>Wofür man an dich denken darf<textarea name="g" required rows="3" maxlength="900">' +
+      esc(s.goal) +
+      "</textarea></label>" +
+      primary("Speichern") +
+      "</form>",
+  );
+}
+function changeSelf(e) {
+  e.preventDefault();
+  let f = e.target.elements;
+  if (!f.v.value.trim() || !f.g.value.trim()) return;
+  s.correction = s.version = f.v.value.trim();
+  s.goal = f.g.value.trim();
+  s.final = "";
+  modal.close();
+  render();
+}
+const exampleFace = [2, 3, 4];
+function head(g, n = 40) {
+  return g.ex >= 0
+    ? ava(exampleFace[g.ex], n)
+    : '<span class="person p' +
+        (s.gifts.indexOf(g) % 3) +
+        '" style="width:' +
+        n +
+        "px;height:" +
+        n +
+        'px">' +
+        esc(g.name.slice(0, 1).toUpperCase()) +
+        "</span>";
+}
+function whoGift(g) {
+  return (
+    '<div class="row">' +
+    head(g) +
+    '<div class="grow"><b class="copy">' +
+    esc(g.name) +
+    '</b><div class="small copy">' +
+    esc(g.role) +
+    (g.ex >= 0 ? " · Beispiel" : "") +
+    "</div></div></div>"
+  );
+}
+function others() {
+  const n = replies().length;
+  return (
+    '<section class="narrow"><div class="intro">' +
+    message("Fremdbild · nur für dich", "users") +
+    '<h1 class="serif">' +
+    (n ? "So erleben dich andere." : "Wer kennt eine andere Seite von dir?") +
+    "</h1><p>" +
+    (n
+      ? "Lies die Antworten im Wortlaut. Welche Beobachtung hättest du selbst nie aufgeschrieben?"
+      : "Vielleicht jemand, mit dem du früher gearbeitet hast. Oder ein Mensch, der dich kennt, seit du ganz andere Pläne hattest.") +
+    '</p></div><div class="grid"><div class="col">' +
+    (n
+      ? '<section class="softcard stack"><div class="row"><div class="avatarline">' +
+        replies()
+          .map((g) => head(g, 36))
+          .join("") +
+        "</div><b>" +
+        n +
+        " " +
+        (n === 1 ? "Rückmeldung" : "Rückmeldungen") +
+        "</b></div>" +
+        next("Mit meinem Bild vergleichen", "navigate('combine')") +
+        "</section>"
+      : "") +
+    s.gifts
+      .map(
+        (g, i) =>
+          '<div class="box stack"><div class="split">' +
+          whoGift(g) +
+          ib("trash-2", "removeGuest(" + i + ")", "Eintrag entfernen") +
+          "</div>" +
+          (g.sent
+            ? '<p class="quote">„' +
+              esc(g.a[0]) +
+              "“</p><details><summary>Alle drei Antworten lesen</summary>" +
+              reviewText(g) +
+              "</details>"
+            : '<p class="mini muted">Noch keine Rückmeldung. Für die Demo kannst du die Perspektive wechseln.</p>' +
+              btn(
+                "Gastansicht öffnen",
+                "enterGuest(" + i + ")",
+                "btn soft",
+                "eye",
+              ) +
+              btn("Einladung ansehen", "invitePreview(" + i + ")", "link")) +
+          "</div>",
+      )
+      .join("") +
+    '<section class="box stack"><h2>' +
+    (s.gifts.length ? "Eine weitere Perspektive" : "Deine erste Einladung") +
+    '</h2><p class="mini">Wähle eine fiktive Person zum Ausprobieren oder gib selbst einen Namen ein.</p><div class="col compact">' +
+    examples
+      .map((g, j) =>
+        s.gifts.some((x) => x.ex === j)
+          ? ""
+          : btn(
+              ava(exampleFace[j], 42) +
+                '<span class="grow"><b>' +
+                g.name +
+                "</b><small>" +
+                g.role +
+                " · Beispiel</small></span>" +
+                ic("chevron-right"),
+              "addExample(" + j + ")",
+              "choice",
+            ),
+      )
+      .join("") +
+    "</div>" +
+    btn("Eigene Person eintragen", "customInvite()", "link", "plus") +
+    "</section>" +
+    (n === 1 && s.demo
+      ? btn(
+          "Zwei weitere Beispielstimmen lesen",
+          "fastForward()",
+          "btn light",
+          "clock-3",
+        )
+      : "") +
+    '</div><aside class="notes col"><section class="tint stack"><h3>Die drei Fragen</h3>' +
+    guestQ.map((q) => '<p class="mini">' + q + "</p>").join("") +
+    '</section><div class="note stack">' +
+    message("Was dein Gast sieht") +
+    '<p class="mini">Nur deinen Vornamen, die Einladung und die Fragen. Das Gespräch und andere Rückmeldungen bleiben bei dir.</p><p class="small">Lokaler Rollenwechsel. Es wird keine Nachricht verschickt.</p></div></aside></div></section>'
+  );
+}
+function addExample(j) {
+  if (s.gifts.find((g) => g.ex === j)) return;
+  let g = examples[j];
+  s.gifts.push({
+    name: g.name,
+    role: g.role,
+    ex: j,
+    a: ["", "", ""],
+    sent: false,
+    step: 0,
+  });
+  render();
+  invitePreview(s.gifts.length - 1);
+}
+function customInvite() {
+  popup(
+    "Wen möchtest du fragen?",
+    '<form class="stack" onsubmit="addNew(event)"><label>Vorname oder Kürzel<input required maxlength="28" name="fn" placeholder="Vorname"></label><label>Woher kennt ihr euch?<input name="role" maxlength="65" placeholder="Zum Beispiel aus der Ausbildung"></label><p class="small">Die Beziehung ist nur eine Notiz für dich. Es werden keine Kontaktdaten benötigt.</p>' +
+      primary("Einladung ansehen") +
+      "</form>",
+  );
+}
+function addNew(e) {
+  e.preventDefault();
+  let f = e.target.elements,
+    n = f.fn.value.trim();
+  if (!n) return;
+  s.gifts.push({
+    name: n,
+    role: f.role.value.trim() || "Persönliche Einladung",
+    ex: -1,
+    a: ["", "", ""],
+    sent: false,
+    step: 0,
+  });
+  render();
+  invitePreview(s.gifts.length - 1);
+}
+function inviteText(g) {
+  return (
+    "Hallo " +
+    g.name +
+    ",\n\nich will herausfinden, wann andere an mich denken. Du kennst mich aus Momenten, die in keinem Lebenslauf stehen. Würdest du mir drei kurze Fragen beantworten? Ein Beispiel aus unserem Alltag wäre schön.\n\n" +
+    guestQ.map((q, j) => j + 1 + ". " + q).join("\n") +
+    "\n\nDie Antworten sind für mich persönlich. Bitte antworte mir direkt. Danke dir!\n" +
+    s.name
+  );
+}
+function invitePreview(i) {
+  let g = s.gifts[i];
+  popup(
+    "So könntest du fragen",
+    whoGift(g) +
+      '<textarea id="inviteCopy" rows="7" aria-label="Einladungstext" readonly>' +
+      esc(inviteText(g)) +
+      '</textarea><div class="actions">' +
+      btn(
+        "Als " + esc(g.name) + " antworten",
+        "enterGuest(" + i + ")",
+        "btn",
+        "eye",
+      ) +
+      btn("Text kopieren", "copyField('inviteCopy')", "btn light") +
+      '</div><p id="copied" class="small">Du kannst die Gastansicht hier durchspielen oder den Text selbst weitergeben und die Antworten später eintragen. Das Kopieren verschickt nichts.</p>',
+  );
+}
+function removeGuest(i) {
+  popup(
+    "Eintrag entfernen?",
+    "<p>Die Einladung und gegebenenfalls die Antworten von " +
+      esc(s.gifts[i].name) +
+      ' werden gelöscht. Ein selbst geschriebener Abschlusstext bleibt erhalten.</p><div class="actions">' +
+      btn(
+        "Entfernen",
+        "s.gifts.splice(" + i + ',1);navigate("others")',
+        "btn",
+      ) +
+      btn("Abbrechen", "modal.close()", "link") +
+      "</div>",
+  );
+}
+function enterGuest(i) {
+  s.visitor = i;
+  navigate("guest");
+}
+function leaveGuest() {
+  s.visitor = -1;
+  navigate("others");
+}
+function guestPrompt(j) {
+  return [
+    "Wann würdest du sofort an " + s.name + " denken?",
+    "Was fällt " + s.name + " leicht, das anderen schwerfällt?",
+    "Was sollte " + s.name + " einmal ausprobieren?",
+  ][j];
+}
+function reviewText(g) {
+  return (
+    '<div class="col sep">' +
+    g.a
+      .map(
+        (a, j) =>
+          '<div class="tinystack"><b class="mini">' +
+          shortQ[j] +
+          '</b><p class="textblock">' +
+          esc(a) +
+          "</p></div>",
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function guest() {
+  const g = active(),
+    j = g.step,
+    n = esc(g.name);
+  if (g.sent)
+    return (
+      '<section class="center smallpage guest"><div class="panel stack">' +
+      tag("Antwort in der Demo hinterlegt", "check") +
+      '<h1 class="serif">Danke, ' +
+      n +
+      ".</h1><p>Du hast " +
+      personName() +
+      " drei Erinnerungen mitgegeben. Vielleicht war etwas dabei, das noch nie jemand so ausgesprochen hat.</p>" +
+      btn("Zurück zu " + personName(), "leaveGuest()", "btn", "arrow-left") +
+      '<div class="sep stack"><h3>Und wann denkt jemand an dich?</h3><p class="mini">Du kannst für dich selbst anfangen. Dein Beitrag hier verpflichtet dich zu nichts.</p>' +
+      btn("Eigenen Anfang ansehen", "ownStart()", "link", "sprout") +
+      "</div></div></section>"
+    );
+  if (j === 0)
+    return (
+      '<section class="center smallpage guest"><div class="panel stack">' +
+      message("Einladung von " + personName(), "mail") +
+      '<h1 class="serif">Hallo ' +
+      n +
+      ", darf ich dich etwas fragen?</h1>" +
+      wave() +
+      '<p class="quote">„Du kennst mich aus Momenten, die in keinem Lebenslauf stehen. Bei welcher Gelegenheit würdest du an mich denken?“</p><p class="mini">Drei kurze Fragen. Du brauchst kein Konto. ' +
+      personName() +
+      " sieht deine Antworten mit deinem Namen, sobald du sie freigibst.</p>" +
+      next("Ich mache mit", "guestStep(1)") +
+      btn("Lieber nicht", "decline()", "link") +
+      '<p class="small">Lokale Gastansicht zum Ausprobieren. Kein Versand.</p></div></section>'
+    );
+  if (j === 4)
+    return (
+      '<section class="center smallpage guest"><div class="panel stack"><h1 class="serif">So liest es ' +
+      personName() +
+      ".</h1>" +
+      reviewText(g) +
+      '<p class="small">Du gibst alle drei Antworten unter deinem Namen frei. In der Demo bleiben sie im selben Tab.</p><div class="actions">' +
+      next("Antworten freigeben", "submitGuest()") +
+      btn("Bearbeiten", "guestStep(1)", "btn light") +
+      "</div></div></section>"
+    );
+  return (
+    '<section class="center smallpage guest"><div class="split">' +
+    message("Für " + personName(), "heart-handshake") +
+    '<span class="small">Frage ' +
+    j +
+    " von 3</span></div>" +
+    step(j, 3) +
+    '<div class="panel col"><h1 class="serif">' +
+    esc(guestPrompt(j - 1)) +
+    '</h1><p class="mini muted">' +
+    [
+      "Denk an ein Problem, einen Anlass oder einen Menschen, den du vorstellen würdest.",
+      "Erzähl von einer Situation, die du selbst erlebt hast.",
+      "Eine kleine Idee genügt. Es darf auch etwas sein, das ihr gemeinsam tun könntet.",
+    ][j - 1] +
+    '</p><form class="col" onsubmit="guestAnswer(event)"><textarea id="guestText" rows="4" name="a" maxlength="850" required aria-label="Deine Beobachtung" placeholder="Ich erinnere mich …">' +
+    esc(g.a[j - 1]) +
+    "</textarea>" +
+    (g.ex >= 0
+      ? edit("Beispielantwort einsetzen", "exampleGuest()", "pen-line")
+      : "") +
+    '<div class="split">' +
+    btn("Zurück", "backGuest()", "link", "arrow-left") +
+    primary(j === 3 ? "Antworten prüfen" : "Weiter") +
+    "</div></form></div></section>"
+  );
+}
+function ownStart() {
+  popup(
+    "Dein eigener Anfang",
+    '<p>Du kannst in einem eigenen Tab bei null beginnen. Das Gespräch der einladenden Person bleibt in diesem Tab.</p><a class="btn" href="' +
+      esc(location.href.split("#")[0]) +
+      '" target="_blank" rel="noopener noreferrer">Neues Gespräch öffnen ' +
+      ic("arrow-up-right") +
+      "</a>" +
+      btn("Zurück zur Rückmeldung", "modal.close()", "link"),
+  );
+}
+function decline() {
+  popup(
+    "Ohne Antwort beenden?",
+    '<p>Deine Entwürfe werden gelöscht. Die einladende Person erhält keine Begründung.</p><div class="actions">' +
+      btn("Beenden", "active().step=0;active().a=['','',''];leaveGuest()") +
+      btn("Zurück", "modal.close()", "link") +
+      "</div>",
+  );
+}
+function guestStep(j) {
+  active().step = j;
+  navigate("guest");
+}
+function exampleGuest() {
+  let g = active();
+  $("guestText").value = examples[g.ex].a[g.step - 1];
+  $("guestText").focus();
+}
+function guestAnswer(e) {
+  e.preventDefault();
+  let g = active(),
+    v = $("guestText").value.trim();
+  if (!v) return;
+  g.a[g.step - 1] = v;
+  guestStep(g.step + 1);
+}
+function backGuest() {
+  let g = active();
+  g.a[g.step - 1] = $("guestText").value;
+  guestStep(g.step - 1);
+}
+function submitGuest() {
+  let g = active();
+  if (!g.a.every((v) => v.trim())) return;
+  g.sent = true;
+  navigate("guest");
+}
+function fastForward() {
+  examples.forEach((g, j) => {
+    if (!s.gifts.some((x) => x.ex === j))
+      s.gifts.push({ ...g, ex: j, step: 4, a: [...g.a], sent: true });
+  });
+  navigate("combine");
+}
+function guestTheme(g) {
+  const a = detect(g.a[0]);
+  return a === "explore" ? detect(g.a[1]) : a;
+}
+function insight() {
+  const r = replies(),
+    self = focusKind();
+  let counts = Object.keys(signals)
+    .map((k) => ({ k, voices: r.filter((g) => guestTheme(g) === k) }))
+    .filter((a) => a.voices.length)
+    .sort((a, b) => b.voices.length - a.voices.length);
+  const best = counts[0],
+    k = best?.k || "explore",
+    voices = best?.voices || r.slice(0, 1);
+  const names = voices.map((g) => g.name).join(" und "),
+    many = voices.length > 1,
+    allExamples = voices.every(
+      (g) => g.ex >= 0 && g.a.every((v, j) => v === examples[g.ex].a[j]),
+    );
+  let theme = kinds[k][0],
+    desc = many
+      ? "Mehrere Antworten erinnern an dasselbe Thema."
+      : "Eine persönliche Beobachtung, die du mit deiner eigenen Erfahrung abgleichen kannst.",
+    idea = kinds[k][7],
+    trial = kinds[k][6],
+    button = kinds[k][4];
+  const simons =
+    answers()
+      .slice(0, 2)
+      .every((a, i) => a === sample[i]) && !s.correction;
+  if (k === "connect" && allExamples && simons) {
+    theme = "Wer fehlt noch am Tisch?";
+    desc =
+      "Du erzählst, wie du eine Prognose kritisch prüfst. " +
+      names +
+      (many ? " erinnern sich" : " erinnert sich") +
+      " daran, wie du die Person findest, die eine entscheidende Frage beantworten kann. Vielleicht gehört beides für dich zusammen.";
+    idea =
+      "Ich bringe Erfahrung aus der Praxis und einen kritischen Blick auf Daten zusammen. Denk an mich, wenn ihr eine Idee prüfen wollt und noch nicht wisst, wen ihr dafür fragen solltet.";
+    trial =
+      "Nimm die offene Frage aus deinem Prognoseprojekt mit in zwei getrennte Gespräche. Frage einen Statistiker und eine Person aus der Praxis, welche Annahme sie zuerst prüfen würden. Wo widersprechen sie sich?";
+    button =
+      "euer Team eine Idee auf den Prüfstand stellen will und noch eine andere Perspektive braucht.";
+  } else if (k === "explore") {
+    theme = "Was überrascht dich an diesem Satz?";
+    desc =
+      "Dafür habe ich noch keinen passenden Begriff. Was erkennst du selbst in den Worten von " +
+      names +
+      "?";
+    idea = "Ich möchte herausfinden, was sich daraus machen lässt. " + s.goal;
+  } else if (k === self) {
+    desc =
+      "Dein Beispiel und die Erinnerung" +
+      (many ? "en" : "") +
+      " von " +
+      names +
+      " berühren ein ähnliches Thema. Welche konkrete Situation möchtest du als Beispiel behalten?";
+    idea = kinds[k][3] + " Denk an mich, wenn " + button;
+  } else {
+    desc =
+      "Du hast deine eigene Geschichte erzählt. " +
+      names +
+      (many ? " setzen" : " setzt") +
+      " einen anderen Schwerpunkt. Würdest du diesen Teil von dir selbst so beschreiben?";
+    idea = "Denk an mich, wenn " + button;
+  }
+  return { theme, desc, idea, trial, voices, k, many };
+}
+function combine() {
+  if (!replies().length)
+    return (
+      '<div class="center panel stack">' +
+      message("Noch keine Rückmeldung", "users") +
+      '<h1 class="serif">Wessen Blick fehlt dir?</h1><p>Die erste fremde Perspektive reicht für einen Vergleich. Du kannst die Rückmeldung in der Gastansicht selbst durchspielen.</p>' +
+      next("Jemanden fragen", "navigate('others')") +
+      "</div>"
+    );
+  const m = insight(),
+    all = replies(),
+    n = all.length,
+    source = m.voices[0];
+  return (
+    '<section class="narrow result portrait"><div class="intro">' +
+    message(
+      "Dein Selbstbild und " +
+        n +
+        " " +
+        (n === 1 ? "Rückmeldung" : "Rückmeldungen"),
+      "users",
+    ) +
+    '<h1 class="serif">Was du vielleicht übersiehst.</h1><p>Entscheide selbst, welche Beobachtung du behalten möchtest.</p></div><div class="grid compare"><div class="box stack"><div class="label">' +
+    mark() +
+    ' Dein Bild von dir</div><p class="quote">' +
+    esc(s.version) +
+    "</p>" +
+    edit("Mein Bild ändern", "editView()") +
+    '</div><div class="box stack">' +
+    whoGift(source) +
+    '<p class="quote">„' +
+    esc(source.a[1]) +
+    "“</p>" +
+    btn(
+      "Ganze Antwort lesen",
+      "oneReply(" + s.gifts.indexOf(source) + ")",
+      "link",
+    ) +
+    '</div></div><div class="col" style="margin-top:19px"><div class="panel stack">' +
+    message(
+      "Ein möglicher Zusammenhang · " +
+        m.voices.length +
+        " von " +
+        n +
+        " " +
+        (n === 1 ? "Stimme" : "Stimmen"),
+      "sparkles",
+    ) +
+    '<h2 class="ask">' +
+    esc(m.theme) +
+    '</h2><p class="leadline">' +
+    esc(m.desc) +
+    '</p><div class="actions">' +
+    m.voices
+      .map((g) =>
+        btn(
+          head(g, 28) + esc(g.name),
+          "oneReply(" + s.gifts.indexOf(g) + ")",
+          "btn light smallbtn",
+        ),
+      )
+      .join("") +
+    '</div><details><summary>Wie entsteht diese Deutung?</summary><p class="small" style="margin-top:10px">Die Demo sucht pro Person nach einem Thema in der ersten Antwort. Nur wenn das nicht gelingt, nutzt sie die zweite. Tippe auf einen Namen, um die Quelle zu lesen. Ein einzelner Eindruck ist keine Bestätigung. Beispielantworten sind erfunden. Deine Korrektur hat Vorrang.</p></details></div>' +
+    '<div class="grid"><div class="primary stack"><h2>Wann man an dich denken darf</h2><p class="quote">' +
+    esc(s.final || m.idea) +
+    '</p><p class="small">' +
+    (s.final
+      ? "Als eigener Text gespeichert. Bleibt privat."
+      : "Ein Vorschlag für deinen Kreis. Noch nicht übernommen.") +
+    '</p><div class="actions">' +
+    btn(
+      s.final ? "Text ändern" : "Anpassen und übernehmen",
+      "adopt()",
+      "btn",
+      "pen-line",
+    ) +
+    (!s.final
+      ? btn("Eigener Text", "adopt(true)", "link")
+      : btn("Zurück zum Vorschlag", "s.final='';render()", "link")) +
+    '</div></div><div class="box stack"><h3>Ein Versuch für diese Woche</h3><p class="mini">' +
+    esc(m.trial) +
+    "</p>" +
+    btn("Meine Notiz herunterladen", "download()", "link", "file-text") +
+    "</div></div>" +
+    '<div class="panel stack"><h2>Was man dir zutraut</h2><p class="mini muted">Die dritte Frage an deine Gäste war, was du einmal ausprobieren solltest.</p>' +
+    all
+      .map(
+        (g) =>
+          '<div class="sep stack">' +
+          whoGift(g) +
+          '<p class="quote">„' +
+          esc(g.a[2]) +
+          "“</p>" +
+          edit(
+            "Als nächsten Schritt festhalten",
+            "newGoal(" + s.gifts.indexOf(g) + ")",
+            "plus",
+          ) +
+          "</div>",
+      )
+      .join("") +
+    (s.prior
+      ? '<div class="notice note"><b>Das probiere ich aus</b><p>' +
+        esc(s.prior) +
+        "</p></div>"
+      : "") +
+    '</div><div class="actions">' +
+    link("Zurück zum Fremdbild", "navigate('others')") +
+    btn("Mein privates Bild", "navigate('self')", "btn light") +
+    "</div></div></section>"
+  );
+}
+function oneReply(i) {
+  let g = s.gifts[i];
+  popup(
+    "Was " + esc(g.name) + " sieht",
+    whoGift(g) + reviewText(g) + btn("Zurück", "modal.close()", "btn light"),
+  );
+}
+function adopt(blank = false) {
+  popup(
+    "Deine Worte",
+    '<form class="stack" onsubmit="keepFinal(event)"><label>Bei welcher Gelegenheit soll man an dich denken?<textarea name="v" rows="6" required maxlength="1600">' +
+      esc(blank ? "" : s.final || insight().idea) +
+      '</textarea></label><p class="small">Du übernimmst nur diesen Satz. Das Gespräch und die Antworten deiner Gäste bleiben privat.</p>' +
+      primary("Für mich übernehmen") +
+      "</form>",
+  );
+}
+function keepFinal(e) {
+  e.preventDefault();
+  let v = e.target.elements.v.value.trim();
+  if (!v) return;
+  s.final = v;
+  modal.close();
+  render();
+  toast("In deiner privaten Notiz gespeichert.");
+}
+function newGoal(i) {
+  popup(
+    "Was willst du versuchen?",
+    '<form class="stack" onsubmit="event.preventDefault();s.prior=this.elements.t.value.trim();modal.close();render();toast(\'Schritt gespeichert.\')"><label>Dein nächster Schritt<textarea name="t" required maxlength="950">' +
+      esc(s.gifts[i].a[2]) +
+      "</textarea></label>" +
+      primary("Schritt speichern") +
+      "</form>",
+  );
+}
+function download() {
+  const txt = [
+    "Mesh · Meine persönliche Notiz",
+    s.name,
+    "",
+    "Was ich einbringe",
+    s.version,
+    "",
+    "Was ich selbst behalten möchte",
+    answers()[2],
+    "",
+    "Wofür man an mich denken darf",
+    s.final || s.goal,
+    "",
+    "Mein nächster Schritt",
+    s.prior || directions()[s.chosen][1],
+    ...(!s.prior
+      ? [
+          "",
+          "Entwurf für ein erstes Gespräch",
+          s.plan?.[s.chosen] || directions()[s.chosen][2],
+        ]
+      : []),
+    "",
+    "Persönlicher Entwurf aus einer lokalen Demo.",
+  ].join("\n");
+  let a = document.createElement("a"),
+    u = URL.createObjectURL(
+      new Blob([txt], { type: "text/plain;charset=utf-8" }),
+    );
+  a.href = u;
+  a.download = "Mesh-Meine-Notiz.txt";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(u), 4000);
+}
+render();
+</script>
+</body></html>
