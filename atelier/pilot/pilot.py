@@ -28,6 +28,7 @@ if not LOCAL and (not CONTACT or "PILOT_DB" not in os.environ):
     raise ValueError("Set PILOT_DB and PILOT_CONTACT")
 COOKIE = "mesh_trial" if LOCAL else "__Host-mesh_trial"
 WEEK = 604800
+RETENTION = 30 * 86400
 REASONS = [
     "Ich wollte wissen, was aus einer Frage wurde.",
     "Ich habe auf eine Antwort gewartet.",
@@ -71,6 +72,9 @@ def connection():
 def init():
     with connection() as db:
         db.executescript("""
+        CREATE TABLE IF NOT EXISTS pilot_end(
+          singleton INTEGER PRIMARY KEY CHECK(singleton=1),finished INTEGER NOT NULL,
+          due INTEGER NOT NULL CHECK(due>finished),purged INTEGER);
         CREATE TABLE IF NOT EXISTS member(
          id INTEGER PRIMARY KEY CHECK(id BETWEEN 1 AND 50),wave TEXT,invited INTEGER,
          token TEXT UNIQUE,session TEXT UNIQUE,until INTEGER,alias TEXT COLLATE NOCASE UNIQUE,
@@ -92,8 +96,50 @@ def init():
         """)
 
 
+def lifecycle(db):
+    return db.execute(
+        "SELECT finished,due,purged FROM pilot_end WHERE singleton=1"
+    ).fetchone()
+
+
+def finish(db):
+    db.execute("BEGIN IMMEDIATE")
+    t = now()
+    db.execute(
+        "INSERT OR IGNORE INTO pilot_end(singleton,finished,due) VALUES(1,?,?)",
+        (t, t + RETENTION),
+    )
+    return dict(lifecycle(db))
+
+
+def purge_due(db):
+    # No writes while the trial is open. Recheck under the write lock at expiry.
+    state = lifecycle(db)
+    if not state or state["purged"] is not None or now() < state["due"]:
+        return False
+    db.execute("PRAGMA secure_delete=ON")
+    db.execute("BEGIN IMMEDIATE")
+    state = lifecycle(db)
+    if not state or state["purged"] is not None or now() < state["due"]:
+        return False
+    # Foreign keys cascade to all participant-related rows.
+    db.execute("DELETE FROM member")
+    db.execute("UPDATE pilot_end SET purged=? WHERE singleton=1", (now(),))
+    return True
+
+
+def run_retention():
+    while True:
+        with connection() as db:
+            if purge_due(db):
+                print("Pilotdaten nach Ablauf der Frist gelöscht.", flush=True)
+        time.sleep(30)
+
+
 def issue(db, n, wave):
     db.execute("BEGIN IMMEDIATE")
+    if lifecycle(db):
+        raise ValueError("Der Pilot ist beendet.")
     count = db.execute("SELECT COALESCE(MAX(id),0) FROM member").fetchone()[0]
     if n < 1 or count + n > 50:
         raise ValueError("Maximal 50 Plätze einschließlich aller Wellen.")
@@ -257,6 +303,11 @@ def api():
     t = now()
     with connection() as db:
         db.execute("BEGIN IMMEDIATE" if act != "view" else "BEGIN")
+
+        if lifecycle(db) and act != "leave":
+            if act == "view":
+                return jsonify(uid=None, closed=True, local=LOCAL, contact=CONTACT)
+            abort(403, description="Der Pilot ist beendet.")
 
         def one(sql, *args):
             return db.execute(sql, args).fetchone()
@@ -567,6 +618,8 @@ def report(db):
         ),
         count("SELECT count(*) FROM intro"),
     )
+    state = lifecycle(db)
+    result["Pilotende"] = dict(state) if state else None
     result["Rückkehrgrund (freiwillig)"] = {
         r["reason"]: r["n"]
         for r in db.execute("SELECT reason,count(*) AS n FROM pulse GROUP BY reason")
@@ -579,6 +632,8 @@ if __name__ == "__main__":
     cli.add_argument(
         "command",
         choices=[
+            "finish",
+            "retention",
             "serve",
             "invite",
             "report",
@@ -591,10 +646,17 @@ if __name__ == "__main__":
     )
     cli.add_argument("number", type=int, nargs="?")
     cli.add_argument("--wave", choices=["A", "B", "C", "Test"], default="A")
+    cli.add_argument("--confirm-end", action="store_true")
     args = cli.parse_args()
     init()
+    if args.command == "retention":
+        run_retention()
     with connection() as db:
-        if args.command == "serve":
+        if args.command == "finish":
+            if not args.confirm_end:
+                cli.error("Zum tatsächlichen Abschluss --confirm-end angeben.")
+            print(json.dumps(finish(db)))
+        elif args.command == "serve":
             if not LOCAL:
                 cli.error("Nur lokaler Test. Für HTTPS den WSGI-Server verwenden.")
             app.run(host="127.0.0.1", port=43890, debug=False)
@@ -604,6 +666,9 @@ if __name__ == "__main__":
             for place, url in issue(db, args.number or 0, args.wave):
                 print(place, url)
         elif args.command == "replace":
+            db.execute("BEGIN IMMEDIATE")
+            if lifecycle(db):
+                cli.error("Der Pilot ist beendet.")
             token = secrets.token_urlsafe(32)
             if not db.execute(
                 "UPDATE member SET token=?,invited=?,session=NULL WHERE id=? AND disabled=0",

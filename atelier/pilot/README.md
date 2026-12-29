@@ -65,7 +65,7 @@ Für die zweite Welle 12 und B, für die dritte 30 und C mit jeweils eigenem Dat
 |remove 12|Beispiel für das endgültige Löschen der gemeldeten Frage 12 mit Antworten und Vorstellungen. Vorher mit der meldenden Person klären.|
 |replace 7|Einmaligen Ersatzlink ausschließlich für den verifizierten bisherigen Nutzer von Platz 7 erzeugen.|
 
-Das SQLite-Volume app_data enthält Texte und Kontaktwege im Klartext. Es ist nur für die Betreiber vorgesehen. Keine Datenbank an Auswertungsdienste übertragen. Gelöschte Inhalte können in Sicherungen fortbestehen. Nach dem Test den vereinbarten Löschprozess für Datenbank, Sicherungen und Einladungslisten dokumentieren und ausführen. Ein Stoppen der Container löscht keine Volumes. Keine automatische Löschfrist, keine Push-Nachrichten, kein Mehrgeräte-Login. Eine ausgeblendete Meldung verschwindet nur aus der Ansicht der meldenden Person. Bei akuten Fällen die betroffene Person schützen und unmittelbar moderieren.
+Das SQLite-Volume app_data enthält Texte und Kontaktwege im Klartext. Es ist nur für die Betreiber vorgesehen. Keine Datenbank an Auswertungsdienste übertragen. Gelöschte Inhalte können in Sicherungen fortbestehen. Nach dem Test den vereinbarten Löschprozess für Datenbank, Sicherungen und Einladungslisten dokumentieren und ausführen. Ein Stoppen der Container löscht keine Volumes. Die automatische Löschfrist für die aktive Datenbank beträgt 30 Tage ab ausdrücklichem Pilotabschluss. Siehe SHARED-HOST.md. Keine Push-Nachrichten und kein Mehrgeräte-Login. Eine ausgeblendete Meldung verschwindet nur aus der Ansicht der meldenden Person. Bei akuten Fällen die betroffene Person schützen und unmittelbar moderieren.
 
 ## Reproduzieren
 

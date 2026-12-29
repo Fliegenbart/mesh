@@ -2,6 +2,7 @@
 name: mesh-pilot
 services:
   app:
+    image: mesh-pilot-app
     build:
       context: ..
       dockerfile: pilot/Dockerfile
@@ -48,6 +49,29 @@ services:
       timeout: 6s
       retries: 3
       start_period: 12s
+  retention:
+    image: mesh-pilot-app
+    command: ["python", "pilot.py", "retention"]
+    depends_on: [app]
+    environment:
+      PILOT_DB: /data/pilot.sqlite
+      PILOT_CONTACT: ${PILOT_CONTACT:?Kontakt fehlt}
+      PILOT_ORIGIN: https://${PILOT_DOMAIN:?Domain fehlt}
+    volumes:
+      - app_data:/data
+    network_mode: none
+    read_only: true
+    restart: unless-stopped
+    mem_limit: 96m
+    cpus: 0.1
+    pids_limit: 12
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    logging:
+      driver: local
+      options:
+        max-size: "1m"
+        max-file: "2"
 networks:
   default:
     driver: bridge

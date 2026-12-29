@@ -79,6 +79,14 @@ function head() {
       : '<span class="end tag">' + ico("lock") + " Geschlossener Kreis</span>");
 }
 function access() {
+  if (data.closed) {
+    return show(
+      '<div class="narrow"><h1>Der Pilot ist beendet.</h1><p>Danke fürs Mitmachen. Die Pilotdaten werden 30 Tage nach Abschluss aus der aktiven Datenbank gelöscht.</p>' +
+        contact() +
+        "</div>",
+      "Pilot beendet",
+    );
+  }
   const local = data.local
     ? '<p class="hint">Lokaler Probelauf · Nur auf diesem Mac</p>'
     : "";
@@ -111,7 +119,7 @@ function contact() {
 }
 function privacy() {
   return (
-    "<p>Für den Test speichern wir auf dem Server dein Kürzel, deine Beiträge, wem du folgst, Vorstellungen, Markierungen, deine freiwillige Angabe zum Rückkehrgrund und die Kalendertage, an denen du den Stream öffnest. Die Auswertung zählt Beteiligung und Rückkehr. Die Betreiber haben technisch Zugriff auf die Daten. Es gibt keine öffentliche Suche und keinen automatischen Versand.</p><p>Deine erste Notiz bleibt auf diesem Gerät. Die Anmeldung gilt in diesem Browser bis zu 28 Tage. Unter „Ich“ kannst du deine Beiträge und deinen Zugang löschen. Bereits gelesene oder kopierte Inhalte können bei anderen bleiben.</p>" +
+    "<p>Für den Test speichern wir auf dem Server dein Kürzel, deine Beiträge, wem du folgst, Vorstellungen, Markierungen, deine freiwillige Angabe zum Rückkehrgrund und die Kalendertage, an denen du den Stream öffnest. Die Auswertung zählt Beteiligung und Rückkehr. Die Betreiber haben technisch Zugriff auf die Daten. Es gibt keine öffentliche Suche und keinen automatischen Versand.</p><p>Deine erste Notiz bleibt auf diesem Gerät. Die Anmeldung gilt in diesem Browser bis zu 28 Tage. Unter „Ich“ kannst du deine Beiträge und deinen Zugang während des Piloten löschen. 30 Tage nach Abschluss löschen wir die personenbezogenen Pilotdaten aus der aktiven Datenbank. Bereits gelesene oder kopierte Inhalte können bei anderen bleiben.</p>" +
     '<p><a href="/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzhinweise und Widerruf</a></p>' +
     contact()
   );

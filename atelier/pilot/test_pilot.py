@@ -42,6 +42,51 @@ class Trial(unittest.TestCase):
             i, "join", token=self.links[i], alias="Person" + str(i), accepted=True
         )
 
+    def test_retention(self):
+        for i in range(3):
+            self.join(i)
+        self.call(0, "ask", body="Frage", topic="offen")
+        self.call(1, "reply", id=1, body="Meine Antwort")
+        self.call(1, "visit")
+        self.call(1, "introduce", id=1, other=3)
+        self.call(2, "flag", id=1)
+        self.clock += 86400
+        self.call(1, "pulse", reason=pilot.REASONS[0])
+        self.clock += 40 * 86400
+        with pilot.connection() as db:
+            self.assertFalse(pilot.purge_due(db))
+            state = pilot.finish(db)
+            self.assertEqual(state["due"], self.clock + 30 * 86400)
+        self.assertTrue(self.call(0, "view")["closed"])
+        self.call(3, "join", 403, alias="zu spät", token=self.links[3], accepted=True)
+        self.clock += 30 * 86400 - 1
+        with pilot.connection() as db:
+            self.assertEqual(state, pilot.finish(db))
+            self.assertFalse(pilot.purge_due(db))
+            self.assertEqual(
+                50, db.execute("SELECT COUNT(*) FROM member").fetchone()[0]
+            )
+        self.clock += 1
+        with pilot.connection() as db:
+            self.assertTrue(pilot.purge_due(db))
+        with pilot.connection() as db:
+            self.assertFalse(pilot.purge_due(db))
+            self.assertEqual(pilot.lifecycle(db)["purged"], self.clock)
+            for table in [
+                "member",
+                "pulse",
+                "post",
+                "reply",
+                "visit",
+                "flag",
+                "intro",
+                "follow",
+            ]:
+                self.assertEqual(
+                    0, db.execute("SELECT count(*) FROM " + table).fetchone()[0]
+                )
+            self.assertRaises(ValueError, pilot.issue, db, 1, "A")
+
     def test_trial(self):
         with pilot.connection() as db:
             with self.assertRaises(ValueError):
