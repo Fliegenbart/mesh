@@ -121,6 +121,20 @@ class Trial(unittest.TestCase):
         self.clock += 21 * 86400
         self.assertIsNone(self.call(0, "view")["uid"])
 
+    def test_public_operator_information(self):
+        for path, phrase in [
+            ("/", 'href="/datenschutz"'),
+            ("/impressum", "HRB 191989"),
+            ("/datenschutz", "Kalendertage"),
+        ]:
+            with self.people[0].get(path, base_url=pilot.ORIGIN) as response:
+                self.assertEqual(response.status_code, 200)
+                page = response.get_data(as_text=True)
+                self.assertIn(phrase, page)
+                self.assertIn("mail@davidwegener.de", page)
+                self.assertNotIn("Steuernummer", page)
+                self.assertNotIn("Set-Cookie", response.headers)
+
     def test_origin(self):
         self.assertEqual(
             self.people[0]

@@ -138,6 +138,13 @@ def index():
     return send_from_directory(HERE, "index.html")
 
 
+@app.get("/impressum")
+@app.get("/datenschutz")
+def legal():
+    name = "impressum.html" if request.path == "/impressum" else "datenschutz.html"
+    return send_from_directory(HERE, name)
+
+
 @app.get("/<name>")
 def asset(name):
     if name in {"pilot.js", "pilot.css", "themes.js"}:

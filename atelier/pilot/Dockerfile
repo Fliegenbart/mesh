@@ -4,6 +4,6 @@ WORKDIR /app/pilot
 COPY pilot/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt && mkdir -p /data && chown 10001:10001 /data
 COPY static/icons.js static/common.js static/language.js static/style.css static/stream.css static/mark.svg static/faden.webp static/klein.webp /app/static/
-COPY pilot/pilot.py pilot/pilot.js pilot/pilot.css pilot/themes.js pilot/index.html ./
+COPY pilot/pilot.py pilot/pilot.js pilot/pilot.css pilot/themes.js pilot/index.html pilot/impressum.html pilot/datenschutz.html ./
 USER 10001:10001
 CMD ["sh","-ec","python pilot.py init && exec gunicorn --bind 0.0.0.0:8000 --workers 2 --threads 4 --timeout 30 --graceful-timeout 7 --umask 077 pilot:app"]
