@@ -1,0 +1,28 @@
+# Mesh auf einem bestehenden Docker-Host
+
+Das eigenständige Compose-Projekt in compose.shared.yaml startet nur die Anwendung. Auf einem Server mit Webserver keine zweite Instanz über compose.yaml starten. Deren eigener Webserver würde dieselben öffentlichen Ports beanspruchen.
+
+## Konfiguration
+
+Die separate Datei pilot.env gehört außerhalb des Build-Kontexts, mit Zugriff nur für den Betreiber. Der laufende Dienst braucht PILOT_DOMAIN, PILOT_CONTACT, PILOT_DB (im Compose-Manifest vorgegeben), PILOT_SUBNET, PILOT_BRIDGE_IP und PILOT_PROXY_PORT. Als PILOT_BRIDGE_IP ausschließlich die geprüfte interne Docker-Adresse verwenden. Vorher mit den lokalen Routingtabellen, belegten Docker-Netzen, aktiven Diensten und Ports abgleichen. PILOT_SUBNET muss ein freies privates Netz sein. Das Hostsystem darf die Bindung nicht öffentlich weiterleiten. Nur die für den Build benötigten Dateien übertragen.
+
+Im Verzeichnis /srv/mesh-pilot auf dem Pilotserver gelten folgende Befehle.
+
+```sh
+mesh_compose() {
+  docker compose --env-file /srv/mesh-pilot/pilot.env -f /srv/mesh-pilot/current/pilot/compose.shared.yaml "$@"
+}
+mesh_compose config -q
+mesh_compose ps
+mesh_compose exec -T app python pilot.py report
+```
+
+Alle CLI-Kommandos aus README.md auf diesem Host mit mesh_compose ausführen. Für Änderungen an pilot.env gezielt den Dienst app mit mesh_compose up -d --no-build --wait app neu erstellen. Das Volume bleibt bestehen. Für einen Stopp nur mesh_compose stop app benutzen. Niemals das Datenvolume als Teil eines Releases löschen.
+
+## Freischaltung
+
+1. A-Eintrag der Subdomain auf beiden autoritativen Nameservern und über einen öffentlichen Resolver abgleichen. Eventuelle abweichende IPv6-Ziele klären. Keine Änderung der Hauptdomain.
+2. Erreichbarkeit des HTTP-01-Webroots über die Subdomain mit einer temporären, nicht vertraulichen Prüfdatei verifizieren. Nur ein separates Zertifikat für den neuen Hostnamen per Webroot-Verfahren anfordern. Keine vorhandenen Zertifikate ersetzen.
+3. Der gerenderte Serverblock liegt außerhalb des aktiven Proxys unter /srv/mesh-pilot mit Endung .conf.pending. Zertifikat und Vorgaben des gemeinsamen Webservers kontrollieren. Nur den neuen Serverblock als neue Datei im bestehenden Include-Verzeichnis installieren. Vor dem Reload die vollständige Konfiguration im laufenden Proxy prüfen. Bei Fehler nur die neu hinzugefügte Datei zurücknehmen. Kein Neustart fremder Dienste.
+4. Über externes HTTPS Zertifikatskette, Startseite, anonyme Ansicht, abgewiesenen Zugriff ohne Einladung und anschließend die bestehenden Websites erneut prüfen. Erneuerung des neuen Zertifikats samt Reload-Hook kontrollieren. Für den Rückbau erst nur die Mesh-Include-Datei aus dem aktiven Verzeichnis nehmen, Gesamtprüfung und Reload ausführen, anschließend nur den Mesh-Dienst stoppen.
+5. Vor den ersten Einladungen die Betriebsinformationen, Löschfrist, Kontakt, Moderationsweg und Sicherung festlegen. Geräteprobe mit eigener Testdatenbank durchführen. Die echte Datenbank bis zum Start frei von Testplätzen halten.
