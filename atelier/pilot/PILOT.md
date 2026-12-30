@@ -1,10 +1,12 @@
 # Mesh · Die ersten 50
 
+**Aktuell bleibt es bei acht Plätzen insgesamt.** Die späteren Wellen sind eine Versuchsidee. Der erste Platz zählt mit. Einzelne persönliche Einladungen gehören nur an die vorgesehenen Empfänger.
+
 ## Woran wir merken, dass der Kreis lebt
 
 Eine Person stellt eine Frage, bei der sie sich anderswo unwohl fühlen würde. Jemand hilft. Tage später schaut der Helfer wieder nach und erfährt, was sein Hinweis verändert hat. Im besten Fall begegnen sich dabei zwei Menschen, die sich vorher nie getroffen hätten.
 
-Dafür läuft der Versuch 14 Tage. Alle sehen denselben geschlossenen Kreis. Keine erfundenen Geschichten, kein Zeitsprung, kein täglicher Aufruf zum Posten. Der Pilot umfasst Frage, Antwort, Folgen, Rückblick, freiwillige Vorstellung und eine private Sammlung hilfreicher Antworten. Demoaufträge und automatisierte Profilvorschläge bleiben draußen. Die gewählten Themen beeinflussen die Reihenfolge lokal. Mitlesen ist erlaubt.
+Dafür läuft der Versuch 14 Tage. Alle sehen denselben geschlossenen Kreis. Keine erfundenen Geschichten, kein Zeitsprung, kein täglicher Aufruf zum Posten. Der Pilot umfasst Frage, Antwort, Folgen, Rückblick, freiwillige Vorstellung und eine private Sammlung hilfreicher Antworten. Der Kreis kann außerdem persönliche Nachrichten und Fremdbilder austauschen, freiwillig ein Profil freigeben, gemeinsam Pläne machen oder selbst bezahlte Projekte anbieten. Die gewählten Themen beeinflussen die Reihenfolge lokal. Mitlesen ist erlaubt.
 
 ## Die ersten drei Abende
 
@@ -55,6 +57,8 @@ Vorab gesetzte Entscheidungshilfen für diesen Versuch, keine Branchenwerte. Anz
 |Bekommt der Helfer etwas zurück?|Beantwortete Fragen, auf die später ein Rückblick folgte, und Zahl der Antwortenden, die einen späteren Rückblick als gelesen markiert haben|Mindestens fünf verschiedene Helfende bestätigen einen Rückblick|
 |Kommen Menschen zurück?|Stream am Beitrittstag und genau am ersten bzw. siebten Kalendertag danach geöffnet, geteilt durch alle Beigetretenen mit vollständig abgelaufenem Beobachtungsfenster, Zeitzone Berlin|Am siebten Tag mindestens ein Viertel. Bei 50 auswertbaren Menschen wären das 13|
 |Ist etwas Unerwartetes passiert?|Vorstellungen mit zwei Zusagen, anschließend freiwillig erfragte Begegnungen|Drei konkrete Geschichten über einen neuen Kontakt, einen Versuch oder eine Zusammenarbeit|
+
+Bei acht Plätzen den Bericht „Erster Kreis“ lesen. Die drei bereits vor dem zweiten Beitritt angelegten Fragen hatten beim Schreiben noch keine möglichen Antwortenden. Die Zusatzkennzahl beginnt für jede Frage frühestens ab dem zweiten Beitritt. Sie umfasst ausschließlich Fragen und ergänzt die ursprüngliche Uhr ab Veröffentlichung. Die Gesamtzähler zählen auch Beiträge am langen Tisch und Projektangebote. Beide Auswertungen beziehen sich auf die aktuell vorhandenen Datensätze.
 
 Die freiwillige Frage zum Rückkehrgrund erscheint nach einem früheren Besuchstag. Sie erfasst je Platz höchstens eine Antwort. Nur Rückkehrende können antworten. Ein Öffnen kann auch durch eine Erinnerung oder einen wieder aktivierten Tab entstehen. „Gelesen“ ist eine ausdrückliche Bestätigung und belegt keine Wirkung. Die Auswertung zählt den noch vorhandenen Datenbestand. Löschungen ändern die Zahlen. Eine kleine, handverlesene Gruppe belegt weder Marktnachfrage noch tägliche Nutzung auf Dauer.
 

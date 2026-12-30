@@ -401,7 +401,7 @@ def act(db, u, t, action, d, one, number, field):
         rate("circle_message", "sender", 45, 300)
         rate("circle_message", "sender", 250)
         if "room" in d:
-            require("other" not in d)
+            require("other" not in d and "proposal" not in d)
             rid = number("room")
             room = trio(db, rid)
             require(
@@ -420,6 +420,13 @@ def act(db, u, t, action, d, one, number, field):
         else:
             other = number("other")
             allowed(other)
+            if "proposal" in d:
+                require(
+                    d["proposal"] in ("together", "paid", "role")
+                    and enabled(db, other)["available"] == d["proposal"],
+                    "Die Person hat ihre Auswahl geändert. Bitte öffne ihr Profil erneut.",
+                    409,
+                )
             if enabled(db, other)["available"] == "quiet":
                 require(
                     one(

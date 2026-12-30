@@ -1,14 +1,16 @@
 # Mesh · Geschlossener Pilot
 
-[Einladung, Versuchsplan und Auswertung](PILOT.md)
+[Erster Kreis und Umstellung](ERSTER-KREIS.md) · [Einladung, Versuchsplan und Auswertung](PILOT.md)
 
 Der Pilot ist ein separater Laufmodus mit denselben Gestaltungsbausteinen und Formulierungshilfen wie die lokale App. Er benutzt eine eigene Datenbank. Die Demo auf Port 43870 kann weiterlaufen. Die Unterordner pilot und static müssen nebeneinander liegen. Die bisherige App, Demoerzählungen, Kontakte und Profile werden nicht importiert.
 
 ## Generalprobe am Mac
 
-Im Verzeichnis atelier/pilot mit Python 3.9 oder neuer und Flask 3.1 ausführen. In einer frischen Umgebung zuerst eine virtuelle Umgebung einrichten und Flask installieren.
+Im Verzeichnis atelier/pilot mit Python 3.9 oder neuer, Flask 3.1 und einer aktuellen Node-Version ausführen. Für den Build muss auch der Ordner erlebnis aus dem Repository vorliegen.
 
 ```sh
+npm ci --ignore-scripts
+npm run build
 python3 -m venv .venv
 .venv/bin/python -m pip install 'Flask>=3.1,<4'
 .venv/bin/python local_trial.py --open
@@ -20,17 +22,17 @@ Der lokale Dienst bindet nur an 127.0.0.1 auf Port 43890. Je Start gibt es drei 
 
 Für [Mesh](https://mesh.labpulse.de/) gelten die [Betriebshinweise zum gemeinsamen Host](SHARED-HOST.md). Der Testkreis läuft hinter dem vorhandenen Webserver. Für diesen Host ausschließlich compose.shared.yaml verwenden. Die spätere Anleitung für einen eigenen, bislang unbelegten Server ist eine Alternative.
 
-[Impressum](https://mesh.labpulse.de/impressum) und [Datenschutz](https://mesh.labpulse.de/datenschutz) sind vor und nach dem Beitritt erreichbar. Die veröffentlichten Angaben stehen in impressum.html und datenschutz.html. Der kurze Kontakttext der Oberfläche kommt aus PILOT_CONTACT. Eine Änderung der Umgebungsvariable allein aktualisiert die beiden HTML-Seiten nicht.
+[Impressum](https://mesh.labpulse.de/impressum) und [Datenschutz](https://mesh.labpulse.de/datenschutz) sind vor und nach dem Beitritt erreichbar. Die veröffentlichten Angaben stehen in impressum.html und datenschutz.html. Die Kontaktangaben im neuen Einstieg, in den Einstellungen und auf den beiden HTML-Seiten sind auf den Betreiber dieses Kreises abgestimmt. PILOT_CONTACT bleibt für den Dienst erforderlich. Änderungen an der Konfiguration aktualisieren die Texte nicht automatisch.
 
 ## Checkliste vor der ersten echten Einladung
 
 1. Einen freigegebenen Server mit persistentem Speicher, eigener Subdomain, DNS und freien Ports 80 und 443 bereitstellen. Die beigelegte Compose-Datei nimmt einen eigenen Host an. Auf einem Server mit vorhandenem Proxy zuerst dessen Routing prüfen. Keine bestehende Website überschreiben.
-2. Verantwortung, Kontakt für Moderation und Löschung, Testanfang und spätesten Löschtermin einschließlich Backups festlegen. Vor dem Start Datenschutzhinweise, Einwilligung, Datenstandort, Zugriff auf Server und Sicherungen prüfen. Den Kontakt und die Frist direkt in PILOT_CONTACT hinterlegen. Die Anzeige ist auch vor Anmeldung sichtbar. Eine rechtliche Prüfung steht aus.
+2. Verantwortung, Kontakt für Moderation und Löschung, Testanfang und spätesten Löschtermin einschließlich Backups festlegen. Vor dem Start Datenschutzhinweise, Einwilligung, Datenstandort, Zugriff auf Server und Sicherungen prüfen. Kontakt, Frist und Oberfläche einschließlich PILOT_CONTACT abgleichen. Die Anzeige ist auch vor Anmeldung sichtbar. Eine rechtliche Prüfung steht aus.
 3. Das System mit einer separaten Testinstanz und zwei fremden Geräten über Mobilfunk prüfen. Einladung nur einmal einlösbar, privater Beitrag in drittem Zugang unsichtbar, zwei Zusagen, Rückblick, Melden, Sperren und Löschen ausprobieren. Leere Datenbank für den Feldversuch nutzen. Zugangskontrolle, Anfragelimits vor der App, Wartung und Wiederherstellung vor dem externen Start testen. Das Paket ist keine Freigabe für öffentlichen Dauerbetrieb.
 
 ## Alternative auf einem eigenen Testserver
 
-Das Paket mit atelier/pilot und atelier/static entpacken. Im Ordner atelier/pilot eine private .env mit zwei Zeilen anlegen. Die Beispielwerte vollständig ersetzen.
+Das vorbereitete Laufzeitpaket einschließlich pilot/dist und static entpacken. Aus einer Arbeitskopie zuvor in atelier/pilot den Web-Build erstellen. Im Ordner atelier/pilot eine private .env mit zwei Zeilen anlegen. Die Beispielwerte vollständig ersetzen.
 
 ```text
 PILOT_DOMAIN=kreis.example.invalid
@@ -46,7 +48,7 @@ docker compose exec -T app python pilot.py report
 
 Caddy leitet HTTPS an die intern laufende App. Nur der Proxy hat Host-Ports. Nach dem Deployment das Zertifikat und den Zugriff von einem anderen Gerät prüfen. Kein Versanddienst. Keine externen Analysewerkzeuge.
 
-Nach der Freigabe jede Welle separat erzeugen. Das Beispiel speichert nur die erste Welle in einer zugriffsbeschränkten Datei außerhalb des Projekts. Jede Zeile enthält eine Platznummer und genau einen persönlichen Link. Nummer und Empfänger außerhalb von Mesh getrennt dokumentieren. Keine Linkliste versenden, hochladen oder in ein Repository legen.
+**Für den bestehenden Kreis keine neuen Links erzeugen.** Nur auf einer frischen Instanz nach Freigabe jede Welle separat erzeugen. Das Beispiel speichert nur die erste Welle in einer zugriffsbeschränkten Datei außerhalb des Projekts. Jede Zeile enthält eine Platznummer und genau einen persönlichen Link. Nummer und Empfänger außerhalb von Mesh getrennt dokumentieren. Keine Linkliste versenden, hochladen oder in ein Repository legen.
 
 ```sh
 umask 077
@@ -69,21 +71,6 @@ Das SQLite-Volume app_data enthält Texte und Kontaktwege im Klartext. Es ist nu
 
 ## Reproduzieren
 
-```sh
-python3 test_pilot.py
-```
-
-Verwendet temporäre Datenbanken mit 50 Testzugängen und simulierter Zeit. Für den Browsertest eine separate Datenbank mit Dateiname pilot-test.sqlite angeben. Server und Test in verschiedenen Terminals mit demselben absoluten PILOT_DB ausführen. Der Test braucht Playwright mit Chromium und WebKit, verbraucht pro Lauf drei Testplätze und schreibt Testbilder nach PILOT_OUT oder /tmp. Vorher die Generalprobe auf Port 43890 beenden.
-
-```sh
-export PILOT_DB=/tmp/mesh-pilot-test.sqlite
-python3 pilot.py serve
-# Im zweiten Terminal
-export PILOT_DB=/tmp/mesh-pilot-test.sqlite
-node check.cjs chromium
-node check.cjs webkit
-```
-
-Lokal geprüft wurden die API mit simulierten Beitritten, drei getrennte Browserkontexte je Browser-Engine, der Bau und Start des Gunicorn-Containers ohne veröffentlichte Ports und die Caddy-Konfigurationsprüfung. Die separate Bereitstellung unter mesh.labpulse.de wurde extern mit Chromium und WebKit über HTTPS geprüft. Ein Feldversuch mit echten Teilnehmenden steht aus.
+Die vollständige Anleitung steht in [Erster Kreis](ERSTER-KREIS.md). Für Browsertests keine PILOT-Umgebungsvariablen setzen. Der Test legt selbst eine isolierte Datenbank an, startet einen lokalen Server und prüft acht synthetische Plätze in getrennten Browserprofilen.
 
 Technische Referenzen sind die [Flask-Hinweise zum Betrieb mit Gunicorn](https://flask.palletsprojects.com/en/stable/deploying/gunicorn/), die [Flask-Sicherheitshinweise](https://flask.palletsprojects.com/en/stable/web-security/) und die [Caddy-Dokumentation zu HTTPS](https://caddyserver.com/docs/automatic-https).

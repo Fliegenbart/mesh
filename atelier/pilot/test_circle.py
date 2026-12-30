@@ -188,6 +188,69 @@ class Circle(unittest.TestCase):
         self.call(1, "message", other=2, body="von mir")
         self.call(2, "message", other=1, body="danke")
 
+    def test_stale_tab_and_quiet_introductions(self):
+        self.call(1, "ask", 409, body="Falscher Browser", topic="offen", actor=2)
+        self.call(1, "leave", 409, actor=True)
+        self.call(1, "ask", body="Noch offen", topic="offen", actor=1)
+        self.assertEqual(len(self.get(1)["posts"]), 1)
+        self.call(1, "profile", available="paid", bio="", confirm=True)
+        self.call(2, "message", other=1, body="Vorhaben", proposal="paid")
+        self.call(1, "profile", available="think", bio="", confirm=True)
+        self.call(2, "message", 409, other=1, body="Zu spät", proposal="paid")
+        self.call(1, "profile", available="quiet", bio="", confirm=True)
+        self.call(2, "introduce", 409, id=1, other=3)
+        self.call(2, "reply", id=1, body="Antwort ist weiterhin möglich")
+        self.call(1, "profile", available="together", bio="", confirm=True)
+        self.call(3, "profile", available="quiet", bio="", confirm=True)
+        self.call(2, "introduce", 409, id=1, other=3)
+        self.assertEqual(len(self.get(2)["pairs"]), 0)
+        self.assertEqual(self.get(1)["sessionUntil"], self.t + 4 * pilot.WEEK)
+
+    def test_circle_report(self):
+        self.call(1, "ask", topic="offen", body="PRIVATE-FRAGE")
+        self.call(
+            1,
+            "ask",
+            topic="offen",
+            body="Tischantwort",
+            kind="table",
+            prompt="Einstieg",
+        )
+        self.call(
+            2, "ask", topic="bauen", body="Gesuch", kind="project", budget="150 Euro"
+        )
+        with pilot.connection() as db:
+            db.execute("UPDATE post SET ts=ts-259200 WHERE id=1")
+            db.execute("UPDATE member SET joined=joined-259200 WHERE id=1")
+            result = pilot.report(db)
+            self.assertEqual(result["Erster Kreis"]["Fragen mit Antwort"]["Basis"], 1)
+            self.assertEqual(
+                result["Erster Kreis"][
+                    "Antwort in 24 h ab frühester Gelegenheit zu zweit"
+                ]["Basis"],
+                0,
+            )
+        self.call(2, "reply", id=1, body="Meine Antwort")
+        self.call(1, "helpful", id=1, reply=1)
+        self.t += 86401
+        self.call(1, "result", id=1, body="Eine Folge")
+        with pilot.connection() as db:
+            result = pilot.report(db)
+            self.assertEqual(
+                result["Erster Kreis"][
+                    "Antwort in 24 h ab frühester Gelegenheit zu zweit"
+                ],
+                {"Anzahl": 1, "Basis": 1},
+            )
+            self.assertEqual(
+                result["Erster Kreis"]["Beantwortete Fragen mit späterem Rückblick"][
+                    "Anzahl"
+                ],
+                1,
+            )
+            self.assertEqual(result["Erster Kreis"]["Beiträge am langen Tisch"], 1)
+            self.assertNotIn("PRIVATE-FRAGE", json.dumps(result))
+
     def test_leave_and_purge(self):
         for n in (1, 4):
             self.call(

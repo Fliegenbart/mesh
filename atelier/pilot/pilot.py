@@ -308,7 +308,7 @@ def response(db, uid):
     extra = circle.state(db, uid, members, posts, pairs)
     t = now()
     meta = db.execute(
-        """SELECT joined,(SELECT max(d) FROM visit WHERE person=member.id AND d<?) AS previous
+        """SELECT joined,until,(SELECT max(d) FROM visit WHERE person=member.id AND d<?) AS previous
                        FROM member WHERE id=?""",
         (day(t), uid),
     ).fetchone()
@@ -317,6 +317,7 @@ def response(db, uid):
         server=t,
         today=day(t),
         joined=meta["joined"],
+        sessionUntil=meta["until"],
         previous=meta["previous"],
         pulse=(
             REASONS
@@ -435,6 +436,12 @@ def api():
             require(act == "view", "Bitte öffne deinen persönlichen Zugang.", 401)
             return jsonify(uid=None, local=LOCAL, contact=CONTACT)
         u = me["id"]
+        if "actor" in d:
+            require(
+                type(d["actor"]) is int and d["actor"] == u,
+                "Die Anmeldung hat sich geändert. Lade die Seite bitte neu.",
+                409,
+            )
         if act == "view":
             return jsonify(response(db, u))
         if act in circle.ACTIONS:
@@ -628,10 +635,11 @@ def api():
                     )
                     require(
                         not one(
-                            "SELECT 1 FROM circle_person WHERE person=? AND available='quiet'",
+                            "SELECT 1 FROM circle_person WHERE person IN (?,?) AND available='quiet'",
                             other,
+                            p["person"],
                         ),
-                        "Die Person möchte gerade keine Vorstellungen.",
+                        "Eine der Personen möchte gerade keine Vorstellungen.",
                         409,
                     )
                     require(
@@ -660,11 +668,12 @@ def api():
                         "Hier gibt es schon einen Vorschlag für diese Person.",
                         409,
                     )
-                    db.execute(
+                    iid = db.execute(
                         "INSERT INTO intro(post,via,candidate,ts) VALUES(?,?,?,?)",
                         (pid, u, other, t),
-                    )
+                    ).lastrowid
                     follow()
+                    return jsonify(ok=True, id=iid)
                 else:
                     abort(400)
         return jsonify(ok=True)
@@ -755,6 +764,59 @@ def report(db):
     result["Bezahlte Projekte"] = count(
         "SELECT count(*) FROM circle_meta WHERE kind='project'"
     )
+    # Keep the original all-post counts above for comparison. For a small wave,
+    # questions written while alone get a second clock that starts once another
+    # participant could actually read them. No names or message text in reports.
+    second = db.execute(
+        "SELECT joined FROM member WHERE joined IS NOT NULL AND disabled=0 ORDER BY joined,id LIMIT 1 OFFSET 1"
+    ).fetchone()
+    stats = db.execute(
+        """
+        WITH questions AS (
+          SELECT p.id, max(p.ts,?) AS available, p.updated
+          FROM post p JOIN member owner ON owner.id=p.person
+          LEFT JOIN circle_meta detail ON detail.post=p.id
+          WHERE owner.disabled=0 AND coalesce(detail.kind,'question')='question'
+        ), visible AS (
+          SELECT q.*,min(r.ts) AS first_reply,max(r.helpful) AS helped
+          FROM questions q LEFT JOIN reply r ON r.post=q.id
+           AND EXISTS(SELECT 1 FROM member m WHERE m.id=r.person AND m.disabled=0)
+          GROUP BY q.id
+        )
+        SELECT count(*) AS total,
+            count(first_reply) AS answered,
+            count(*) FILTER(WHERE available<=?) AS mature,
+            count(*) FILTER(WHERE available<=? AND first_reply<=available+86400) AS timely,
+            count(*) FILTER(WHERE helped=1) AS helpful,
+            count(*) FILTER(WHERE first_reply<updated) AS followups
+        FROM visible
+    """,
+        (second[0] if second else None, t - 86400, t - 86400),
+    ).fetchone()
+    result["Erster Kreis"] = {
+        "Noch gültige Einladungen": (
+            count(
+                "SELECT count(*) FROM member WHERE joined IS NULL AND token IS NOT NULL AND invited>? AND disabled=0",
+                t - WEEK,
+            )
+            if not lifecycle(db)
+            else 0
+        ),
+        "Fragen mit Antwort": ratio(stats["answered"], stats["total"]),
+        "Antwort in 24 h ab frühester Gelegenheit zu zweit": ratio(
+            stats["timely"], stats["mature"]
+        ),
+        "Fragen mit hilfreicher Antwort": ratio(stats["helpful"], stats["total"]),
+        "Beantwortete Fragen mit späterem Rückblick": ratio(
+            stats["followups"], stats["answered"]
+        ),
+        "Beiträge am langen Tisch": count(
+            "SELECT count(*) FROM circle_meta WHERE kind='table'"
+        ),
+        "Gemeinsame Vorhaben": count(
+            "SELECT count(*) FROM circle_meta WHERE kind='opportunity'"
+        ),
+    }
     state = lifecycle(db)
     result["Pilotende"] = dict(state) if state else None
     result["Rückkehrgrund (freiwillig)"] = {

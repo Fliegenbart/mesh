@@ -1,5 +1,9 @@
 # Mesh
 
+## Geschlossener Kreis
+
+[Mesh auf mesh.labpulse.de](https://mesh.labpulse.de/) · [Pilot, lokale Prüfung und Betrieb](atelier/pilot/ERSTER-KREIS.md) · [Klickbare Beispielwoche](erlebnis/README.md)
+
 ## Lokale App mit echten Gastantworten
 
 [Anleitung und geprüfter Stand](atelier/README.md) · Auf dem Mac die Datei `atelier/Mesh starten.command` öffnen. Die übrigen Versionen bleiben separat erhalten.

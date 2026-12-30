@@ -17,3 +17,13 @@
 !pilot/requirements.txt
 !pilot/impressum.html
 !pilot/datenschutz.html
+!pilot/circle.py
+!pilot/dist/
+!pilot/dist/mesh.js
+!pilot/dist/mesh.css
+!pilot/dist/archivo-latin-standard-normal.woff2
+!pilot/dist/serif.woff2
+!pilot/dist/coast.webp
+!pilot/dist/days.webp
+!pilot/dist/mark.svg
+!pilot/dist/licenses.txt
