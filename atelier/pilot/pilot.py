@@ -5,7 +5,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 from datetime import datetime
 from zoneinfo import ZoneInfo
-from flask import Flask, request, jsonify, send_from_directory, abort
+from flask import Flask, request, jsonify, send_from_directory, abort, Response
+import circle
 
 HERE = Path(__file__).resolve().parent
 ORIGIN = os.getenv("PILOT_ORIGIN", "http://127.0.0.1:43890")
@@ -94,6 +95,7 @@ def init():
         CREATE TABLE IF NOT EXISTS flag(post INTEGER REFERENCES post ON DELETE CASCADE,person INTEGER REFERENCES member ON DELETE CASCADE,
          ts INTEGER,PRIMARY KEY(post,person));
         """)
+        circle.schema(db)
 
 
 def lifecycle(db):
@@ -161,7 +163,8 @@ def headers(res):
             "Cache-Control": "no-store",
             "Referrer-Policy": "no-referrer",
             "X-Content-Type-Options": "nosniff",
-            "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'none'",
+            "Content-Security-Policy": "default-src 'self'; img-src 'self' blob: data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'none'",
+            "Cross-Origin-Resource-Policy": "same-origin",
             "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
         }
     )
@@ -189,6 +192,39 @@ def index():
 def legal():
     name = "impressum.html" if request.path == "/impressum" else "datenschutz.html"
     return send_from_directory(HERE, name)
+
+
+@app.get("/kreis/<name>")
+def bundle(name):
+    if name not in {
+        "mesh.js",
+        "mesh.css",
+        "coast.webp",
+        "days.webp",
+        "serif.woff2",
+        "archivo-latin-standard-normal.woff2",
+        "licenses.txt",
+        "mark.svg",
+    }:
+        abort(404)
+    return send_from_directory(HERE / "dist", name)
+
+
+@app.get("/bild/<int:pid>/<key>")
+def photo(pid, key):
+    with connection() as db:
+        db.execute("BEGIN")
+        if lifecycle(db):
+            abort(404)
+        pic = db.execute(
+            """SELECT p.portrait FROM circle_person p JOIN member m ON p.person=m.id
+            WHERE p.person=? AND p.image_key=? AND m.disabled=0 AND p.portrait IS NOT NULL AND
+            EXISTS(SELECT 1 FROM member WHERE session=? AND until>? AND disabled=0)""",
+            (pid, key, digest(request.cookies.get(COOKIE, "")), now()),
+        ).fetchone()
+        if not pic:
+            abort(404)
+        return Response(pic["portrait"], mimetype="image/png")
 
 
 @app.get("/<name>")
@@ -226,13 +262,18 @@ def response(db, uid):
     )
     replies = rows(
         """SELECT r.* FROM reply r JOIN post p ON p.id=r.post JOIN member m ON m.id=r.person
-    WHERE (p.person=? OR r.person=?) AND m.disabled=0 ORDER BY r.id DESC""",
+    JOIN member owner ON owner.id=p.person
+    WHERE (p.person=? OR r.person=?) AND m.disabled=0 AND owner.disabled=0
+    AND NOT EXISTS(SELECT 1 FROM flag WHERE person=? AND post=p.id)
+    ORDER BY r.id DESC""",
+        uid,
         uid,
         uid,
     )
     pairs = []
     for r in db.execute(
-        """SELECT i.*,p.topic,p.person FROM intro i JOIN post p ON p.id=i.post
+        """SELECT i.*,p.topic,p.person,cc.ts AS met FROM intro i JOIN post p ON p.id=i.post
+        LEFT JOIN circle_consent cc ON cc.pair=i.id
         JOIN member ma ON ma.id=p.person JOIN member mb ON mb.id=i.candidate JOIN member mv ON mv.id=i.via
         WHERE ma.disabled=0 AND mb.disabled=0 AND mv.disabled=0 AND ? IN (i.candidate,p.person,i.via)""",
         (uid,),
@@ -246,14 +287,37 @@ def response(db, uid):
             else "open" if both else "waiting" if middle or r[side] else "ask"
         )
         item = dict(
-            id=r["id"], topic=r["topic"], status=status, via=r["via"], middle=middle
+            id=r["id"],
+            topic=r["topic"],
+            status=status,
+            via=r["via"],
+            middle=middle,
+            ts=r["ts"],
+            met=r["met"] if both else None,
         )
         if middle or side == "a":
             item["post"] = r["post"]
+        if middle or both:
+            item.update(author=r["person"], candidate=r["candidate"])
         if both and not middle:
-            item["contact"] = r["b" if side == "a" else "a"]
+            item["peer"] = r["candidate"] if side == "a" else r["person"]
+            contact = r["b" if side == "a" else "a"]
+            if contact != circle.IN_APP:
+                item["contact"] = contact
         pairs.append(item)
+    extra = circle.state(db, uid, members, posts, pairs)
+    t = now()
+    meta = db.execute(
+        """SELECT joined,(SELECT max(d) FROM visit WHERE person=member.id AND d<?) AS previous
+                       FROM member WHERE id=?""",
+        (day(t), uid),
+    ).fetchone()
     return dict(
+        **extra,
+        server=t,
+        today=day(t),
+        joined=meta["joined"],
+        previous=meta["previous"],
         pulse=(
             REASONS
             if db.execute(
@@ -290,6 +354,10 @@ def api():
             isinstance(s, str)
             and 0 < len(s.strip()) <= size
             and not any(0xD800 <= ord(c) <= 0xDFFF for c in s),
+            "Bitte prüfe deine Eingabe.",
+        )
+        require(
+            "\x00" not in s and not any(ord(c) < 32 and c not in "\r\n\t" for c in s),
             "Bitte prüfe deine Eingabe.",
         )
         return s.strip()
@@ -350,6 +418,8 @@ def api():
                 "UPDATE member SET token=NULL,session=?,until=?,alias=?,joined=coalesce(joined,?) WHERE id=?",
                 (digest(session), t + 4 * WEEK, alias, t, slot["id"]),
             )
+            if d.get("circle") is True:
+                circle.enable(db, slot["id"], t)
             res = jsonify(ok=True)
             res.set_cookie(
                 COOKIE,
@@ -367,7 +437,9 @@ def api():
         u = me["id"]
         if act == "view":
             return jsonify(response(db, u))
-        if act == "visit":
+        if act in circle.ACTIONS:
+            circle.act(db, u, t, act, d, one, number, field)
+        elif act == "visit":
             db.execute("INSERT OR IGNORE INTO visit VALUES(?,?)", (u, day(t)))
         elif act == "pulse":
             reason = field("reason", 90)
@@ -377,6 +449,7 @@ def api():
             )
             db.execute("INSERT OR IGNORE INTO pulse VALUES(?,?)", (u, reason))
         elif act == "leave":
+            circle.clear(db, u)
             db.execute("DELETE FROM post WHERE person=?", (u,))
             for table, column in [
                 ("reply", "person"),
@@ -421,16 +494,20 @@ def api():
                     "offen",
                 }
             )
-            db.execute(
+            pid = db.execute(
                 "INSERT INTO post(person,body,topic,ts) VALUES(?,?,?,?)",
                 (u, field("body", 700), topic, t),
-            )
+            ).lastrowid
+            circle.post_meta(db, pid, d, field, u)
+            return jsonify(ok=True, id=pid)
         elif act in {"yes", "no"}:
-            pair = one(
-                "SELECT i.*,p.person FROM intro i JOIN post p ON i.post=p.id WHERE i.id=? AND i.stopped=0",
-                number("id"),
+            pair = circle.trio(db, number("id"))
+            require(
+                pair
+                and not pair["stopped"]
+                and u in (pair["person"], pair["candidate"]),
+                code=403,
             )
-            require(pair and u in (pair["person"], pair["candidate"]), code=403)
             require(
                 not (pair["a"] and pair["b"]),
                 "Diese Vorstellung ist bereits abgeschlossen.",
@@ -443,10 +520,23 @@ def api():
             else:
                 col = "a" if u == pair["person"] else "b"
                 require(not pair[col], "Du hast bereits zugesagt.", 409)
+                require(
+                    all(
+                        circle.can_reach(db, u, v)
+                        for v in (pair["person"], pair["candidate"], pair["via"])
+                        if v != u
+                    ),
+                    "Die Vorstellung ist nicht mehr verfügbar.",
+                    403,
+                )
+                contact = (
+                    circle.IN_APP if d.get("inApp") is True else field("contact", 160)
+                )
                 db.execute(
                     "UPDATE intro SET " + col + "=? WHERE id=?",
-                    (field("contact", 160), pair["id"]),
+                    (contact, pair["id"]),
                 )
+                circle.intro_opened(db, pair["id"], t)
         else:
             pid = number("id")
             p = one(
@@ -484,6 +574,18 @@ def api():
                 require(not mine, code=403)
                 if act == "reply":
                     require(
+                        circle.can_reach(db, u, p["person"]),
+                        "Hier ist keine Antwort möglich.",
+                        403,
+                    )
+                    require(
+                        not one(
+                            "SELECT 1 FROM circle_meta WHERE post=? AND done=1", pid
+                        ),
+                        "Diese Frage ist schon abgeschlossen.",
+                        409,
+                    )
+                    require(
                         one(
                             "SELECT count(*) FROM reply WHERE person=? AND post=? AND ts>?",
                             u,
@@ -510,6 +612,28 @@ def api():
                     )
                 elif act == "introduce":
                     other = number("other")
+                    require(
+                        not one(
+                            "SELECT 1 FROM circle_meta WHERE post=? AND done=1", pid
+                        ),
+                        "Diese Frage ist schon abgeschlossen.",
+                        409,
+                    )
+                    require(
+                        circle.can_reach(db, u, p["person"])
+                        and circle.can_reach(db, u, other)
+                        and circle.can_reach(db, p["person"], other),
+                        "Diese Vorstellung ist gerade nicht möglich.",
+                        403,
+                    )
+                    require(
+                        not one(
+                            "SELECT 1 FROM circle_person WHERE person=? AND available='quiet'",
+                            other,
+                        ),
+                        "Die Person möchte gerade keine Vorstellungen.",
+                        409,
+                    )
                     require(
                         other not in (u, p["person"])
                         and one(
@@ -617,6 +741,19 @@ def report(db):
             "SELECT count(*) FROM intro WHERE a IS NOT NULL AND b IS NOT NULL AND stopped=0"
         ),
         count("SELECT count(*) FROM intro"),
+    )
+    result["Fremdbilder mit Antwort"] = ratio(
+        count("SELECT count(*) FROM circle_mirror WHERE answer!=''"),
+        count("SELECT count(*) FROM circle_mirror"),
+    )
+    result["Vorstellungen mit Nachricht zu dritt"] = count(
+        "SELECT count(distinct room) FROM circle_message WHERE room IS NOT NULL"
+    )
+    result["Profile mit freigegebenem Satz"] = count(
+        "SELECT count(*) FROM circle_person WHERE bio!=''"
+    )
+    result["Bezahlte Projekte"] = count(
+        "SELECT count(*) FROM circle_meta WHERE kind='project'"
     )
     state = lifecycle(db)
     result["Pilotende"] = dict(state) if state else None
