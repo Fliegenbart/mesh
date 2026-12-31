@@ -370,6 +370,7 @@ export function Write({
   submit,
   button = "Senden",
   mini = false,
+  shortcut = true,
   disabled = false,
   cache,
   children,
@@ -407,7 +408,7 @@ export function Write({
           value={txt}
           aria-label={label || placeholder}
           placeholder={placeholder}
-          readOnly={busy}
+          readOnly={busy || disabled}
           onChange={(e) => {
             setTxt(e.target.value);
             if (cache) drafts.current[cache] = e.target.value;
@@ -416,6 +417,7 @@ export function Write({
             if (
               e.key === "Enter" &&
               !e.shiftKey &&
+              shortcut &&
               (mini || e.metaKey || e.ctrlKey) &&
               !e.nativeEvent.isComposing
             )
@@ -453,8 +455,10 @@ export function ConsentText({ upgrade = false }) {
       </p>
       <p>
         Antworten, Gespräche und Rückmeldungen sehen nur die Beteiligten. Der
-        Betreiber hat technisch Zugriff. Das Gespräch zum Sortieren deiner
-        Gedanken bleibt im Browser.
+        Betreiber hat technisch Zugriff. Du kannst im Browser für dich
+        nachdenken oder auf Wunsch Qwen auf unserem Hetzner-Server fragen. Teams
+        sehen nur, was du für eine einzelne Aufgabe ausdrücklich mit ihnen
+        teilst.
       </p>
       <details>
         <summary>Teilnahme, Auswertung und Löschen</summary>

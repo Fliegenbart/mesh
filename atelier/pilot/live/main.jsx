@@ -35,6 +35,8 @@ import {
   Filter,
   Tune,
 } from "./stream";
+import { TeamApp } from "./team";
+import { Tasks, TaskPage, ShowCard, WorkRoom } from "./work";
 import { Talk } from "./talk";
 import {
   Orbit,
@@ -70,6 +72,10 @@ const titles = {
   gruppe: "Zu dritt",
   aussen: "Außenansicht",
   reden: "Mit Mesh sprechen",
+  teams: "Fragen von Teams",
+  aufgabe: "Ein Blick ins Team",
+  antwort: "Deine Antwort",
+  kontakt: "Austausch mit dem Team",
   rueckblick: "Dein Rückblick",
 };
 function route() {
@@ -89,6 +95,10 @@ function Nav() {
   const current =
     {
       reden: "gespraeche",
+      teams: "chancen",
+      aufgabe: "chancen",
+      antwort: "chancen",
+      kontakt: "chancen",
       aussen: "profil",
       gruppe: "gespraeche",
       frage: "heute",
@@ -205,7 +215,13 @@ export function Notices({ full = false }) {
               className="event"
               onClick={() => activate(e)}
             >
-              <Avatar id={e.id} size={full ? 48 : "var(--face)"} />
+              {e.id ? (
+                <Avatar id={e.id} size={full ? 48 : "var(--face)"} />
+              ) : (
+                <span className="tile">
+                  <I n="briefcase-business" />
+                </span>
+              )}
               <span className="grow">
                 <strong>{e.title}</strong>
                 <small>{e.sub}</small>
@@ -413,6 +429,10 @@ function Circle() {
       gruppe: Chat,
       aussen: Preview,
       reden: Talk,
+      teams: Tasks,
+      aufgabe: TaskPage,
+      antwort: ShowCard,
+      kontakt: WorkRoom,
       rueckblick: Book,
     }[page] || Stream;
   return (
@@ -601,6 +621,7 @@ function App() {
           "kreis-thema-" + s.uid,
           "kreis-thema-" + s.uid + "-skip",
           "mesh.lesen." + s.uid,
+          "kreis-beruf-" + s.uid,
         ])
           setLocal(k, null);
         invitation = "";
@@ -722,6 +743,15 @@ function App() {
   useEffect(() => {
     refresh();
     const onNav = () => {
+      if (location.hash.startsWith("#beitritt/")) {
+        const value = location.hash.match(
+          /^#beitritt\/([a-zA-Z0-9_-]{43})$/,
+        )?.[1];
+        history.replaceState(null, "", "/");
+        if (value && !lastUser.current) invitation = value;
+        else if (lastUser.current)
+          say("Du bist bereits angemeldet. Der Link wurde nicht eingelöst.");
+      }
       push([]);
       fail("");
       navTo(route());
@@ -743,7 +773,7 @@ function App() {
         !document.hidden &&
         lastUser.current &&
         Date.now() - timeOfSync.current >=
-          (/^#(gespraeche|gruppe)\//.test(location.hash) ? 3100 : 10500)
+          (/^#(gespraeche|gruppe|kontakt)\//.test(location.hash) ? 3100 : 10500)
       )
         refresh();
     }, 4000);
@@ -795,6 +825,7 @@ function App() {
     }
   }, [page, id, s, sheet]);
   const api = {
+    request,
     s,
     page,
     id,
@@ -832,8 +863,18 @@ function App() {
   };
   return (
     <Context.Provider value={api}>
-      {s?.uid ? <Circle key={s.uid} /> : <Entry invite={invitation} />}
+      {s?.uid ? (
+        <Circle key={s.uid} />
+      ) : (
+        <Entry key={invitation || "entry"} invite={invitation} />
+      )}
     </Context.Provider>
   );
 }
-createRoot(document.getElementById("root")).render(<App />);
+createRoot(document.getElementById("root")).render(
+  location.pathname === "/team" ? (
+    <TeamApp request={request} Sheet={Sheet} />
+  ) : (
+    <App />
+  ),
+);

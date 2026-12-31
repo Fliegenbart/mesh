@@ -14,6 +14,7 @@ import {
   topics,
   name,
 } from "./base";
+import { AiTalk } from "./ai";
 import { angles, prompt, closest, reflection } from "./thought";
 const start = "Was beschäftigt dich gerade wirklich?";
 const examples = [
@@ -41,6 +42,14 @@ function MeshSays({ children }) {
   );
 }
 export function Talk() {
+  const { s, thought } = useMesh();
+  return thought?.local || (!s.qwen && !thought?.ai) ? (
+    <LocalTalk />
+  ) : (
+    <AiTalk />
+  );
+}
+function LocalTalk() {
   const {
     s,
     thought,
@@ -73,6 +82,7 @@ export function Talk() {
     );
   function add(answer, preset) {
     think({
+      local: true,
       turns: [...turns, { question, answer }],
       kind: preset || (n ? kind : closest(answer)),
     });
@@ -102,7 +112,9 @@ export function Talk() {
       <div className="trail">
         <IB n="arrow-left" label="Zum Stream" onClick={() => home()} />
         <Hint>Nur in diesem Fenster</Hint>
-        {n > 0 && <IB n="rotate-ccw" label="Neu anfangen" onClick={clear} />}
+        {(n > 0 || s.qwen) && (
+          <IB n="rotate-ccw" label="Neu anfangen" onClick={clear} />
+        )}
       </div>
       <div className="talkbody">
         {!n && (
@@ -112,6 +124,11 @@ export function Talk() {
               Fragen dazu. Du entscheidest, ob du später etwas davon erzählen
               möchtest.
             </MeshSays>
+            {s.qwen && (
+              <B variant="plain" icon="arrow-left" onClick={() => think(null)}>
+                Zurück zur KI-Auswahl
+              </B>
+            )}
             <div className="samples">
               {examples.map(([k, txt]) => (
                 <button key={k} onClick={() => add(txt, k)}>
@@ -313,9 +330,9 @@ export function Talk() {
             kannst jederzeit die Richtung ändern.
           </p>
           <p>
-            Dieses Gespräch wird nicht an Mesh oder einen KI-Dienst geschickt.
-            Beim Neuladen oder Schließen des Fensters gehen die Antworten
-            verloren.
+            In diesem Modus werden keine weiteren Texte an einen Server
+            geschickt. Beim Neuladen oder Schließen des Fensters gehen die
+            Antworten verloren.
           </p>
         </details>
       </div>

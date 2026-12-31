@@ -163,6 +163,7 @@ function Evidence() {
     </>
   );
 }
+import { Kept } from "./work";
 export function Profile() {
   const { s, go, open, notes, note } = useMesh();
   const m = who(s, s.uid);
@@ -192,6 +193,7 @@ export function Profile() {
           <Evidence />
         </div>
       </article>
+      <Kept />
       {!!notes.length && (
         <section className="box padded cream">
           <h2>Nur in diesem Fenster</h2>

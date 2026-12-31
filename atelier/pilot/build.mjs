@@ -36,9 +36,16 @@ const licenses = [
   )
   .join("\n");
 write(out + "licenses.txt", licenses);
-const css = (text(src + "style.css") + "\n" + text("live/style.css")).replace(
-  /url\(assets\/([\w.\-]+)\)/g,
-  (_, name) => (files.includes(name) ? "url(" + name + ")" : "none"),
+mkdirSync("build", { recursive: true });
+copyFileSync("../../werkstatt/dialog.py", "build/dialog_core.py");
+const css = (
+  text(src + "style.css") +
+  "\n" +
+  text("live/style.css") +
+  "\n" +
+  text("live/jobs.css")
+).replace(/url\(assets\/([\w.\-]+)\)/g, (_, name) =>
+  files.includes(name) ? "url(" + name + ")" : "none",
 );
 const { buildSync, transformSync } = require("esbuild");
 write(

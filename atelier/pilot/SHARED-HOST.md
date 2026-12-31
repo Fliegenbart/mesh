@@ -1,6 +1,6 @@
 # Mesh auf einem bestehenden Docker-Host
 
-Das eigenständige Compose-Projekt in compose.shared.yaml startet nur die Anwendung. Auf einem Server mit Webserver keine zweite Instanz über compose.yaml starten. Deren eigener Webserver würde dieselben öffentlichen Ports beanspruchen.
+Das Compose-Projekt in compose.shared.yaml startet die App und den Löschdienst. Die neue Fassung setzt das externe Volume mesh-qwen-socket voraus. Das [separate Modell und die Teamfunktion](TEAMS.md) haben einen eigenen Startweg. Auf einem Server mit Webserver keine zweite Instanz über compose.yaml starten. Deren eigener Webserver würde dieselben öffentlichen Ports beanspruchen.
 
 ## Konfiguration
 

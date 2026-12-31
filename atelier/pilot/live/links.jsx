@@ -192,6 +192,7 @@ export function PairRow({ pair: p }) {
     />
   );
 }
+import { WorkDoor } from "./work";
 export function Connections() {
   const { s, go, open, topic, home } = useMesh();
   const own = who(s, s.uid),
@@ -224,6 +225,7 @@ export function Connections() {
       <section className="box padded atlas">
         <Orbit large />
       </section>
+      <WorkDoor />
       {meet.length > 0 && (
         <section className="box padded">
           <h2>Deine Vorstellungen</h2>

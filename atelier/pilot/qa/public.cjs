@@ -31,7 +31,9 @@ async function smoke(engine) {
           !(
             url.pathname === "/api" &&
             req.method() === "POST" &&
-            req.postData() === '{"action":"view"}'
+            ['{"action":"view"}', '{"action":"teamView"}'].includes(
+              req.postData(),
+            )
           ))
       ) {
         errors.push("unexpected request");
@@ -93,10 +95,34 @@ async function smoke(engine) {
     assert.equal((await page.context().cookies()).length, 0);
     assert.equal(await page.locator(".shell").count(), 0);
     assert.equal(visits.length, 2);
+    const team = await page.goto(origin + "/team");
+    assert.equal(team.status(), 200);
+    await page.getByText("Mit einem Team starten", { exact: true }).waitFor();
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    if (chrome && process.env.MESH_EVIDENCE)
+      await page.screenshot({
+        path: path.join(process.env.MESH_EVIDENCE, "Live-Unternehmen.png"),
+        fullPage: true,
+        caret: "initial",
+      });
+    await page.goto(origin + "/team#zugang/" + "0".repeat(43));
+    await page.getByText("Dein Teamzugang", { exact: true }).waitFor();
+    assert.equal(page.url(), origin + "/team");
+    assert(
+      await page
+        .getByRole("button", { name: "Teamzugang aktivieren" })
+        .isDisabled(),
+    );
+    assert.equal((await page.context().cookies()).length, 0);
+    assert.equal(visits.length, 3);
     assert.deepEqual(errors, []);
     console.log(
       engine.name(),
-      "OK · HTTPS, anonymous landing, fonts, legal pages, invite UI, 2 read-only views, no cookies",
+      "OK · HTTPS, anonymous landing, fonts, legal pages, member and team invite UI, 3 read-only views, no cookies",
     );
   } finally {
     await browser.close();

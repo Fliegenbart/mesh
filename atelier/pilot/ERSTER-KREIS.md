@@ -12,7 +12,7 @@ Die acht Plätze der ersten Runde schließen den ersten Zugang ein. Es werden ke
 
 ## Was lokal bleibt
 
-Das Gespräch mit Mesh verwendet vorbereitete Fragen und Textähnlichkeit im Browser. Es gibt keinen externen Modellaufruf. Die erste Formulierung ist eine Hypothese. Sie lässt sich bearbeiten, verwerfen oder privat bis zum Neuladen behalten. Gespräch, Notizen und ungesendete Entwürfe bleiben im Arbeitsspeicher der Seite. Das Teilen beginnt mit einem getrennten Entwurf. Die Bildauswahl berechnet einen quadratischen 72-Pixel-Ausschnitt im Browser. Erst die bestätigte Farbpalette und Bildpunkte gehen an den Server. Anhänge, Sprachnachrichten und Zeitsprünge der Beispielwoche werden im Pilot nicht simuliert.
+Im Modus „Ohne KI“ wählt ein Textvergleich im Browser die Fragen aus. Der freiwillige [KI-Modus](TEAMS.md) sendet den Text für eine einzelne Aktion an das eigene Modell auf Hetzner. Das Gespräch und gemerkte Sätze bleiben im Arbeitsspeicher der Seite, bis das Fenster neu geladen wird. Nur ausdrücklich gespeicherte Teamrückmeldungen bleiben im privaten Profil über den Besuch hinaus bestehen. Das Teilen beginnt mit einem getrennten Entwurf. Die Bildauswahl berechnet einen quadratischen 72-Pixel-Ausschnitt im Browser. Erst die bestätigte Farbpalette und Bildpunkte gehen an den Server. Anhänge, Sprachnachrichten und Zeitsprünge der Beispielwoche werden im Pilot nicht simuliert.
 
 ## Lokale Prüfung
 

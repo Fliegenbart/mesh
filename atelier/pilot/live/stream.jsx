@@ -140,6 +140,14 @@ function Start() {
   if (next) {
     const firstWord = short(first(s, next.id), 11);
     const items = {
+      work: [
+        <>
+          Ein Team hat
+          <br />
+          dir geantwortet.
+        </>,
+        "Antwort ansehen",
+      ],
       open: [
         <>
           Beide haben
@@ -342,6 +350,7 @@ function score(p, s, topic) {
     return [3, "Ihr seid im Gespräch"];
   return [2, ""];
 }
+import { WorkToday } from "./work";
 export function Stream() {
   const { s, tab, setTab, topic, filter, setFilter, open, go, home, refresh } =
     useMesh();
@@ -393,6 +402,7 @@ export function Stream() {
   return (
     <>
       <Start />
+      {tab === "Für dich" && <WorkToday />}
       <div className="tabs" aria-label="Ansicht">
         {["Für dich", "Im Kreis", "Was daraus wurde"].map((k) => (
           <button key={k} aria-pressed={tab === k} onClick={() => setTab(k)}>

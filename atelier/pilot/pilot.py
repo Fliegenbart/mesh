@@ -7,6 +7,8 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from flask import Flask, request, jsonify, send_from_directory, abort, Response
 import circle
+import teamwork
+import conversation
 
 HERE = Path(__file__).resolve().parent
 ORIGIN = os.getenv("PILOT_ORIGIN", "http://127.0.0.1:43890")
@@ -28,6 +30,7 @@ CONTACT = os.getenv("PILOT_CONTACT", "")
 if not LOCAL and (not CONTACT or "PILOT_DB" not in os.environ):
     raise ValueError("Set PILOT_DB and PILOT_CONTACT")
 COOKIE = "mesh_trial" if LOCAL else "__Host-mesh_trial"
+TEAM_COOKIE = "mesh_team" if LOCAL else "__Host-mesh_team"
 WEEK = 604800
 RETENTION = 30 * 86400
 REASONS = [
@@ -96,6 +99,8 @@ def init():
          ts INTEGER,PRIMARY KEY(post,person));
         """)
         circle.schema(db)
+        teamwork.schema(db)
+        conversation.schema(db)
 
 
 def lifecycle(db):
@@ -125,6 +130,7 @@ def purge_due(db):
     if not state or state["purged"] is not None or now() < state["due"]:
         return False
     # Foreign keys cascade to all participant-related rows.
+    db.execute("DELETE FROM work_team")
     db.execute("DELETE FROM member")
     db.execute("UPDATE pilot_end SET purged=? WHERE singleton=1", (now(),))
     return True
@@ -133,6 +139,8 @@ def purge_due(db):
 def run_retention():
     while True:
         with connection() as db:
+            teamwork.expire(db, now())
+            db.commit()
             if purge_due(db):
                 print("Pilotdaten nach Ablauf der Frist gelöscht.", flush=True)
         time.sleep(30)
@@ -177,11 +185,13 @@ def headers(res):
 @app.errorhandler(404)
 @app.errorhandler(409)
 @app.errorhandler(413)
+@app.errorhandler(503)
 @app.errorhandler(429)
 def error(e):
     return jsonify(error=e.description), e.code
 
 
+@app.get("/team")
 @app.get("/")
 def index():
     return send_from_directory(HERE, "index.html")
@@ -314,6 +324,8 @@ def response(db, uid):
     ).fetchone()
     return dict(
         **extra,
+        work=teamwork.member_view(db, uid, t),
+        qwen=bool(conversation.SOCKET),
         server=t,
         today=day(t),
         joined=meta["joined"],
@@ -371,12 +383,17 @@ def api():
     act = field("action", 30)
     t = now()
     with connection() as db:
-        db.execute("BEGIN IMMEDIATE" if act != "view" else "BEGIN")
+        db.execute("BEGIN IMMEDIATE" if act not in ("view", "teamView") else "BEGIN")
 
-        if lifecycle(db) and act != "leave":
+        if lifecycle(db) and act not in ("leave", "teamLeave"):
+            if act == "teamView":
+                return jsonify(team=None, closed=True)
             if act == "view":
                 return jsonify(uid=None, closed=True, local=LOCAL, contact=CONTACT)
             abort(403, description="Der Pilot ist beendet.")
+
+        if act in teamwork.TEAM:
+            return teamwork.manage(db, act, d, t, TEAM_COOKIE, LOCAL)
 
         def one(sql, *args):
             return db.execute(sql, args).fetchone()
@@ -444,6 +461,10 @@ def api():
             )
         if act == "view":
             return jsonify(response(db, u))
+        if act == "meshAI":
+            return conversation.respond(db, me, t, d)
+        if act in teamwork.MEMBER:
+            return teamwork.member_act(db, u, t, act, d)
         if act in circle.ACTIONS:
             circle.act(db, u, t, act, d, one, number, field)
         elif act == "visit":
@@ -457,6 +478,8 @@ def api():
             db.execute("INSERT OR IGNORE INTO pulse VALUES(?,?)", (u, reason))
         elif act == "leave":
             circle.clear(db, u)
+            teamwork.leave(db, u)
+            db.execute("DELETE FROM work_model_use WHERE person=?", (u,))
             db.execute("DELETE FROM post WHERE person=?", (u,))
             for table, column in [
                 ("reply", "person"),
@@ -817,6 +840,16 @@ def report(db):
             "SELECT count(*) FROM circle_meta WHERE kind='opportunity'"
         ),
     }
+    result["Teams"] = {
+        "Zugänge aktiv": count(
+            "SELECT count(*) FROM work_team WHERE joined IS NOT NULL"
+        ),
+        "Offene Aufgaben": count("SELECT count(*) FROM work_task"),
+        "Freigaben aktiv": count("SELECT count(*) FROM work_grant WHERE until>?", t),
+        "Beidseitige Gespräche": count(
+            "SELECT count(*) FROM work_grant WHERE until>? AND alias IS NOT NULL", t
+        ),
+    }
     state = lifecycle(db)
     result["Pilotende"] = dict(state) if state else None
     result["Rückkehrgrund (freiwillig)"] = {
@@ -835,6 +868,8 @@ if __name__ == "__main__":
             "retention",
             "serve",
             "invite",
+            "team-invite",
+            "team-replace",
             "report",
             "replace",
             "block",
@@ -861,6 +896,13 @@ if __name__ == "__main__":
             app.run(host="127.0.0.1", port=43890, debug=False)
         elif args.command == "report":
             print(json.dumps(report(db), ensure_ascii=False, indent=2))
+        elif args.command in ("team-invite", "team-replace"):
+            if args.command == "team-replace" and not args.number:
+                cli.error("Teamnummer fehlt.")
+            if args.command == "team-invite" and args.number is not None:
+                cli.error("Ein Teamzugang pro Aufruf.")
+            key, url = teamwork.invite(db, ORIGIN, now(), args.number)
+            print(key, url)
         elif args.command == "invite":
             for place, url in issue(db, args.number or 0, args.wave):
                 print(place, url)
@@ -876,6 +918,7 @@ if __name__ == "__main__":
                 cli.error("Unbekannter Platz")
             print(args.number, ORIGIN + "/#beitritt/" + token)
         elif args.command == "block":
+            teamwork.leave(db, args.number)
             db.execute(
                 "UPDATE member SET disabled=1,token=NULL,session=NULL WHERE id=?",
                 (args.number,),

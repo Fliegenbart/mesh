@@ -46,8 +46,10 @@ def rows(db):
 with tempfile.TemporaryDirectory(prefix="mesh-release-") as root:
     path = pathlib.Path(root)
     prior = path / "prior_release.py"
+    # Cover both generations, including the deployed circle with an active session.
+    version = "d28a70ada616" if "--circle" in sys.argv else "96cd13b"
     prior.write_bytes(
-        subprocess.check_output(["git", "show", "96cd13b:atelier/pilot/pilot.py"])
+        subprocess.check_output(["git", "show", version + ":atelier/pilot/pilot.py"])
     )
     spec = importlib.util.spec_from_file_location("prior_release", prior)
     old = importlib.util.module_from_spec(spec)
@@ -81,12 +83,27 @@ with tempfile.TemporaryDirectory(prefix="mesh-release-") as root:
         test = pilot.app.test_client()
         api(test, "join", accepted=True, circle=True, alias=f"Test {i}", token=link)
         assert api(test)["uid"] == i
+        denied = pilot.app.test_client().post(
+            "/api",
+            base_url=pilot.ORIGIN,
+            headers={"Origin": pilot.ORIGIN},
+            json={
+                "action": "join",
+                "accepted": True,
+                "alias": "Zweites Mal",
+                "token": link,
+            },
+        )
+        assert denied.status_code == 403
     api(test, "reply", id=2, body="Antwort im Test")
     api(test, "message", other=1, body="Privat")
     assert api(first)["replies"] == api(current)["replies"]
     assert len(api(first)["members"]) == 8
     assert len(api(current)["messages"]) == 1
-    assert "messages" not in api(first)
+    if version == "96cd13b":
+        assert "messages" not in api(first)
+    else:
+        assert len(api(first)["messages"]) == 1
     old.init()
     api(first, "ask", topic="offen", body="Rückwechsel")
     assert len(api(current)["posts"]) == 4

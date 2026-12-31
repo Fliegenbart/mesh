@@ -27,7 +27,7 @@ def fetch(n, url, body=None, expect=200):
     send = headers.copy()
     if n in sessions:
         send["Cookie"] = sessions[n]
-    c = http.client.HTTPConnection("127.0.0.1", 8000, timeout=10)
+    c = http.client.HTTPConnection("127.0.0.1", 8000, timeout=17)
     c.request("GET" if body is None else "POST", url, body, headers=send)
     res = c.getresponse()
     content = res.read()
@@ -35,7 +35,8 @@ def fetch(n, url, body=None, expect=200):
     assert res.getheader("Cache-Control") == "no-store"
     if res.getheader("Set-Cookie"):
         cookie = res.getheader("Set-Cookie")
-        assert cookie.startswith("__Host-mesh_trial=") and all(
+        prefix = "__Host-mesh_team=" if n in (10, 11) else "__Host-mesh_trial="
+        assert cookie.startswith(prefix) and all(
             t in cookie for t in ["HttpOnly", "Secure", "Path=/", "SameSite=Lax"]
         )
         sessions[n] = cookie.split(";")[0]
@@ -117,6 +118,112 @@ action(1, "result", id=2, body="Ergebnis")
 assert action(2)["posts"][1]["result"] == "Ergebnis"
 action(2, "seen", id=2)
 action(8, "ask", kind="project", topic="handwerk", budget="500 Euro", body="Projekt")
+assert fetch(0, "/team") == index
+fetch(0, "/kreis/dialog_core.py", expect=404)
+fetch(0, "/build/dialog_core.py", expect=404)
+assert action(0, "teamView") == {"team": None}
+import teamwork, conversation
+
+if os.getenv("PILOT_QWEN_SOCKET"):
+    assert action(1)["qwen"]
+    data = dict(
+        actor=1,
+        kind="ask",
+        turns=[
+            {
+                "question": conversation.core.WELCOME,
+                "answer": "Mein Team hat eine Idee für den letzten Bus. Wir wissen nicht, wem unser Vorschlag wirklich etwas bringt.",
+            }
+        ],
+    )
+    action(1, "meshAI", 403, **data)
+    start = time.monotonic()
+    question = action(1, "meshAI", consent="qwen-1", **data)
+    assert (
+        question["model"] == "Qwen3.5-9B"
+        and question["text"] in conversation.core.QUESTIONS.values()
+    )
+    assert question["focus"] in data["turns"][0]["answer"]
+    data["kind"] = "note"
+    note = action(1, "meshAI", consent="qwen-1", **data)["text"]
+    assert note in data["turns"][0]["answer"]
+    print(
+        "Qwen · question, literal focus and quotation, %.2fs total"
+        % (time.monotonic() - start)
+    )
+    with pilot.connection() as db:
+        assert "Mein Team hat eine Idee" not in "".join(db.iterdump())
+for num in (10, 11):
+    with pilot.connection() as db:
+        key, link = teamwork.invite(db, pilot.ORIGIN, pilot.now())
+    action(
+        num,
+        "teamJoin",
+        accepted=True,
+        token=link.split("/")[-1],
+        org="Testteam " + str(num),
+        contact="Testleitung",
+    )
+    assert not action(num)["uid"] and action(num, "teamView")["team"] == num - 9
+assert len(action(5)["members"]) == 8
+assert action(1, "teamView") == {"team": None}
+task = dict(
+    title="Was ist der Bedarf?",
+    lens="missing",
+    scope="job",
+    topic="daten",
+    scene="Unsere Daten haben eine Lücke.",
+    decision="Wir haben nur die Menge betrachtet.",
+    follow="Wer fehlt?",
+    role="Planung",
+    place="Hamburg",
+    salary="60.000 EUR",
+    goal="Einen Versuch entscheiden.",
+    criteria=["Bedarf", "Grenzen", "Verantwortung"],
+)
+tid = action(10, "teamPublish", actor=1, confirmed=True, task=task)["id"]
+assert action(11, "teamView")["tasks"] == []
+gid = action(
+    2,
+    "workShare",
+    actor=2,
+    confirmed=True,
+    task=tid,
+    kind="idea",
+    fields={"idea": "Testinhalt nur für Team A."},
+)["id"]
+assert action(10, "teamView")["grants"][0]["alias"] == None
+assert "Probe 2" not in json.dumps(action(10, "teamView"))
+assert "Testinhalt" not in json.dumps(action(11, "teamView"))
+assert "Testinhalt" not in json.dumps(action(1))
+action(11, "teamClose", 403, actor=2, confirmed=True, id=gid)
+action(10, "teamSay", 403, actor=1, id=gid, body="vorher")
+action(
+    10,
+    "teamInvite",
+    actor=1,
+    id=gid,
+    basis="idea",
+    criterion="Grenzen",
+    text="Was würdest du testen?",
+)
+action(2, "workAccept", actor=2, id=gid, alias="Lo", revision=1, confirmed=True)
+action(2, "workSay", actor=2, id=gid, body="Ein kleiner Versuch")
+action(
+    10, "teamOffer", actor=1, id=gid, change="Mehr Regen", team="Verborgener Vergleich"
+)
+assert "Verborgener Vergleich" not in json.dumps(action(2))
+action(2, "workRespond", actor=2, id=gid, answer="Testentscheidung", confirmed=True)
+action(
+    10, "teamMirror", actor=1, id=gid, seen="Beobachtung", open="Offen", confirmed=True
+)
+action(2, "workKeep", actor=2, id=gid)
+action(2, "workWithdraw", actor=2, id=gid, confirmed=True)
+assert action(10, "teamView")["grants"] == []
+assert len(action(2)["work"]["notes"]) == 1
+print(
+    "OK · 2 isolated teams, double consent, comparison, revocation and saved feedback"
+)
 action(7, "leave")
 assert len(action(6)["members"]) == 7
 with pilot.connection() as db:
@@ -129,6 +236,16 @@ with pilot.connection() as db:
     pilot.now = lambda: end["due"]
     assert pilot.purge_due(db)
     assert db.execute("SELECT count(*) FROM member").fetchone()[0] == 0
+    assert not list(db.execute("PRAGMA foreign_key_check"))
+    for name in (
+        "work_grant",
+        "work_team",
+        "work_chat",
+        "work_task",
+        "work_memory",
+        "work_model_use",
+    ):
+        assert not db.execute("select 1 from " + name).fetchone()
 print(
     "OK · ephemeral gunicorn, assets, 8 cookies, consent, inbox, trio, mirror, photo, project, follow-up, leave, purge"
 )

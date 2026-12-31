@@ -1,12 +1,12 @@
 # Mesh · Geschlossener Pilot
 
-[Erster Kreis und Umstellung](ERSTER-KREIS.md) · [Einladung, Versuchsplan und Auswertung](PILOT.md)
+[KI-Gespräch und Teamzugänge](TEAMS.md) · [Erster Kreis und Umstellung](ERSTER-KREIS.md) · [Einladung, Versuchsplan und Auswertung](PILOT.md)
 
 Der Pilot ist ein separater Laufmodus mit denselben Gestaltungsbausteinen und Formulierungshilfen wie die lokale App. Er benutzt eine eigene Datenbank. Die Demo auf Port 43870 kann weiterlaufen. Die Unterordner pilot und static müssen nebeneinander liegen. Die bisherige App, Demoerzählungen, Kontakte und Profile werden nicht importiert.
 
 ## Generalprobe am Mac
 
-Im Verzeichnis atelier/pilot mit Python 3.9 oder neuer, Flask 3.1 und einer aktuellen Node-Version ausführen. Für den Build muss auch der Ordner erlebnis aus dem Repository vorliegen.
+Im Verzeichnis atelier/pilot mit Python 3.9 oder neuer, Flask 3.1 und einer aktuellen Node-Version ausführen. Für den Build werden auch der Ordner erlebnis und die Datei werkstatt/dialog.py aus dem Repository benötigt.
 
 ```sh
 npm ci --ignore-scripts
@@ -20,7 +20,7 @@ Der lokale Dienst bindet nur an 127.0.0.1 auf Port 43890. Je Start gibt es drei 
 
 ## Aktueller Pilot auf mesh.labpulse.de
 
-Für [Mesh](https://mesh.labpulse.de/) gelten die [Betriebshinweise zum gemeinsamen Host](SHARED-HOST.md). Der Testkreis läuft hinter dem vorhandenen Webserver. Für diesen Host ausschließlich compose.shared.yaml verwenden. Die spätere Anleitung für einen eigenen, bislang unbelegten Server ist eine Alternative.
+Für [Mesh](https://mesh.labpulse.de/) gelten die [Betriebshinweise zum gemeinsamen Host](SHARED-HOST.md). Der Testkreis läuft hinter dem vorhandenen Webserver. Die App verwendet compose.shared.yaml. Das getrennte lokale Modell hat ein eigenes Compose-Projekt in compose.qwen.yaml. Die spätere Anleitung für einen eigenen, bislang unbelegten Server ist eine Alternative.
 
 [Impressum](https://mesh.labpulse.de/impressum) und [Datenschutz](https://mesh.labpulse.de/datenschutz) sind vor und nach dem Beitritt erreichbar. Die veröffentlichten Angaben stehen in impressum.html und datenschutz.html. Die Kontaktangaben im neuen Einstieg, in den Einstellungen und auf den beiden HTML-Seiten sind auf den Betreiber dieses Kreises abgestimmt. PILOT_CONTACT bleibt für den Dienst erforderlich. Änderungen an der Konfiguration aktualisieren die Texte nicht automatisch.
 

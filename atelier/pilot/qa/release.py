@@ -17,7 +17,16 @@ sha = subprocess.check_output(
 ).strip()
 assert re.fullmatch("[0-9a-f]{12}", sha)
 assert not subprocess.check_output(
-    ["git", "status", "--porcelain", "--", ".", "../static", "../../erlebnis"]
+    [
+        "git",
+        "status",
+        "--porcelain",
+        "--",
+        ".",
+        "../static",
+        "../../erlebnis",
+        "../../werkstatt/dialog.py",
+    ]
 )
 subprocess.run(["node", "build.mjs"], check=True)
 paths = [
@@ -26,6 +35,10 @@ paths = [
         for name in [
             "pilot.py",
             "circle.py",
+            "conversation.py",
+            "teamwork.py",
+            "build/dialog_core.py",
+            "compose.qwen.yaml",
             "pilot.js",
             "pilot.css",
             "themes.js",
@@ -83,7 +96,7 @@ with tarfile.open(archive, mode="w", format=tarfile.USTAR_FORMAT) as tar:
         assert f.is_file() and not f.is_symlink() and f.resolve() == f
         blob = f.read_bytes()
         assert 12 < len(blob) < 1_000_000 and not re.search(
-            rb"#beitritt/[A-Za-z0-9_-]{32,}|BEGIN .*PRIVATE KEY|SQLite format 3\x00",
+            rb"#(?:beitritt|zugang)/[A-Za-z0-9_-]{32,}|BEGIN .*PRIVATE KEY|SQLite format 3\x00",
             blob,
         )
         if rel == "pilot/dist/mesh.js":

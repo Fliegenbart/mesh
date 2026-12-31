@@ -27,3 +27,7 @@
 !pilot/dist/days.webp
 !pilot/dist/mark.svg
 !pilot/dist/licenses.txt
+!pilot/build/
+!pilot/build/dialog_core.py
+!pilot/teamwork.py
+!pilot/conversation.py

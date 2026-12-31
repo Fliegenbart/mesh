@@ -49,6 +49,7 @@ export function MirrorRow({ item: r }) {
     />
   );
 }
+import { status } from "./case";
 export function Inbox() {
   const { s, go, open, unread, enable, thought } = useMesh();
   const active = s.pairs.filter((p) => p.status !== "closed");
@@ -82,6 +83,28 @@ export function Inbox() {
           {thought ? "Weiterreden" : "Gespräch beginnen"}
         </B>
       </section>
+      {s.work?.grants?.some((g) => g.reply) && (
+        <section className="box padded">
+          <h2>Mit Teams im Austausch</h2>
+          {s.work.grants
+            .filter((g) => g.reply)
+            .map((g) => {
+              const t = s.work.tasks.find((t) => t.id === g.task);
+              return (
+                t && (
+                  <Row
+                    key={g.id}
+                    icon="briefcase-business"
+                    title={t.org + " · " + status(g)}
+                    sub={short(t.title, 98)}
+                    unread={unread.some((e) => e.route === "kontakt/" + g.id)}
+                    click={() => go("kontakt", g.id)}
+                  />
+                )
+              );
+            })}
+        </section>
+      )}
       {(requests.length > 0 || active.length > 0) && (
         <section className="box padded">
           <h2>Jemand hat an dich gedacht.</h2>
@@ -96,10 +119,7 @@ export function Inbox() {
       <section className="box padded">
         <h2>Deine Gespräche</h2>
         {!convs.length && (
-          <p>
-            Noch kein Gespräch. Du kannst jemandem aus deinem Kreis persönlich
-            schreiben.
-          </p>
+          <p>Du kannst jemandem aus deinem Kreis persönlich schreiben.</p>
         )}
         {convs.map(([k, m]) => {
           const id = Number(k.split("/")[1]);

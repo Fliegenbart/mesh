@@ -107,8 +107,9 @@ export function Entry({ invite }) {
               </label>
               <div className="smallprint">
                 <p>
-                  Du kannst erst einmal mitlesen. Was du für dich mit Mesh
-                  durchdenkst, bleibt in diesem Browser.
+                  Du kannst erst einmal mitlesen. Die KI und der Austausch mit
+                  Unternehmen sind freiwillig. Dein Kreis bleibt für Teams
+                  geschlossen.
                 </p>
                 <details>
                   <summary>Wer kann was sehen?</summary>
@@ -242,6 +243,11 @@ export function Entry({ invite }) {
           </p>
         </div>
       </div>
+      {!token && !closed && (
+        <p className="team-entry-link">
+          <a href="/team">Mesh für Unternehmen</a>
+        </p>
+      )}
       <Legal full />
     </div>
   );

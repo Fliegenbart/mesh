@@ -17,6 +17,19 @@ export function events(s, seen) {
       obj,
       unread: !seen[key],
     });
+  for (const g of s.work?.grants || []) {
+    const task = s.work.tasks.find((t) => t.id === g.task);
+    if (task && g.reply && g.updated)
+      push(
+        "work-" + g.id + "-" + g.revision,
+        g.updated,
+        0,
+        task.org +
+          (g.alias ? " hat dir geschrieben." : " möchte mit dir sprechen."),
+        short(task.title, 60),
+        "kontakt/" + g.id,
+      );
+  }
   for (const r of s.replies) {
     const post = s.posts.find((p) => p.id === r.post);
     if (!post) continue;

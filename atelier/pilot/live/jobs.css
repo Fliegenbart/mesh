@@ -1,0 +1,632 @@
+/* Voluntary AI and a separate entrance for teams in the same visual language. */
+.team-entry-link {
+  text-align: center;
+  font-size: 0.92rem;
+}
+.aiTalk mark {
+  background: linear-gradient(transparent 62%, #eed078 62%);
+  color: inherit;
+}
+.aiTalk .ai-privacy,
+.work-spec,
+.team-app .check,
+.end-grant,
+.work-theme,
+.team-link {
+  font-size: max(15px, 0.855rem);
+  line-height: 1.45;
+}
+.aiTalk .ai-privacy {
+  color: #46564b;
+  margin: 14px 0;
+}
+.aiTalk .ai-privacy a {
+  white-space: nowrap;
+}
+.aiTalk .aboutTalk,
+.aiTalk .end-talk,
+.exampleQuestion {
+  margin-top: 22px;
+}
+.aiTalk .end-talk {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.aiTalk .waiting {
+  font-size: 0.92rem;
+  color: var(--green);
+}
+.exampleQuestion {
+  border-left: 3px solid #e8bc5c;
+  padding: 4px 0 4px 17px;
+}
+.aiTalk .adjust {
+  margin: 12px 0;
+}
+.aiTalk .adjust summary {
+  font-size: 0.88rem;
+}
+.work-list,
+.team-app,
+.work-door,
+.work-today,
+.kept-note {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.work-list .stack,
+.team-app .stack {
+  min-width: 0;
+}
+.work-interest label,
+.work-field,
+.team-editor .select {
+  display: block;
+  max-width: 100%;
+  margin: 1.12rem 0 0.45rem;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+.work-field span,
+.work-field small {
+  display: block;
+  margin: 4px 0;
+  color: #526357;
+  font-size: 0.87rem;
+  font-weight: 400;
+}
+.work-field small {
+  display: inline;
+}
+.work-field input,
+.work-field textarea,
+.work-interest select,
+.team-editor select {
+  margin-top: 8px;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-size: max(1rem, 16px);
+  font-weight: 400;
+}
+.work-field textarea {
+  min-height: 6em;
+  padding: 0.85rem 1rem;
+  resize: vertical;
+  line-height: 1.42;
+}
+.work-interest .hint {
+  margin-bottom: 0;
+}
+.work-door h2,
+.case-teaser h2,
+.work-case h2,
+.team-app h2,
+.work-list h2 {
+  text-wrap: pretty;
+  letter-spacing: -0.022em;
+}
+.work-door h2,
+.case-teaser h2,
+.work-case h2 {
+  margin: 0.65em 0 0.38em;
+}
+.work-door {
+  background: linear-gradient(117deg, #f9f3e7, #fffdf7);
+}
+.team-link,
+.work-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--green);
+  font-weight: 550;
+}
+.work-theme {
+  color: #405f54;
+}
+.work-today {
+  margin-top: 18px;
+}
+.work-by {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  line-height: 1.35;
+}
+.work-by small,
+.work-by b {
+  display: block;
+}
+.work-by small {
+  color: #526357;
+  margin-top: 3px;
+}
+.work-by .tile,
+.work-list .tile {
+  flex: none;
+}
+.work-case {
+  overflow: hidden;
+}
+.team-answer,
+.offer-detail,
+.work-refer {
+  border-top: 1px solid var(--line);
+  margin: 1.4rem 0 0;
+  padding-top: 1rem;
+}
+.work-refer {
+  margin-top: 1.2rem;
+}
+.work-case .team-answer {
+  margin-bottom: 0;
+}
+.team-answer[open] {
+  background: #f4f4eb;
+  margin-inline: calc(-1 * var(--pad));
+  margin-bottom: calc(-1 * var(--pad)) !important;
+  padding: var(--pad);
+}
+.team-answer summary,
+.work-refer summary,
+.team-app summary,
+.task-detail summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 580;
+  line-height: 1.4;
+}
+.case-details {
+  border-top: 1px solid var(--line);
+  background: #faf8f1;
+}
+.case-details h3 {
+  margin-top: 13px;
+  margin-bottom: 9px;
+}
+.case-details ol {
+  padding-left: 1.3em;
+}
+.case-details li + li {
+  margin-top: 6px;
+}
+.case-details p {
+  margin: 0.4em 0 1.15em;
+}
+.work-spec {
+  color: #405344;
+}
+.case-details .work-spec {
+  font-weight: 560;
+}
+.case-teaser .actions .btn,
+.work-case .btn,
+.team-app .btn {
+  min-height: 44px;
+}
+.case-teaser .actions {
+  align-items: center;
+}
+.work-options {
+  display: flex;
+  gap: 5px;
+  border-radius: 20px;
+  padding: 5px;
+  background: #edf0e7;
+  margin: 12px 0 22px;
+}
+.work-options button {
+  flex: 1;
+  min-width: 0;
+  min-height: 43px;
+  line-height: 1.3;
+  border-radius: 16px;
+  padding: 10px;
+  font-size: max(0.875rem, 15px);
+  font-weight: 550;
+  color: var(--green);
+}
+.work-options button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+.work-card {
+  margin-top: 20px;
+  border: 1px solid #dfe4d9;
+  border-radius: 14px;
+  background: #fafbf7;
+  padding: 15px;
+}
+.work-card .meshlabel {
+  margin: 2px 6px 12px;
+}
+.work-card .card-passage,
+.criterion-list button {
+  position: relative;
+  display: block;
+  text-align: left;
+  width: 100%;
+  line-height: 1.45;
+  padding: 13px;
+  border-radius: 10px;
+  color: var(--text);
+  border: 1px solid transparent;
+  overflow-wrap: anywhere;
+}
+.card-passage b,
+.work-response small {
+  display: block;
+  margin-bottom: 0.3em;
+  font-size: max(0.86rem, 15px);
+  color: var(--green);
+}
+.work-card .card-passage + .card-passage {
+  margin-top: 6px;
+}
+.work-card button.card-passage {
+  background: white;
+  border-color: #cdd7cb;
+  padding-right: 42px;
+}
+.card-passage .i {
+  position: absolute;
+  right: 13px;
+  top: 15px;
+}
+.work-card .card-passage[aria-pressed="true"],
+.work-card .card-passage.chosen,
+.criterion-list button[aria-pressed="true"] {
+  background: #e5efdc;
+  border-color: #64816a;
+}
+.criterion-list button {
+  border-color: var(--line);
+  margin: 0.5rem 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.criterion-list button .i {
+  flex-shrink: 0;
+}
+.work-card button.card-passage:hover,
+.criterion-list button:hover {
+  border-color: var(--green);
+}
+.work-context h2,
+.work-context h1 {
+  margin: 0.28em 0 0.12em;
+}
+.work-response blockquote,
+.work-mirror blockquote,
+.kept-note blockquote {
+  margin: 14px 0;
+  padding: 16px 21px;
+}
+.work-response h2,
+.work-mirror h2 {
+  margin-top: 0.7em;
+}
+.work-mirror blockquote,
+.work-response blockquote {
+  background: rgba(255, 255, 255, 0.75);
+}
+.work-list .task-detail > .work-case {
+  margin-top: 17px;
+}
+.work-list .end-grant .hint {
+  margin-top: 0;
+}
+.work-list .end-grant .btn {
+  margin-top: 9px;
+}
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+.chat-log > div {
+  background: #f3f2eb;
+  max-width: 92%;
+  padding: 13px 15px;
+  border-radius: 0 16px 16px 16px;
+}
+.chat-log .from-me {
+  align-self: flex-end;
+  background: #e6eedc;
+  border-radius: 16px 0 16px 16px;
+}
+.chat-log b,
+.chat-log small {
+  font-size: 0.86rem;
+}
+.chat-log p {
+  margin: 4px 0 0;
+}
+.decisions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+}
+.decisions > div {
+  padding: 20px;
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.decisions p {
+  margin-bottom: 0;
+}
+.kept-note + .kept-note,
+.mirror-team {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 18px;
+}
+.team-app {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4.4vw, 60px) 36px;
+}
+.team-top,
+.team-top > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green);
+}
+.team-top {
+  margin-bottom: clamp(28px, 5vw, 75px);
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 17px;
+}
+.team-top .brand {
+  color: var(--green);
+  font-size: clamp(28px, 2.4vw, 35px);
+}
+.team-top > span {
+  margin-right: auto;
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+.team-top > a {
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+.team-top > a:hover {
+  text-decoration: underline;
+}
+.team-join,
+.team-layout {
+  display: grid;
+  gap: clamp(28px, 4.3vw, 72px);
+  align-items: start;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+}
+.team-layout {
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
+  gap: clamp(22px, 3vw, 48px);
+}
+.team-app h1 {
+  display: block;
+  font: 480 clamp(2.2rem, 4.7vw, 3.55rem)/1.01 var(--serif);
+  color: var(--ink);
+  letter-spacing: -0.039em;
+  margin: 19px 0;
+}
+.team-app .team-detail-title,
+.team-editor h1 {
+  font-size: clamp(2rem, 3.8vw, 2.85rem);
+}
+.team-editor {
+  max-width: 730px;
+  margin: 0 auto;
+}
+.team-picture {
+  margin-top: 32px;
+  aspect-ratio: 2.1;
+  border-radius: var(--rad);
+  background: #e3e5d7 url(assets/days.webp) center top / 100% 201% no-repeat;
+}
+.team-join .check {
+  align-items: flex-start;
+}
+.team-join .check input {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.team-steps {
+  counter-reset: work;
+  list-style: none;
+  padding: 0;
+  margin: 27px 0;
+}
+.team-steps li {
+  counter-increment: work;
+  position: relative;
+  padding-left: 44px;
+  margin: 20px 0;
+}
+.team-steps li:before {
+  content: counter(work);
+  width: 32px;
+  height: 32px;
+  position: absolute;
+  left: 0;
+  display: grid;
+  place-items: center;
+  top: 0;
+  background: #e4eedb;
+  border-radius: 50%;
+  font-weight: 650;
+  color: var(--green);
+}
+.team-steps span {
+  display: block;
+  font-size: 0.91rem;
+  margin: 4px 0;
+}
+.team-app .legalbar.full {
+  margin-top: 55px;
+}
+.team-headed {
+  padding: 9px 0 20px;
+}
+.team-headed h1 {
+  font-size: clamp(2.25rem, 4.4vw, 3rem);
+}
+.team-app .answer-count {
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+.team-app .team-editor > .box.padded:first-of-type {
+  margin-top: 0;
+}
+@media (max-width: 800px) {
+  .team-join,
+  .team-layout {
+    grid-template-columns: 1fr;
+  }
+  .team-picture {
+    display: none;
+  }
+  .team-top {
+    padding: 18px 0;
+    gap: 12px;
+  }
+  .team-top > span {
+    font-size: 0.82rem;
+  }
+  .team-top a {
+    font-size: 0.85rem;
+    gap: 4px;
+  }
+  .team-join {
+    gap: 12px;
+  }
+  .team-app h1 {
+    font-size: clamp(2rem, 8vw, 2.65rem);
+  }
+}
+@media (max-width: 480px) {
+  .team-top > span {
+    display: none;
+  }
+  .team-top .brand {
+    margin-right: auto;
+  }
+  .team-app {
+    padding-inline: 15px;
+  }
+  .aiTalk .trail {
+    gap: 7px;
+  }
+  .aiTalk .trail .hint {
+    font-size: 14px;
+  }
+  .aiTalk .talkbody {
+    padding: 18px 16px;
+  }
+  .aiTalk .meshsays {
+    gap: 10px;
+  }
+  .aiTalk .meshsays .tile {
+    width: 34px;
+    height: 34px;
+  }
+  .team-app .case-details,
+  .team-app .padded,
+  .work-list .padded {
+    padding: 17px;
+  }
+  .work-list .task-detail > .work-case {
+    margin-inline: -10px;
+  }
+  .work-card {
+    padding: 10px;
+  }
+  .work-card .card-passage {
+    padding: 9px;
+  }
+  .team-answer[open] {
+    margin-inline: -17px;
+    padding-inline: 17px;
+  }
+  .team-card .work-spec,
+  .case-teaser .work-spec {
+    line-height: 1.52;
+  }
+  .aiTalk .end-talk .btn {
+    font-size: 0.88rem;
+  }
+  .work-options button {
+    padding: 8px 4px;
+  }
+  .pair-chat .chat-log > div {
+    max-width: 96%;
+  }
+}
+.team-app main {
+  width: 100%;
+  max-width: none;
+  padding: 0 0 25px;
+}
+.aiTalk .meshsays b small {
+  display: inline;
+}
+.aiTalk .meshsays b {
+  margin-bottom: 3px;
+}
+.aiTalk .talkbody .write textarea {
+  min-height: 96px;
+  height: 7.1rem;
+}
+.aiTalk .talkbody .write .actions {
+  margin-top: 10px;
+}
+.aiTalk .ai-privacy {
+  margin: 10px 0;
+}
+.aiTalk .usersays p {
+  max-width: 84%;
+}
+.aiTalk .meshsays .grow {
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .aiTalk .talkbody .write textarea {
+    height: 6.25rem;
+  }
+  .aiTalk .talkbody .write .actions {
+    gap: 4px 12px;
+  }
+  .aiTalk .hero {
+    aspect-ratio: 2;
+  }
+  .team-app .team-editor .work-case .padded {
+    padding: 17px;
+  }
+}
+.aiTalk .talkbody .write .actions {
+  gap: 6px 15px;
+}
+@media (min-width: 350px) and (max-width: 480px) {
+  .aiTalk .write .btn.solid {
+    padding-inline: 13px;
+    font-size: 0.91rem;
+  }
+  .aiTalk .talkbody .write .actions {
+    justify-content: space-between;
+  }
+  .aiTalk .hero {
+    aspect-ratio: 2.13;
+  }
+}

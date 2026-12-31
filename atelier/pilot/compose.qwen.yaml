@@ -1,0 +1,71 @@
+# Single-host inference. No listener on IP, no internet or API keys.
+name: mesh-qwen
+services:
+  model:
+    image: ${MESH_QWEN_RUNTIME:?Lokalen vLLM-Tag angeben}
+    pull_policy: never
+    network_mode: none
+    restart: unless-stopped
+    stop_grace_period: 35s
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    shm_size: 2g
+    cpus: 4
+    mem_limit: 26g
+    pids_limit: 512
+    ulimits:
+      core: 0
+    logging: {driver: none}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]
+              capabilities: [gpu]
+    volumes:
+      - type: bind
+        source: ${MESH_QWEN_DIR:?Lokalen Modellordner angeben}
+        target: /mesh-model
+        read_only: true
+        bind:
+          create_host_path: false
+      - mesh_socket:/run/mesh
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      VLLM_NO_USAGE_STATS: "1"
+      DO_NOT_TRACK: "1"
+      VLLM_LOGGING_LEVEL: WARNING
+      VLLM_WORKER_MULTIPROC_METHOD: spawn
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 000
+        python3 -c 'from pathlib import Path; p=Path("/run/mesh/qwen.sock"); p.is_socket() and p.unlink()'
+        exec vllm serve "/mesh-model/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a" \
+          --served-model-name mesh-qwen --uds /run/mesh/qwen.sock \
+          --language-model-only --quantization fp8 --dtype bfloat16 \
+          --max-model-len 4096 --gpu-memory-utilization 0.60 \
+          --max-num-seqs 2 --max-num-batched-tokens 1024 --enforce-eager \
+          --no-enable-prefix-caching --disable-uvicorn-access-log
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - |
+          import socket
+          with socket.socket(socket.AF_UNIX) as s:
+              s.settimeout(4)
+              s.connect("/run/mesh/qwen.sock")
+              s.sendall(b"GET /health HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n")
+              assert b" 200 " in s.recv(64)
+      interval: 20s
+      timeout: 7s
+      retries: 4
+      start_period: 180s
+volumes:
+  mesh_socket:
+    name: mesh-qwen-socket
+    external: true
