@@ -1,0 +1,390 @@
+{
+  "context": "Erfundene Eingaben. Lauf vom 31.12.2026. Nur die Form der Modellantwort ist hier prüfbar. Die Rückfrage konnte je nach Modell abweichen. Ein Fehler bei der Inferenz ist als null erfasst.",
+  "fragments": [
+    {
+      "text": "Ich habe mit KI vorhergesagt, wie viele Brote wir morgen brauchen. Wir werfen jetzt weniger weg. Aber die Leute nach Feierabend gehen öfter leer aus.",
+      "asked": true,
+      "hetzner": "Aber die Leute nach Feierabend gehen öfter leer aus.",
+      "mac": "die Leute nach Feierabend gehen öfter leer aus"
+    },
+    {
+      "text": "Mit den Illustrationen, von denen ich bisher gelebt habe, ist die KI in Sekunden fertig. Morgen soll ich wieder einen Preis nennen.",
+      "asked": true,
+      "hetzner": "von denen ich bisher gelebt habe",
+      "mac": "Morgen soll ich wieder einen Preis nennen."
+    },
+    {
+      "text": "Eigentlich würde ich gern mal wieder im Chor singen. Ich kenne da bloß niemanden.",
+      "asked": true,
+      "hetzner": "Ich kenne da bloß niemanden",
+      "mac": "Eigentlich würde ich gern mal wieder im Chor singen. Ich kenne da bloß niemanden."
+    },
+    {
+      "text": "Ich habe dieses System ausdrücklich nicht gebaut. Ich habe nur den Fehler gemeldet. Bitte frag mich nicht nach der Firma.",
+      "asked": false,
+      "hetzner": null,
+      "mac": null
+    },
+    {
+      "text": "Mir ist peinlich, dass ich nicht sagen kann, ob meine Prognose für den Eisverkauf überhaupt etwas taugt.",
+      "asked": true,
+      "hetzner": "ob meine Prognose für den Eisverkauf überhaupt etwas taugt",
+      "mac": "Ich wäre ein einfacher Vergleich, der dir beim Einschätzen helfen würde?  \nMir ist peinlich, dass ich nicht sagen kann, ob meine Prognose für den Eisverkauf überhaupt etwas taugt."
+    },
+    {
+      "text": "Ich habe mit Jugendlichen ein Stück geschrieben. Am schönsten fand ich den Moment, als sie das Ende selbst geändert haben.",
+      "asked": true,
+      "hetzner": "als sie das Ende selbst geändert haben",
+      "mac": "das Ende selbst geändert haben"
+    },
+    {
+      "text": "Ich möchte raus aus dem Büro und wieder mehr im Freien arbeiten. Ich weiß noch nicht, wo.",
+      "asked": true,
+      "hetzner": "Ich weiß noch nicht, wo",
+      "mac": "wieder mehr im Freien arbeiten"
+    },
+    {
+      "text": "Unser Team braucht jemanden, der die Idee einmal mit frischen Augen prüft.",
+      "asked": true,
+      "hetzner": "mit frischen Augen prüft",
+      "mac": "Unser Team braucht jemanden, der die Idee einmal mit frischen Augen prüft."
+    },
+    {
+      "text": "Ich will ins Management.",
+      "asked": true,
+      "hetzner": "Ich will ins Management.",
+      "mac": null
+    },
+    {
+      "text": "Ich möchte einfach nur erzählen. Ich möchte auf keinen Fall einen anderen Job. Im Bus hat heute ein Junge allen die Tür aufgehalten.",
+      "asked": false,
+      "hetzner": null,
+      "mac": null
+    },
+    {
+      "text": "Ich habe mit einem Sprachmodell ein Hörspiel geschrieben. Nur die letzte Pause vor dem Abspann habe ich gegen den Rat der anderen länger gemacht.",
+      "asked": true,
+      "hetzner": "Nur die letzte Pause vor dem Abspann",
+      "mac": "Hörspiel, letzte Pause, Abspann, länger gemacht"
+    },
+    {
+      "text": "Ob meine Vorhersage für die Warteschlange stimmt, weiß ich nicht. Ich traue mich nicht, das den anderen zu zeigen.",
+      "asked": true,
+      "hetzner": "Ob meine Vorhersage für die Warteschlange stimmt",
+      "mac": "Ich traue mich nicht, das den anderen zu zeigen."
+    },
+    {
+      "text": "Meine Mutter hat sich heute zum ersten Mal seit Wochen an die Melodie von früher erinnert. Ich will das einfach festhalten.",
+      "asked": true,
+      "hetzner": "zum ersten Mal seit Wochen",
+      "mac": "Meine Mutter hat sich heute zum ersten Mal seit Wochen an die Melodie von früher erinnert. Ich will das einfach festhalten."
+    },
+    {
+      "text": "Ich will nichts verkaufen. Ich würde nur gern einmal mit jemandem zeichnen.",
+      "asked": true,
+      "hetzner": "nur gern einmal mit jemandem zeichnen",
+      "mac": "Ich würde nur gern einmal mit jemandem zeichnen."
+    },
+    {
+      "text": "Die neue Warenwirtschaft läuft. Aber im Lager tippen sie jetzt alles zweimal.",
+      "asked": true,
+      "hetzner": "tippen sie jetzt alles zweimal",
+      "mac": "Die neue Warenwirtschaft läuft. Aber im Lager tippen sie jetzt alles zweimal."
+    },
+    {
+      "text": "Unsere Nachbarin hat eine Patenschaft vorgeschlagen. Ich bin noch unsicher, ob ich zusagen soll.",
+      "asked": true,
+      "hetzner": "ob ich zusagen soll",
+      "mac": "Unsere Nachbarin"
+    },
+    {
+      "text": "Bitte frag nicht, wo ich arbeite oder wie ich heiße. Ich habe eine Idee und fange immer wieder von vorne an.",
+      "asked": false,
+      "hetzner": null,
+      "mac": null
+    },
+    {
+      "text": "Was bleibt von mir als Übersetzerin, wenn die Maschine die Rohfassung schreibt?",
+      "asked": true,
+      "hetzner": "wenn die Maschine die Rohfassung schreibt",
+      "mac": "Was bleibt von mir als Übersetzerin, wenn die Maschine die Rohfassung schreibt?"
+    },
+    {
+      "text": "Wo könnte ich als Anfänger mit anderen am alten Fahrrad schrauben? Allein gehe ich bestimmt nicht hin.",
+      "asked": true,
+      "hetzner": "als Anfänger mit anderen",
+      "mac": "als Anfänger mit anderen am alten Fahrrad schrauben"
+    },
+    {
+      "text": "Der Rechner empfiehlt, die Hotline zu schließen. Wir zählen bisher nur die Anrufe, die wir annehmen.",
+      "asked": true,
+      "hetzner": "nur die Anrufe, die wir annehmen",
+      "mac": "Die Hotline  \nzählen  \nbisher  \nannehmen"
+    },
+    {
+      "text": "Ich frage mich, ob meine Prognose für das Kino etwas taugt.",
+      "asked": true,
+      "hetzner": "ob meine Prognose für das Kino etwas taugt",
+      "mac": "Ich frage mich, ob meine Prognose für das Kino etwas taugt."
+    },
+    {
+      "text": "Als alle für die Bühne gestimmt haben, habe ich mich für den Garten entschieden.",
+      "asked": true,
+      "hetzner": "habe ich mich für den Garten entschieden",
+      "mac": "für den Garten"
+    },
+    {
+      "text": "Der neue Podcast spart uns Arbeit, aber die Gäste fühlen sich übergangen.",
+      "asked": true,
+      "hetzner": "die Gäste fühlen sich übergangen",
+      "mac": "Die Gäste fühlen sich übergangen."
+    },
+    {
+      "text": "Bei der Chorprobe haben alle den falschen Ton gesungen und wir mussten plötzlich lachen.",
+      "asked": true,
+      "hetzner": "und wir mussten plötzlich lachen",
+      "mac": "die Chorprobe haben alle den falschen Ton gesungen und wir mussten plötzlich lachen."
+    },
+    {
+      "text": "Ich habe eine App gebaut, aber ich traue mich nicht, sie jemandem zu zeigen.",
+      "asked": true,
+      "hetzner": "aber ich traue mich nicht",
+      "mac": "Ich habe eine App gebaut, aber ich traue mich nicht, sie jemandem zu zeigen."
+    },
+    {
+      "text": "Die KI sortiert meine Entwürfe nach Klicks. Ich habe das schlichteste Plakat genommen.",
+      "asked": true,
+      "hetzner": "Ich habe das schlichteste Plakat genommen",
+      "mac": "Das schlichteste Plakat"
+    }
+  ],
+  "selections": [
+    [
+      "backstube",
+      1,
+      "ask",
+      "In welchem Moment hast du beide Seiten besonders deutlich gesehen?",
+      0.209
+    ],
+    [
+      "backstube",
+      2,
+      "ask",
+      "Was war für dich am Ende wichtiger?",
+      0.228
+    ],
+    [
+      "backstube",
+      3,
+      "ask",
+      "Was würdest du mit diesem Wissen beim nächsten Mal anders entscheiden?",
+      0.232
+    ],
+    [
+      "backstube",
+      3,
+      "note",
+      "Ich notiere jetzt, wie viele nach fünf noch ein Brot wollen.",
+      0.172
+    ],
+    [
+      "bild",
+      1,
+      "ask",
+      "An welcher Stelle macht es für jemanden einen Unterschied, dass du dabei bist?",
+      0.227
+    ],
+    [
+      "bild",
+      2,
+      "ask",
+      "An welcher Stelle möchtest du noch ein bisschen bleiben?",
+      0.277
+    ],
+    [
+      "bild",
+      2,
+      "note",
+      "Gestern hat eine Kundin alle Entwürfe verworfen.",
+      0.165
+    ],
+    [
+      "verein",
+      1,
+      "ask",
+      "Was würde es dir leichter machen, beim ersten Mal hinzugehen?",
+      0.273
+    ],
+    [
+      "verein",
+      1,
+      "note",
+      "Ich kenne da bloß niemanden.",
+      0.158
+    ],
+    [
+      "grenze",
+      1,
+      "ask",
+      "Was davon möchtest du für dich festhalten?",
+      0.273
+    ],
+    [
+      "grenze",
+      1,
+      "note",
+      "Bitte frag mich nicht nach der Firma.",
+      0.158
+    ],
+    [
+      "eis",
+      1,
+      "ask",
+      "Was wäre ein einfacher Vergleich, der dir beim Einschätzen helfen würde?",
+      0.225
+    ],
+    [
+      "eis",
+      2,
+      "ask",
+      "Was siehst du jetzt anders als vorher?",
+      0.276
+    ],
+    [
+      "eis",
+      2,
+      "note",
+      "Den Ausfall der Kühlung hatte ich erst vergessen.",
+      0.163
+    ],
+    [
+      "theater",
+      1,
+      "ask",
+      "Was siehst du jetzt anders als vorher?",
+      0.274
+    ],
+    [
+      "theater",
+      1,
+      "note",
+      "Am schönsten fand ich den Moment, als sie das Ende selbst geändert haben.",
+      0.158
+    ],
+    [
+      "frei",
+      1,
+      "ask",
+      "Gibt es etwas, das du gern ausprobieren würdest, auch wenn am Ende nichts daraus wird?",
+      0.273
+    ],
+    [
+      "frei",
+      1,
+      "note",
+      "Ich weiß noch nicht, wo.",
+      0.159
+    ],
+    [
+      "team",
+      1,
+      "ask",
+      "Woran würdest du merken, dass du dich geirrt hast?",
+      0.272
+    ],
+    [
+      "team",
+      1,
+      "note",
+      "Unser Team braucht jemanden, der die Idee einmal mit frischen Augen prüft.",
+      0.158
+    ],
+    [
+      "korrektur",
+      1,
+      "ask",
+      "Welche Aufgabe aus deinem letzten Projekt würdest du gern noch einmal übernehmen?",
+      0.27
+    ],
+    [
+      "korrektur",
+      2,
+      "ask",
+      "Was davon möchtest du für dich festhalten?",
+      0.274
+    ],
+    [
+      "korrektur",
+      2,
+      "note",
+      "Ich möchte nur wieder selbst etwas bauen.",
+      0.158
+    ],
+    [
+      "leise",
+      1,
+      "ask",
+      "Was ist dir von diesem Moment noch in Erinnerung geblieben?",
+      0.273
+    ],
+    [
+      "leise",
+      1,
+      "note",
+      "Im Bus hat heute ein Junge allen die Tür aufgehalten.",
+      0.158
+    ]
+  ],
+  "furtherQuestions": [
+    [
+      1,
+      "Was war für dich am Ende wichtiger?",
+      0.736
+    ],
+    [
+      2,
+      "Was wäre ein einfacher Vergleich, der dir beim Einschätzen helfen würde?",
+      0.773
+    ],
+    [
+      3,
+      "Was siehst du jetzt anders als vorher?",
+      0.395
+    ],
+    [
+      4,
+      "Wen würdest du gern einmal für zehn Minuten dazuholen?",
+      0.405
+    ],
+    [
+      5,
+      "Was müsste beim nächsten Mal anders sein, damit du sagst, das hat sich gelohnt?",
+      0.407
+    ],
+    [
+      6,
+      "Was müsstest du noch wissen, um dich entscheiden zu können?",
+      0.407
+    ],
+    [
+      7,
+      "Was müsste beim nächsten Mal anders sein, damit du sagst, das hat sich gelohnt?",
+      0.408
+    ],
+    [
+      8,
+      "Wofür möchtest du bezahlt werden, wenn die Ausführung nur noch Sekunden dauert?",
+      0.36
+    ],
+    [
+      9,
+      "Wen würdest du gern einmal für zehn Minuten dazuholen?",
+      0.402
+    ],
+    [
+      10,
+      "Was würdest du mit diesem Wissen beim nächsten Mal anders entscheiden?",
+      0.355
+    ]
+  ]
+}

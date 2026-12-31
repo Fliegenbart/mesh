@@ -1,0 +1,60 @@
+{
+  "backstube": {
+    "answers": [
+      "Ich habe mit KI vorhergesagt, wie viele Brote wir morgen brauchen. Wir werfen jetzt weniger weg. Aber die Leute nach Feierabend gehen öfter leer aus.",
+      "Am Freitag gab es ab fünf kein Brot mehr. Ich habe die letzte Backrunde wieder eingeführt, obwohl das Modell etwas anderes vorgeschlagen hat.",
+      "Ich notiere jetzt, wie viele nach fünf noch ein Brot wollen. Vorher standen in unserer Tabelle nur die Verkäufe."
+    ],
+    "questions": [
+      "In welchem Moment hast du beide Seiten besonders deutlich gesehen?",
+      "Was war für dich am Ende wichtiger?",
+      "Was würdest du mit diesem Wissen beim nächsten Mal anders entscheiden?"
+    ],
+    "note": "Ich notiere jetzt, wie viele nach fünf noch ein Brot wollen.",
+    "marks": [
+      "Aber die Leute nach Feierabend gehen öfter leer aus.",
+      "obwohl das Modell etwas anderes vorgeschlagen hat",
+      "nur die Verkäufe"
+    ]
+  },
+  "bild": {
+    "answers": [
+      "Mit den Illustrationen, von denen ich bisher gelebt habe, ist die KI in Sekunden fertig. Morgen soll ich wieder einen Preis nennen.",
+      "Gestern hat eine Kundin alle Entwürfe verworfen. Ich habe erst beim Telefonieren gemerkt, dass sie sich für das Thema schämt."
+    ],
+    "questions": [
+      "An welcher Stelle macht es für jemanden einen Unterschied, dass du dabei bist?",
+      "An welcher Stelle möchtest du noch ein bisschen bleiben?"
+    ],
+    "note": "Gestern hat eine Kundin alle Entwürfe verworfen.",
+    "marks": [
+      "von denen ich bisher gelebt habe",
+      "dass sie sich für das Thema schämt"
+    ]
+  },
+  "verein": {
+    "answers": [
+      "Eigentlich würde ich gern mal wieder im Chor singen. Ich kenne da bloß niemanden."
+    ],
+    "questions": [
+      "Was würde es dir leichter machen, beim ersten Mal hinzugehen?"
+    ],
+    "note": "Ich kenne da bloß niemanden.",
+    "marks": ["Ich kenne da bloß niemanden"]
+  },
+  "eis": {
+    "answers": [
+      "Mir ist peinlich, dass ich nicht sagen kann, ob meine Prognose für den Eisverkauf überhaupt etwas taugt.",
+      "Ich würde sie mit dem letzten Samstag vergleichen. Den Ausfall der Kühlung hatte ich erst vergessen."
+    ],
+    "questions": [
+      "Was wäre ein einfacher Vergleich, der dir beim Einschätzen helfen würde?",
+      "Was siehst du jetzt anders als vorher?"
+    ],
+    "note": "Den Ausfall der Kühlung hatte ich erst vergessen.",
+    "marks": [
+      "ob meine Prognose für den Eisverkauf überhaupt etwas taugt",
+      "Den Ausfall der Kühlung hatte ich erst vergessen"
+    ]
+  }
+}
