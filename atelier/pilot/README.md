@@ -6,17 +6,17 @@ Der Pilot ist ein separater Laufmodus mit denselben Gestaltungsbausteinen und Fo
 
 ## Generalprobe am Mac
 
-Im Verzeichnis atelier/pilot mit Python 3.9 oder neuer, Flask 3.1 und einer aktuellen Node-Version ausführen. Für den Build werden auch der Ordner erlebnis und die Datei werkstatt/dialog.py aus dem Repository benötigt.
+Am einfachsten über [Mesh lokal starten.command](Mesh%20lokal%20starten.command) oder nach der [Anleitung für einen neuen Mac](../../WEITERBAUEN.md). Für den manuellen Start im Verzeichnis `atelier/pilot` Python ab 3.9, Flask 3.1 und Node.js ab 20 verwenden. Für den Build werden auch der Ordner `erlebnis` und die Datei `werkstatt/dialog.py` aus dem Repository benötigt.
 
 ```sh
 npm ci --ignore-scripts
 npm run build
 python3 -m venv .venv
-.venv/bin/python -m pip install 'Flask>=3.1,<4'
+.venv/bin/python -m pip install 'Flask==3.1.3'
 .venv/bin/python local_trial.py --open
 ```
 
-Der lokale Dienst bindet nur an 127.0.0.1 auf Port 43890. Je Start gibt es drei persönliche Einmalzugänge in einer lokalen HTML-Datei. Öffne sie in drei getrennten Browserprofilen. Normale Tabs teilen die Anmeldung. Nur erfundene Testdaten verwenden. Das Terminal zeigt den Pfad zur Datei. Nach dem Beenden bleiben Testdaten und die Datei im temporären Ordner, bis sie entfernt werden. Diese Probelinks gehören nicht in die externe Einladung.
+Der lokale Dienst bindet nur an 127.0.0.1 auf Port 43890. Jeder Start erstellt drei persönliche Einmalzugänge und einen getrennten Teamzugang in einer lokalen HTML-Datei. Eine Person und ein Team können denselben Browser verwenden. Für die weiteren Personen sind getrennte Browserprofile erforderlich. Nur erfundene Daten verwenden und alle Links lokal behalten. Das Terminal zeigt den Pfad zur Datei. Ctrl+C beendet die Probe und entfernt das temporäre Verzeichnis mit Testdaten und Links.
 
 ## Aktueller Pilot auf mesh.labpulse.de
 

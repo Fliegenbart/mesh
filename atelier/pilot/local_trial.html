@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Mesh · Lokale Probe</title>
+  <style>
+    * { box-sizing: border-box }
+    body { background: #fcf8ee; color: #173a30; font: 1.04rem/1.53 -apple-system, system-ui, sans-serif; max-width: 700px; margin: 5vh auto; padding: 0 6% 34px; box-sizing: content-box }
+    header, footer, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 24px }
+    header { justify-content: space-between; border-bottom: 1px solid #c8d0c3; padding-bottom: 12px }
+    strong, h1, h2 { font: 500 2rem/1.06 Georgia, serif; letter-spacing: -.035em }
+    strong { font-weight: bold; font-size: 2rem }
+    h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); margin: 36px 0 16px; max-width: 17ch; text-wrap: balance }
+    h2 { font-size: 1.7rem; margin: 0 }
+    p { margin: 12px 0 18px; max-width: 61ch }
+    small, footer { font-size: .9rem; color: #465e53 }
+    a { color: #174e38; text-underline-offset: .2em; font-weight: 600 }
+    nav { gap: 12px; margin: 18px 0 }
+    nav a { display: block; padding: 12px 20px; border-radius: 30px; background: #14523b; color: white; text-decoration: none }
+    nav a + a { background: #f3deb7; color: #433521 }
+    nav a:hover { text-decoration: underline }
+    a:focus-visible { outline: 3px solid #a74818; outline-offset: 4px }
+    section, footer { margin-top: 28px; padding-top: 24px; border-top: 1px solid #c8d0c3 }
+    footer small { flex: 1 0 100% }
+  </style>
+</head>
+<body>
+  <header><strong>mesh</strong><small>Lokale Probe · Ohne KI</small></header>
+  <main>
+    <h1>Eine Frage von beiden Seiten.</h1>
+    <p>Öffne beide Zugänge in diesem Browser. Stell als Team eine Frage, bei der du selbst unsicher bist. Wechsle dann in den Kreis und schau unter „Möglichkeiten“, wie sie bei dir ankommt.</p>
+    <nav aria-label="Persönliche Zugänge">
+      <a href="$member1" target="_blank" rel="noopener noreferrer">Als Mitglied starten ↗</a>
+      <a href="$team" target="_blank" rel="noopener noreferrer">Als Team starten ↗</a>
+    </nav>
+    <small>Jeder Zugang gilt einmal. Die beiden Rollen haben getrennte Anmeldungen.</small>
+    <section>
+      <h2>„Ich kenne jemanden“ ausprobieren</h2>
+      <p>Teile als erstes Mitglied eine Frage im Kreis. Kopiere die beiden Links in zwei weitere, getrennte Browserprofile. Lass die zweite Person die dritte vorstellen. Was sehen die beiden, bevor sie zustimmen?</p>
+      <nav aria-label="Weitere Mitglieder">
+        <a href="$member2" target="_blank" rel="noopener noreferrer">Platz 2 · Vorstellen ↗</a>
+        <a href="$member3" target="_blank" rel="noopener noreferrer">Platz 3 · Kennenlernen ↗</a>
+      </nav>
+    </section>
+  </main>
+  <footer>
+    Schon angemeldet?
+    <a href="$origin/" target="_blank" rel="noopener noreferrer">Zum Kreis</a>
+    <a href="$origin/team" target="_blank" rel="noopener noreferrer">Zum Team</a>
+    <small>Nur auf diesem Mac. Verwende erfundene Daten und behalte die Links für dich. Mit Ctrl+C im Terminal beendest du die Probe und löschst die Testdaten.</small>
+  </footer>
+</body>
+</html>

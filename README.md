@@ -1,24 +1,36 @@
 # Mesh
 
-## Geschlossener Kreis
+## Mesh auf dem Mac weiterbauen
 
-[Mesh auf mesh.labpulse.de](https://mesh.labpulse.de/) · [Pilot, lokale Prüfung und Betrieb](atelier/pilot/ERSTER-KREIS.md) · [Klickbare Beispielwoche](erlebnis/README.md)
+**[Start, Arbeitsstand und Übergabe an Codex](WEITERBAUEN.md)** · [Live-Pilot](https://mesh.labpulse.de/) · [KI und Teams](atelier/pilot/TEAMS.md) · [Prüfung und Betrieb](atelier/pilot/ERSTER-KREIS.md)
+
+Auf dem Branch `codex/mesh-prototypen` liegt die aktuelle App in [atelier/pilot](atelier/pilot). Im geklonten Projekt mit Node.js ab 20 und Python ab 3.9 starten.
+
+```sh
+"./atelier/pilot/Mesh lokal starten.command"
+```
+
+Die lokale Probe öffnet drei Testplätze und einen getrennten Teamzugang. Sie läuft ohne Modellverbindung und ohne echte Einladungen. Die folgenden Ordner zeigen frühere Entwicklungsstände.
+
+## Eigenständige Beispiele
+
+[Eine Woche im Stream](erlebnis/README.md) · [Teamfall mit zwei Perspektiven](werkstatt/README.md)
 
 ## Lokale App mit echten Gastantworten
 
 [Anleitung und geprüfter Stand](atelier/README.md) · Auf dem Mac die Datei `atelier/Mesh starten.command` öffnen. Die übrigen Versionen bleiben separat erhalten.
 
-## Soziales Netzwerk · Übergabe
+## Erste Entwürfe des sozialen Netzwerks
 
 [Hier starten](prototypes/UEBERGABE.md) · [Produktstand](prototypes/PRODUKT.md) · [Konzept als PDF](prototypes/Mesh-Produktkonzept.pdf)
 
-Nach dem Klonen auf dem Mac `open prototypes/index.html` ausführen. Die vier Demos laufen offline. Die neuesten Teile sind der Erstbesuch mit Fremdbild und der Stream mit persönlichen Vorstellungen.
+Nach dem Klonen auf dem Mac `open prototypes/index.html` ausführen. Die vier Demos laufen offline. Sie zeigen unter anderem den Erstbesuch mit Fremdbild und den Stream mit persönlichen Vorstellungen.
 
 ## Original ChatGPT prototype
 
 Mesh is a small local ChatGPT app prototype for building a career graph, ranking missions, explaining fit, saving interest, and rendering a ranked-match widget.
 
-## Local development
+### Local development for the original ChatGPT prototype
 
 1. Install dependencies with `pnpm install`.
 2. Start the MCP server with `pnpm dev:mcp`.

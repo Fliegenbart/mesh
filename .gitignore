@@ -6,3 +6,19 @@ build/
 coverage/
 .env
 .env.*
+
+# Local runtimes and private handoff material
+.venv/
+__pycache__/
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+*.env
+*.bundle
+Mesh-Privat/
+Erster-Kreis.html
+Teamzugang.html
+Einladungen.html
+Mesh-Probe.html
+mesh-team-persoenlich.txt

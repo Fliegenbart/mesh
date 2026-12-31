@@ -16,19 +16,22 @@ Im Modus „Ohne KI“ wählt ein Textvergleich im Browser die Fragen aus. Der f
 
 ## Lokale Prüfung
 
-Aus dem Verzeichnis atelier/pilot. Python 3.9 oder höher mit Flask 3.1 und eine aktuelle Node-Version verwenden. Port 43890 muss frei sein. Keinen produktiven Datenpfad und keine externe Herkunft setzen. Für den Versionswechsel wird die alte Revision 96cd13b aus der lokalen Git-Historie gelesen.
+Aus dem Verzeichnis atelier/pilot. Python 3.9 oder höher mit Flask 3.1 und eine aktuelle Node-Version verwenden. Port 43890 muss frei sein. Keinen produktiven Datenpfad und keine externe Herkunft setzen. Die beiden Versionswechsel lesen die früheren Revisionen `96cd13b` und `d28a70ada616` aus der lokalen Git-Historie.
 
 ```sh
 npm ci --ignore-scripts
 npm run build
-python3 -B -m unittest -q test_circle test_pilot
+npm test
 python3 -B qa/upgrade.py
+python3 -B qa/upgrade.py --circle
 npx playwright install chromium webkit
 python3 -B qa/run.py axe
 python3 -B qa/run.py webkit
+python3 -B qa/run.py work fixture axe
+python3 -B qa/run.py work fixture webkit
 ```
 
-MESH_CHROME kann auf einen installierten Chrome-Kanal und MESH_WEBKIT auf eine lokal vorhandene Playwright-WebKit-Datei verweisen. MESH_EVIDENCE aktiviert optionale Chromium-Bilder der isolierten Probe. WebKit wird ohne Bilder geprüft, da Playwright beim Aufnehmen dort ein Inline-Stylesheet einfügt. Die Sicherheitsrichtlinie bleibt unverändert. Für eine manuelle Probe mit drei getrennten Sitzungen dient `python3 local_trial.py --open`.
+MESH_CHROME kann auf einen installierten Chrome-Kanal und MESH_WEBKIT auf eine lokal vorhandene Playwright-WebKit-Datei verweisen. MESH_EVIDENCE aktiviert optionale Chromium-Bilder der isolierten Probe. WebKit wird ohne Bilder geprüft, da Playwright beim Aufnehmen dort ein Inline-Stylesheet einfügt. Die Sicherheitsrichtlinie bleibt unverändert. Für eine manuelle Probe mit drei Personen und einem eigenständigen Team dient `python3 local_trial.py --open`.
 
 ## Auslieferung
 
